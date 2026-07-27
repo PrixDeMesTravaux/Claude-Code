@@ -1,0 +1,62 @@
+[
+  {
+    "metier": "plomberie",
+    "metier_label": "Plomberie",
+    "ouvrages_count": 42,
+    "phases": [
+      "Travaux préparatoires",
+      "Ouvrages",
+      "Finitions"
+    ]
+  },
+  {
+    "metier": "platrerie_isolation",
+    "metier_label": "platrerie/Isolation",
+    "ouvrages_count": 20,
+    "phases": [
+      "Travaux préparatoires",
+      "Ouvrages",
+      "Finitions"
+    ]
+  },
+  {
+    "metier": "peinture",
+    "metier_label": "Peinture",
+    "ouvrages_count": 36,
+    "phases": [
+      "Travaux préparatoires",
+      "Ouvrages",
+      "Finitions"
+    ]
+  },
+  {
+    "metier": "electricite",
+    "metier_label": "électricité",
+    "ouvrages_count": 39,
+    "phases": [
+      "Travaux préparatoires",
+      "Ouvrages",
+      "Finitions"
+    ]
+  },
+  {
+    "metier": "revetement_sols_murs",
+    "metier_label": "Revêtement des sols et murs",
+    "ouvrages_count": 27,
+    "phases": [
+      "Travaux préparatoires",
+      "Ouvrages",
+      "Finitions"
+    ]
+  },
+  {
+    "metier": "chaufferie_aeration",
+    "metier_label": "Chaufferie/Aeration",
+    "ouvrages_count": 30,
+    "phases": [
+      "Travaux préparatoires",
+      "Ouvrages",
+      "Finitions"
+    ]
+  }
+]

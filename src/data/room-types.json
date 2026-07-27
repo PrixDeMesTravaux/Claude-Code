@@ -1,0 +1,410 @@
+[
+  {
+    "id": "entree",
+    "label": "Entrée",
+    "unite": "m²",
+    "coefficient": 1,
+    "categorie": "Habitable",
+    "atmosphere": "seche",
+    "remarques": null,
+    "metiers": {
+      "peinture": true,
+      "electricite": true,
+      "revetement_sols_murs": true,
+      "platrerie_isolation": true,
+      "plomberie": true,
+      "chaufferie_aeration": true
+    }
+  },
+  {
+    "id": "salon-sejour",
+    "label": "Salon / Séjour",
+    "unite": "m²",
+    "coefficient": 1,
+    "categorie": "Habitable",
+    "atmosphere": "seche",
+    "remarques": null,
+    "metiers": {
+      "peinture": true,
+      "electricite": true,
+      "revetement_sols_murs": true,
+      "platrerie_isolation": true,
+      "plomberie": true,
+      "chaufferie_aeration": true
+    }
+  },
+  {
+    "id": "cuisine",
+    "label": "Cuisine",
+    "unite": "m²",
+    "coefficient": 1.1,
+    "categorie": "Habitable",
+    "atmosphere": "humide",
+    "remarques": "Souvent avec mobilier sur-mesure",
+    "metiers": {
+      "peinture": true,
+      "electricite": true,
+      "revetement_sols_murs": true,
+      "platrerie_isolation": true,
+      "plomberie": true,
+      "chaufferie_aeration": true
+    }
+  },
+  {
+    "id": "salle-a-manger",
+    "label": "Salle à manger",
+    "unite": "m²",
+    "coefficient": 1,
+    "categorie": "Habitable",
+    "atmosphere": "seche",
+    "remarques": null,
+    "metiers": {
+      "peinture": true,
+      "electricite": true,
+      "revetement_sols_murs": true,
+      "platrerie_isolation": true,
+      "plomberie": true,
+      "chaufferie_aeration": true
+    }
+  },
+  {
+    "id": "chambre-parentale",
+    "label": "Chambre parentale",
+    "unite": "m²",
+    "coefficient": 1.2,
+    "categorie": "Habitable",
+    "atmosphere": "seche",
+    "remarques": "Parfois avec salle de bain intégrée",
+    "metiers": {
+      "peinture": true,
+      "electricite": true,
+      "revetement_sols_murs": true,
+      "platrerie_isolation": true,
+      "plomberie": true,
+      "chaufferie_aeration": true
+    }
+  },
+  {
+    "id": "chambre",
+    "label": "Chambre",
+    "unite": "m²",
+    "coefficient": 1,
+    "categorie": "Habitable",
+    "atmosphere": "seche",
+    "remarques": null,
+    "metiers": {
+      "peinture": true,
+      "electricite": true,
+      "revetement_sols_murs": true,
+      "platrerie_isolation": true,
+      "plomberie": true,
+      "chaufferie_aeration": true
+    }
+  },
+  {
+    "id": "bureau",
+    "label": "Bureau",
+    "unite": "m²",
+    "coefficient": 1.1,
+    "categorie": "Habitable",
+    "atmosphere": "seche",
+    "remarques": "Peut être télétravail",
+    "metiers": {
+      "peinture": true,
+      "electricite": true,
+      "revetement_sols_murs": true,
+      "platrerie_isolation": true,
+      "plomberie": true,
+      "chaufferie_aeration": true
+    }
+  },
+  {
+    "id": "salle-de-bain",
+    "label": "Salle de bain",
+    "unite": "m²",
+    "coefficient": 1.3,
+    "categorie": "Sanitaire",
+    "atmosphere": "humide",
+    "remarques": "Surface réduite mais équipements coûteux",
+    "metiers": {
+      "peinture": true,
+      "electricite": true,
+      "revetement_sols_murs": true,
+      "platrerie_isolation": true,
+      "plomberie": true,
+      "chaufferie_aeration": true
+    }
+  },
+  {
+    "id": "wc-independant",
+    "label": "WC indépendant",
+    "unite": "forfait",
+    "coefficient": 1.1,
+    "categorie": "Sanitaire",
+    "atmosphere": "humide",
+    "remarques": "Forfait souvent appliqué",
+    "metiers": {
+      "peinture": true,
+      "electricite": true,
+      "revetement_sols_murs": true,
+      "platrerie_isolation": true,
+      "plomberie": true,
+      "chaufferie_aeration": false
+    }
+  },
+  {
+    "id": "buanderie",
+    "label": "Buanderie",
+    "unite": "m²",
+    "coefficient": 1,
+    "categorie": "Technique",
+    "atmosphere": "seche",
+    "remarques": "Peut contenir chaudière",
+    "metiers": {
+      "peinture": true,
+      "electricite": true,
+      "revetement_sols_murs": true,
+      "platrerie_isolation": true,
+      "plomberie": true,
+      "chaufferie_aeration": true
+    }
+  },
+  {
+    "id": "dressing",
+    "label": "Dressing",
+    "unite": "m²",
+    "coefficient": 1.1,
+    "categorie": "Habitable",
+    "atmosphere": "seche",
+    "remarques": "Souvent annexe de chambre",
+    "metiers": {
+      "peinture": true,
+      "electricite": true,
+      "revetement_sols_murs": true,
+      "platrerie_isolation": true,
+      "plomberie": true,
+      "chaufferie_aeration": true
+    }
+  },
+  {
+    "id": "couloir-degagement",
+    "label": "Couloir / dégagement",
+    "unite": "m²",
+    "coefficient": 0.9,
+    "categorie": "Circulation",
+    "atmosphere": "seche",
+    "remarques": "Inclut luminaires et peinture",
+    "metiers": {
+      "peinture": true,
+      "electricite": true,
+      "revetement_sols_murs": true,
+      "platrerie_isolation": true,
+      "plomberie": true,
+      "chaufferie_aeration": true
+    }
+  },
+  {
+    "id": "cellier",
+    "label": "Cellier",
+    "unite": "m²",
+    "coefficient": 1,
+    "categorie": "Technique",
+    "atmosphere": "humide",
+    "remarques": "Peut inclure rangements",
+    "metiers": {
+      "peinture": true,
+      "electricite": true,
+      "revetement_sols_murs": true,
+      "platrerie_isolation": true,
+      "plomberie": false,
+      "chaufferie_aeration": false
+    }
+  },
+  {
+    "id": "garage",
+    "label": "Garage",
+    "unite": "m²",
+    "coefficient": 1.1,
+    "categorie": "Technique",
+    "atmosphere": "humide",
+    "remarques": "Peut inclure double porte ou portail",
+    "metiers": {
+      "peinture": true,
+      "electricite": true,
+      "revetement_sols_murs": true,
+      "platrerie_isolation": true,
+      "plomberie": true,
+      "chaufferie_aeration": true
+    }
+  },
+  {
+    "id": "cave",
+    "label": "Cave",
+    "unite": "m²",
+    "coefficient": 0.8,
+    "categorie": "Technique",
+    "atmosphere": "humide",
+    "remarques": "Souvent brut",
+    "metiers": {
+      "peinture": true,
+      "electricite": true,
+      "revetement_sols_murs": true,
+      "platrerie_isolation": true,
+      "plomberie": true,
+      "chaufferie_aeration": true
+    }
+  },
+  {
+    "id": "grenier-combles-amenages",
+    "label": "Grenier / Combles aménagés",
+    "unite": "m²",
+    "coefficient": 1.1,
+    "categorie": "Technique",
+    "atmosphere": "humide",
+    "remarques": "Isolation importante",
+    "metiers": {
+      "peinture": true,
+      "electricite": true,
+      "revetement_sols_murs": true,
+      "platrerie_isolation": true,
+      "plomberie": true,
+      "chaufferie_aeration": true
+    }
+  },
+  {
+    "id": "veranda",
+    "label": "Véranda",
+    "unite": "m²",
+    "coefficient": 1,
+    "categorie": "Extension",
+    "atmosphere": "humide",
+    "remarques": "Structure légère ou aluminium",
+    "metiers": {
+      "peinture": true,
+      "electricite": true,
+      "revetement_sols_murs": true,
+      "platrerie_isolation": true,
+      "plomberie": true,
+      "chaufferie_aeration": false
+    }
+  },
+  {
+    "id": "terrasse",
+    "label": "Terrasse",
+    "unite": "m²",
+    "coefficient": 1,
+    "categorie": "Extérieur",
+    "atmosphere": "humide",
+    "remarques": "Peut nécessiter étanchéité",
+    "metiers": {
+      "peinture": true,
+      "electricite": true,
+      "revetement_sols_murs": true,
+      "platrerie_isolation": true,
+      "plomberie": false,
+      "chaufferie_aeration": false
+    }
+  },
+  {
+    "id": "balcon",
+    "label": "Balcon",
+    "unite": "m²",
+    "coefficient": 1,
+    "categorie": "Extérieur",
+    "atmosphere": "humide",
+    "remarques": "Balustrade et revêtement à prévoir",
+    "metiers": {
+      "peinture": true,
+      "electricite": true,
+      "revetement_sols_murs": true,
+      "platrerie_isolation": true,
+      "plomberie": false,
+      "chaufferie_aeration": false
+    }
+  },
+  {
+    "id": "local-technique",
+    "label": "Local technique",
+    "unite": "m²",
+    "coefficient": 1,
+    "categorie": "Technique",
+    "atmosphere": "humide",
+    "remarques": "Peut contenir cumulus",
+    "metiers": {
+      "peinture": true,
+      "electricite": true,
+      "revetement_sols_murs": true,
+      "platrerie_isolation": true,
+      "plomberie": true,
+      "chaufferie_aeration": true
+    }
+  },
+  {
+    "id": "atelier",
+    "label": "Atelier",
+    "unite": "m²",
+    "coefficient": 1.2,
+    "categorie": "Technique",
+    "atmosphere": "seche",
+    "remarques": "Électricité spécifique",
+    "metiers": {
+      "peinture": true,
+      "electricite": true,
+      "revetement_sols_murs": true,
+      "platrerie_isolation": true,
+      "plomberie": true,
+      "chaufferie_aeration": true
+    }
+  },
+  {
+    "id": "salle-de-jeux",
+    "label": "Salle de jeux",
+    "unite": "m²",
+    "coefficient": 1.3,
+    "categorie": "Loisir",
+    "atmosphere": "seche",
+    "remarques": "Revêtement spécial",
+    "metiers": {
+      "peinture": true,
+      "electricite": true,
+      "revetement_sols_murs": true,
+      "platrerie_isolation": true,
+      "plomberie": true,
+      "chaufferie_aeration": true
+    }
+  },
+  {
+    "id": "salle-de-sport",
+    "label": "Salle de sport",
+    "unite": "m²",
+    "coefficient": 1.4,
+    "categorie": "Loisir",
+    "atmosphere": "seche",
+    "remarques": "Équipements de sport",
+    "metiers": {
+      "peinture": true,
+      "electricite": true,
+      "revetement_sols_murs": true,
+      "platrerie_isolation": true,
+      "plomberie": true,
+      "chaufferie_aeration": true
+    }
+  },
+  {
+    "id": "salle-cinema-multimedia",
+    "label": "Salle cinéma / multimédia",
+    "unite": "m²",
+    "coefficient": 1.5,
+    "categorie": "Loisir",
+    "atmosphere": "seche",
+    "remarques": "Isolation phonique importante",
+    "metiers": {
+      "peinture": true,
+      "electricite": true,
+      "revetement_sols_murs": true,
+      "platrerie_isolation": true,
+      "plomberie": true,
+      "chaufferie_aeration": true
+    }
+  }
+]
