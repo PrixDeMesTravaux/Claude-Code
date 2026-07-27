@@ -24,22 +24,23 @@ import {
   nonLusParArtisan, prochaineEtapeSuivi, simulerProposition, simulerReponseArtisan,
   statuerProposition, SUIVI_LABEL,
 } from "@/services/partenaire";
-import { sessionCourante } from "@/services/auth-client";
+import { useAuth } from "@/components/auth/auth-provider";
 import { formatEur } from "@/lib/utils";
 import type { EstimationPartenaire, PieceJointe, StatutSuivi, TypePiece } from "@/types/partenaire";
 
 export default function EstimationDetailPage() {
   const params = useParams<{ id: string }>();
+  const { compte, loading } = useAuth();
   const [est, setEst] = useState<EstimationPartenaire | null>(null);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
+    if (loading) return;
     // Cloisonnement : n'ouvre l'estimation que si elle appartient au partenaire connecté.
-    const c = sessionCourante();
     const e = getEstimation(params.id);
-    setEst(c && estimationAppartientA(e, c.email) ? e : null);
+    setEst(compte && estimationAppartientA(e, compte.email) ? e : null);
     setLoaded(true);
-  }, [params.id]);
+  }, [params.id, compte, loading]);
 
   if (!loaded) return null;
   if (!est) {

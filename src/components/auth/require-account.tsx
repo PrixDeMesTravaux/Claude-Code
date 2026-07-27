@@ -1,48 +1,41 @@
 "use client";
 
 /**
- * Garde d'accès aux espaces (mode démo, côté navigateur).
- * Un espace n'est accessible qu'au type de compte correspondant :
- *  - non connecté      → redirection vers /connexion?next=<espace> ;
- *  - mauvais type       → accès refusé + lien vers SON espace ;
- *  - bon type           → bandeau d'espace + contenu.
+ * Garde d'accès aux espaces. Un espace n'est accessible qu'au type de compte
+ * correspondant :
+ *  - non connecté → redirection vers /connexion?next=<espace> ;
+ *  - mauvais type → accès refusé + lien vers SON espace ;
+ *  - bon type     → bandeau d'espace + contenu.
  *
- * En production, la protection est doublée côté serveur (src/proxy.ts) via
- * Supabase (session + rôle) : ce garde couvre le mode démo local.
+ * L'état du compte vient du AuthProvider (Supabase si configuré, sinon démo).
+ * En production, la protection est doublée côté serveur (src/proxy.ts).
  */
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ArrowRight, LogOut, ShieldAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import {
-  deconnecter, espacePourType, nomCompletCompte, sessionCourante, TYPE_LABEL,
-  type CompteClient, type TypeCompte,
-} from "@/services/auth-client";
+import { useAuth } from "@/components/auth/auth-provider";
+import { espacePourType, nomCompletCompte, TYPE_LABEL, type CompteClient, type TypeCompte } from "@/services/auth-client";
 
 export function RequireAccount({ type, children }: { type: TypeCompte; children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
-  const [etat, setEtat] = useState<"loading" | "ok" | "refuse">("loading");
-  const [compte, setCompte] = useState<CompteClient | null>(null);
+  const { compte, loading, signOut } = useAuth();
 
   useEffect(() => {
-    const c = sessionCourante();
-    if (!c) {
+    if (!loading && !compte) {
       router.replace(`/connexion?next=${encodeURIComponent(pathname)}`);
-      return;
     }
-    setCompte(c);
-    setEtat(c.type === type ? "ok" : "refuse");
-  }, [type, pathname, router]);
+  }, [loading, compte, pathname, router]);
 
-  if (etat === "loading" || !compte) {
+  if (loading || !compte) {
     return <div className="mx-auto max-w-md px-4 py-24 text-center text-sm text-slate-400">Chargement de votre espace…</div>;
   }
 
-  if (etat === "refuse") {
+  if (compte.type !== type) {
     return (
       <div className="mx-auto max-w-md px-4 py-20">
         <Card className="border-amber-200 bg-amber-50/50"><CardContent className="p-6 text-center">
@@ -56,7 +49,7 @@ export function RequireAccount({ type, children }: { type: TypeCompte; children:
             <Link href={espacePourType(compte.type)}>
               <Button>Aller à mon espace {TYPE_LABEL[compte.type]} <ArrowRight className="h-4 w-4" /></Button>
             </Link>
-            <Button variant="ghost" size="sm" onClick={() => { deconnecter(); router.replace("/connexion"); }}>
+            <Button variant="ghost" size="sm" onClick={() => { signOut(); router.replace("/connexion"); }}>
               <LogOut className="h-4 w-4" /> Se déconnecter
             </Button>
           </div>
@@ -67,7 +60,7 @@ export function RequireAccount({ type, children }: { type: TypeCompte; children:
 
   return (
     <>
-      <SpaceBanner type={type} compte={compte} onLogout={() => { deconnecter(); router.replace("/connexion"); }} />
+      <SpaceBanner type={type} compte={compte} onLogout={() => { signOut(); router.replace("/connexion"); }} />
       {children}
     </>
   );

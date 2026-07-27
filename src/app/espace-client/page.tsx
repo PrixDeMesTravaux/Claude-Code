@@ -24,30 +24,23 @@ import {
   estimationsDuClient, financierChantier, FACTURE_TYPE_LABEL, METIER_LABEL,
   payerFactureEnLigne, SUIVI_LABEL,
 } from "@/services/partenaire";
-import {
-  nomCompletCompte, TYPE_LABEL, sessionCourante,
-  type CompteClient,
-} from "@/services/auth-client";
+import { useAuth } from "@/components/auth/auth-provider";
+import { nomCompletCompte, TYPE_LABEL, type CompteClient } from "@/services/auth-client";
 import { formatEur } from "@/lib/utils";
 import type { EstimationPartenaire, FactureClient } from "@/types/partenaire";
 
 export default function EspaceClientPage() {
-  const [compte, setCompte] = useState<CompteClient | null>(null);
-  const [loaded, setLoaded] = useState(false);
+  const { compte, loading } = useAuth();
   const [ests, setEsts] = useState<EstimationPartenaire[]>([]);
 
   const recharger = useCallback((c: CompteClient | null) => {
-    setCompte(c);
     setEsts(c ? estimationsDuClient(c.email) : []);
   }, []);
 
-  useEffect(() => {
-    recharger(sessionCourante());
-    setLoaded(true);
-  }, [recharger]);
+  useEffect(() => { recharger(compte); }, [compte, recharger]);
 
   // La garde de l'espace (layout) redirige si non connecté ou mauvais type.
-  if (!loaded || !compte) return null;
+  if (loading || !compte) return null;
 
   return <Dashboard compte={compte} ests={ests} refresh={() => recharger(compte)} />;
 }

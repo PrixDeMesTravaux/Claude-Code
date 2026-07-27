@@ -28,8 +28,9 @@ import { createContext as createAgentContext } from "@/agents/core/context";
 import { analyzeProject, cureTravaux, estimate, proposeWorks } from "@/agents/pipeline";
 import { enregistrerEstimation } from "@/services/partenaire";
 import {
-  deconnecter, espacePourType, nomCompletCompte, TYPE_LABEL, sessionCourante, type CompteClient,
+  espacePourType, nomCompletCompte, TYPE_LABEL, type CompteClient,
 } from "@/services/auth-client";
+import { useAuth } from "@/components/auth/auth-provider";
 import { AuthForm } from "@/components/auth/auth-form";
 import { QUOTE_KEY } from "@/hooks/use-estimation";
 import { cn, formatEur, formatQty } from "@/lib/utils";
@@ -94,21 +95,18 @@ export function AgentEstimationWizard() {
   const [busy, setBusy] = useState<null | "analyse" | "propose" | "estimate" | "generate">(null);
   const [error, setError] = useState<string | null>(null);
   const [libOpen, setLibOpen] = useState<{ roomId: string } | null>(null);
-  const [compte, setCompte] = useState<CompteClient | null>(null);
+  const { compte, signOut } = useAuth();
 
-  // Restaure la session client si l'utilisateur est déjà connecté.
+  // Préremplit les coordonnées quand l'utilisateur est (ou devient) connecté.
   useEffect(() => {
-    const c = sessionCourante();
-    if (c) {
-      setCompte(c);
-      setContact((ct) => ({
-        firstName: ct.firstName || c.prenom,
-        lastName: ct.lastName || c.nom,
-        email: ct.email || c.email,
-        phone: ct.phone || c.telephone || "",
-      }));
-    }
-  }, []);
+    if (!compte) return;
+    setContact((ct) => ({
+      firstName: ct.firstName || compte.prenom,
+      lastName: ct.lastName || compte.nom,
+      email: ct.email || compte.email,
+      phone: ct.phone || compte.telephone || "",
+    }));
+  }, [compte]);
 
   const updateRoom = (id: string, patch: Partial<AgentRoom>) =>
     setRooms((rs) => rs.map((r) => (r.id === id ? { ...r, ...patch } : r)));
@@ -540,7 +538,6 @@ export function AgentEstimationWizard() {
           <AuthPanel
             compte={compte}
             onAuth={(c) => {
-              setCompte(c);
               setContact((ct) => ({
                 firstName: ct.firstName || c.prenom,
                 lastName: ct.lastName || c.nom,
@@ -548,7 +545,7 @@ export function AgentEstimationWizard() {
                 phone: ct.phone || c.telephone || "",
               }));
             }}
-            onLogout={() => { deconnecter(); setCompte(null); }}
+            onLogout={() => { signOut(); }}
           />
           <Card><CardContent className="space-y-4 p-6">
             <p className="font-semibold text-slate-900">Vos coordonnées</p>

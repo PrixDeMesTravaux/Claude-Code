@@ -2,13 +2,12 @@
 
 import { Suspense } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { Card, CardContent } from "@/components/ui/card";
 import { AuthForm } from "@/components/auth/auth-form";
 import { espacePourType } from "@/services/auth-client";
 
 function ConnexionForm() {
-  const router = useRouter();
   const next = useSearchParams().get("next");
 
   return (
@@ -25,8 +24,8 @@ function ConnexionForm() {
               // Un utilisateur ne peut atteindre via `next` qu'un espace de SON type.
               const dest = c ? espacePourType(c.type) : "/";
               const cible = next && next.startsWith(dest) ? next : dest;
-              router.push(cible);
-              router.refresh();
+              // Navigation dure : garantit le rechargement de la session côté serveur (proxy).
+              window.location.assign(cible);
             }}
           />
           <div className="mt-4 rounded-lg bg-slate-50 p-3 text-xs text-slate-500">

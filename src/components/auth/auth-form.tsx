@@ -16,9 +16,9 @@ import { Building2, HardHat, Loader2, LogIn, UserPlus, UserRound } from "lucide-
 import { Button } from "@/components/ui/button";
 import { FieldError, Input, Label } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
+import { useAuth } from "@/components/auth/auth-provider";
 import {
-  connecter, connexionSocialeDemo, estTypePro, FOURNISSEUR_LABEL, inscrire,
+  estTypePro, FOURNISSEUR_LABEL, register, signIn, signInProvider,
   type CompteClient, type FournisseurSocial, type TypeCompte,
 } from "@/services/auth-client";
 
@@ -55,34 +55,39 @@ export function AuthForm({
   const [nom, setNom] = useState("");
   const [entreprise, setEntreprise] = useState("");
   const [err, setErr] = useState<string | null>(null);
-  const [busy, setBusy] = useState<FournisseurSocial | null>(null);
+  const [info, setInfo] = useState<string | null>(null);
+  const [busy, setBusy] = useState<FournisseurSocial | "form" | null>(null);
+  const { refresh } = useAuth();
 
   const pro = estTypePro(type);
 
   const social = async (f: FournisseurSocial) => {
-    setErr(null);
-    if (isSupabaseConfigured()) {
-      setBusy(f);
-      const supabase = createClient()!;
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: f === "microsoft" ? "azure" : f,
-        options: { redirectTo: typeof window !== "undefined" ? `${window.location.origin}/espace-${type}` : undefined },
-      });
-      setBusy(null);
-      if (error) setErr("Connexion impossible avec ce fournisseur.");
-      return; // redirection OAuth prise en charge par Supabase
-    }
-    const res = connexionSocialeDemo(f, mode === "inscription" ? type : "client");
-    if (res.ok) onAuthenticated(res.compte);
+    setErr(null); setInfo(null);
+    setBusy(f);
+    const res = await signInProvider(f, mode === "inscription" ? type : "client");
+    setBusy(null);
+    if ("redirect" in res) return; // OAuth Supabase : redirection en cours
+    if (!res.ok) { setErr(res.error); return; }
+    await refresh();
+    onAuthenticated(res.compte);
   };
 
-  const valider = () => {
-    setErr(null);
+  const valider = async () => {
+    setErr(null); setInfo(null);
+    setBusy("form");
     const res =
       mode === "connexion"
-        ? connecter(email, motDePasse)
-        : inscrire({ email, motDePasse, prenom, nom, type, entreprise: pro ? entreprise : undefined });
+        ? await signIn(email, motDePasse)
+        : await register({ email, motDePasse, prenom, nom, type, entreprise: pro ? entreprise : undefined });
+    setBusy(null);
     if (!res.ok) { setErr(res.error); return; }
+    // Inscription Supabase avec confirmation email : compte créé mais session en attente.
+    if ((res as { needsConfirmation?: boolean }).needsConfirmation) {
+      setInfo("Compte créé. Vérifiez votre email pour confirmer, puis connectez-vous.");
+      setMode("connexion");
+      return;
+    }
+    await refresh();
     onAuthenticated(res.compte);
   };
 
@@ -157,8 +162,9 @@ export function AuthForm({
         <div><Label>Email</Label><Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} /></div>
         <div><Label>Mot de passe</Label><Input type="password" value={motDePasse} onChange={(e) => setMotDePasse(e.target.value)} /></div>
         {err && <FieldError>{err}</FieldError>}
-        <Button className="w-full" onClick={valider}>
-          {mode === "connexion" ? <LogIn className="h-4 w-4" /> : <UserPlus className="h-4 w-4" />}
+        {info && <p className="rounded-lg bg-emerald-50 p-2 text-xs text-emerald-800">{info}</p>}
+        <Button className="w-full" onClick={valider} disabled={busy === "form"}>
+          {busy === "form" ? <Loader2 className="h-4 w-4 animate-spin" /> : mode === "connexion" ? <LogIn className="h-4 w-4" /> : <UserPlus className="h-4 w-4" />}
           {mode === "connexion" ? "Se connecter" : `Créer mon compte ${TYPES.find((t) => t.value === type)?.label ?? ""}`}
         </Button>
       </div>

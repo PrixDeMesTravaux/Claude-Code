@@ -17,17 +17,17 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PropositionBadge, StatutBadge, SuiviBadge } from "@/components/partenaire/statut-badge";
 import { estimationsDuPartenaire, METIER_LABEL, statsPartenaire } from "@/services/partenaire";
-import { sessionCourante } from "@/services/auth-client";
+import { useAuth } from "@/components/auth/auth-provider";
 import { formatEur } from "@/lib/utils";
 import type { EstimationPartenaire } from "@/types/partenaire";
 
 export default function TableauDeBordPartenairePage() {
+  const { compte } = useAuth();
   const [list, setList] = useState<EstimationPartenaire[]>([]);
 
   useEffect(() => {
-    const c = sessionCourante();
-    setList(c ? estimationsDuPartenaire(c.email) : []);
-  }, []);
+    setList(compte ? estimationsDuPartenaire(compte.email) : []);
+  }, [compte]);
 
   const stats = useMemo(() => statsPartenaire(list), [list]);
   const dernieres = list.slice(0, 5);

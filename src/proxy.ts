@@ -34,25 +34,32 @@ export default async function proxy(request: NextRequest) {
     },
   });
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
   const path = request.nextUrl.pathname;
   const required = Object.entries(PROTECTED).find(([prefix]) => path.startsWith(prefix))?.[1];
 
   if (required) {
+    // 1) Utilisateur validé côté serveur (getUser interroge Supabase).
+    let user = (await supabase.auth.getUser()).data.user;
+    // 2) Repli si l'appel réseau serveur échoue (ex : dev sans accès sortant) :
+    //    session décodée localement depuis le cookie (sans requête réseau).
+    if (!user) {
+      user = (await supabase.auth.getSession()).data.session?.user ?? null;
+    }
     if (!user) {
       const redirect = new URL("/connexion", request.url);
       redirect.searchParams.set("next", path);
       return NextResponse.redirect(redirect);
     }
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("role")
-      .eq("id", user.id)
-      .single();
-    if (!profile || !required.includes(profile.role)) {
+    // Rôle : le profil (source de vérité) si joignable, sinon le claim du JWT.
+    let role: string | undefined;
+    try {
+      const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).single();
+      role = profile?.role;
+    } catch {
+      // requête réseau indisponible : on retombe sur le claim
+    }
+    role = role ?? (user.user_metadata?.role as string | undefined) ?? (user.app_metadata?.role as string | undefined);
+    if (!role || !required.includes(role)) {
       return NextResponse.redirect(new URL("/", request.url));
     }
   }

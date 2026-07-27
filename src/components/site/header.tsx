@@ -1,13 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Menu, X, HardHat, LogOut, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  deconnecter, espacePourType, nomCompletCompte, sessionCourante, TYPE_LABEL,
-  type CompteClient,
-} from "@/services/auth-client";
+import { useAuth } from "@/components/auth/auth-provider";
+import { espacePourType, TYPE_LABEL } from "@/services/auth-client";
 
 const NAV = [
   { href: "/devis-travaux", label: "Devis travaux" },
@@ -19,21 +17,9 @@ const NAV = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
-  const [compte, setCompte] = useState<CompteClient | null>(null);
+  const { compte, signOut } = useAuth();
 
-  // Lecture de session côté client uniquement (évite un décalage d'hydratation).
-  useEffect(() => {
-    setCompte(sessionCourante());
-    const sync = () => setCompte(sessionCourante());
-    window.addEventListener("storage", sync);
-    window.addEventListener("focus", sync);
-    return () => {
-      window.removeEventListener("storage", sync);
-      window.removeEventListener("focus", sync);
-    };
-  }, []);
-
-  const logout = () => { deconnecter(); setCompte(null); window.location.href = "/"; };
+  const logout = async () => { await signOut(); window.location.href = "/"; };
   return (
     <header className="no-print sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">

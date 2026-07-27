@@ -17,20 +17,20 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ClientsManager } from "@/components/artisan/clients-manager";
 import { estimationsDuPartenaire, statsPartenaire } from "@/services/partenaire";
-import { sessionCourante } from "@/services/auth-client";
+import { useAuth } from "@/components/auth/auth-provider";
 import { formatEur } from "@/lib/utils";
 import type { StatsPartenaire } from "@/types/partenaire";
 
 export default function EspacePartenairePage() {
+  const { compte } = useAuth();
   const [stats, setStats] = useState<StatsPartenaire | null>(null);
   const [count, setCount] = useState(0);
 
   useEffect(() => {
-    const c = sessionCourante();
-    const list = c ? estimationsDuPartenaire(c.email) : [];
+    const list = compte ? estimationsDuPartenaire(compte.email) : [];
     setStats(statsPartenaire(list));
     setCount(list.length);
-  }, []);
+  }, [compte]);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">

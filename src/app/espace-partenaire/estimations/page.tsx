@@ -5,7 +5,7 @@
  * Liste toutes les estimations réalisées avec le nom du projet, le client, le
  * montant, le statut, le nombre de consultations (vues) et de propositions.
  */
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft, Eye, FileStack, MessageSquareQuote, PlusCircle, Search, Send, Trash2,
@@ -16,20 +16,20 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
 import { StatutBadge, SuiviBadge } from "@/components/partenaire/statut-badge";
 import { diffuserEstimation, estimationsDuPartenaire, supprimerEstimation } from "@/services/partenaire";
-import { sessionCourante } from "@/services/auth-client";
+import { useAuth } from "@/components/auth/auth-provider";
 import { formatEur } from "@/lib/utils";
 import type { EstimationPartenaire, StatutEstimation } from "@/types/partenaire";
 
 export default function EstimationsPage() {
+  const { compte } = useAuth();
   const [list, setList] = useState<EstimationPartenaire[]>([]);
   const [q, setQ] = useState("");
   const [filtre, setFiltre] = useState<"tous" | StatutEstimation>("tous");
 
-  const recharger = () => {
-    const c = sessionCourante();
-    setList(c ? estimationsDuPartenaire(c.email) : []);
-  };
-  useEffect(recharger, []);
+  const recharger = useCallback(() => {
+    setList(compte ? estimationsDuPartenaire(compte.email) : []);
+  }, [compte]);
+  useEffect(() => { recharger(); }, [recharger]);
 
   const filtrees = useMemo(() => {
     const needle = q.trim().toLowerCase();
