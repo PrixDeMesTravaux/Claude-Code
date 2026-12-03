@@ -141,7 +141,8 @@ secret. Côté n8n, il faut :
 - **Sans animation.** Avec `prefers-reduced-motion`, l'économie de données ou sans JavaScript, la page
   affiche une affiche fixe par scène et tous les textes. Aucun contenu ne dépend du film.
 - **Chargement.** Seules les photos de la scène en cours et de ses voisines sont en mémoire. Elles sont
-  décompressées hors du fil d'affichage, une à la fois. Le canvas est plafonné à une densité de 2.
+  décompressées hors du fil d'affichage, une à la fois, et seulement une fois la page affichée.
+  Le canvas est plafonné à une densité de 2.
 - **Postuler.** Si `lienExterne` (scène `s08`) contient une adresse, le bouton y renvoie. Sinon il
   ouvre le mini-formulaire.
 - **Langues.** Le sélecteur FR est en place, DE et EN sont prévus en phase 2.
@@ -152,6 +153,8 @@ Sur la version de build, avec les vraies photos :
 
 - Fluidité : défilement complet à vitesse constante, 60 images par seconde, aucune image de plus de
   34 ms, en 1600 × 900 comme en 390 × 844.
+- Lighthouse mobile : performance 92, accessibilité 100, bonnes pratiques 100. Le score SEO (66)
+  vient uniquement de la balise `noindex` de la démo.
 - Navigation au clavier sur toute la page, anneau de focus visible partout.
 - Mode sans animation (`prefers-reduced-motion`) : une photo fixe par scène, tous les textes visibles.
 - Aucune erreur dans la console.

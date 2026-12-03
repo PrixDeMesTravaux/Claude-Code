@@ -199,6 +199,12 @@ export class Film {
   /** Photos à charger, par ordre d'urgence. Une seule à la fois : deux décompressions ne se gênent jamais. */
   private attente: string[] = [];
   private chargement = false;
+  /** Résolue une fois la page affichée : le texte et l'affiche passent avant la première photo du film. */
+  private readonly pageAffichee = new Promise<void>((resoudre) => {
+    const lancer = () => requestAnimationFrame(() => setTimeout(resoudre, 0));
+    if (document.readyState === 'complete') lancer();
+    else window.addEventListener('load', lancer, { once: true });
+  });
   private jeu: Jeu = 'desktop';
   private file: { sequence: FrameSequence; index: number }[] = [];
   private enCours = 0;
@@ -478,7 +484,9 @@ export class Film {
     const photo: Photo = { source: null, l: 0, h: 0, prete: false };
     this.photos.set(nom, photo);
     this.chargement = true;
-    this.obtenir(`${this.options.photos}/${this.jeu}/${nom}.${this.options.extension}`).then((source) => {
+    // Les photos de la scène en cours passent devant ; celles des scènes voisines se chargent en tâche de fond.
+    const urgente = this.photosDe(this.courante).includes(nom);
+    this.obtenir(`${this.options.photos}/${this.jeu}/${nom}.${this.options.extension}`, urgente).then((source) => {
       this.chargement = false;
       if (this.photos.get(nom) === photo) {
         photo.source = source;
@@ -498,10 +506,10 @@ export class Film {
    * Télécharge et décompresse une photo. La décompression se fait hors du fil d'affichage
    * (createImageBitmap sur le fichier) : elle ne coûte aucune image au scroll.
    */
-  private async obtenir(adresse: string): Promise<Source | null> {
+  private async obtenir(adresse: string, urgente: boolean): Promise<Source | null> {
     if ('createImageBitmap' in window) {
       try {
-        const reponse = await fetch(adresse);
+        const reponse = await fetch(adresse, { priority: urgente ? 'auto' : 'low' });
         if (reponse.ok) return await createImageBitmap(await reponse.blob());
       } catch {
         // On retombe sur une balise image classique.
@@ -537,7 +545,7 @@ export class Film {
       this.photos.delete(nom);
     }
     this.attente = [...utiles].filter((nom) => !this.photos.has(nom));
-    this.chargerSuivante();
+    this.pageAffichee.then(() => this.chargerSuivante());
     // ---- Séquences d'images
     this.sequences.forEach((s, i) => {
       if (Math.abs(i - scene) > 1) s?.liberer();
