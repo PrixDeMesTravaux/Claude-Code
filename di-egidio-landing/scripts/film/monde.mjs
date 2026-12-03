@@ -563,8 +563,10 @@ function depotFoetz(g, livree, lumiere, T) {
 // ---------------------------------------------------------------------------
 
 function exterieur(T, f, livree) {
-  const { W, H, solY, e } = f;
+  const { W, H, e } = f;
   const mobile = f.nom === 'mobile';
+  // En grand format, la caméra s'abaisse avant la scène de nuit : le ciel s'ouvre pour le texte et le tracé GPS.
+  const solY = f.solY + (mobile || T > 8.5 ? 0 : 140 * e * lisse(6.72, 7.08, T));
   const h = heure(T);
   const sepia = 1 - lisse(1.05, 1.95, T);
   const g = etalonnage(sepia, h.amb);
@@ -721,8 +723,8 @@ function exterieur(T, f, livree) {
   let fx = X(xc);
   let fy = solY - 130 * e;
   let voile = '';
-  if (T > 7.7 && T <= 8.5) {
-    const k = lisse(7.7, 8, T);
+  if (T > 7.84 && T <= 8.5) {
+    const k = lisse(7.84, 8, T);
     zoom = Math.exp(Math.log(34) * Math.pow(k, 1.5));
     fx = X(arriere + 925);
     fy = solY - 190 * e;

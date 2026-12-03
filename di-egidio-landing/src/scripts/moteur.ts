@@ -298,7 +298,9 @@ function demarrer(): void {
         }
         memoire = { scene: index, progression };
         film.afficher(index, surcharges[index] ?? progression);
-        entete?.classList.toggle('est-plein', index > 0 || progression > 0.9);
+        // L'en-tête devient plein dès que le zoom de la scène 0 amène du blanc derrière lui.
+        entete?.classList.toggle('est-plein', index > 0 || progression > 0.3);
+        entete?.classList.toggle('avec-logo', index > 0 || progression > 0.9);
         const total = ScrollTrigger.maxScroll(window) || 1;
         route?.style.setProperty('--p', borne(y / total).toFixed(4));
       };
@@ -358,7 +360,7 @@ function demarrer(): void {
         active = -1;
         reperes = [];
         racine.classList.remove('film-moteur');
-        entete?.classList.remove('est-plein');
+        entete?.classList.remove('est-plein', 'avec-logo');
       };
     },
   );

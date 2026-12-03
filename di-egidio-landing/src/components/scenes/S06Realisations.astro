@@ -79,6 +79,11 @@ const scene = donnees.scenes.find((s) => s.id === 's06')!;
     margin-left: calc(var(--ecart) - var(--d));
   }
 
+  /* Avec le film, les bandes sont cachées jusqu'à leur chute */
+  :global(html.film) .bande {
+    opacity: 0;
+  }
+
   .bande img {
     width: 100%;
     height: 100%;

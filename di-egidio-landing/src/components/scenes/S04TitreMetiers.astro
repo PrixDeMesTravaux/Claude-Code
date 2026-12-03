@@ -224,8 +224,8 @@ const titreLisible = lignes.map((l) => l.charAt(0) + l.slice(1).toLowerCase()).j
       const chariot = $('[data-chariot]')[0];
       const fourche = $('[data-fourche]')[0];
       const levee = () => -colis[0].offsetHeight * 0.55;
-      // Le chariot attend hors champ, à droite de l'écran.
-      const dehors = () => plan.offsetWidth - quai.offsetLeft + 20;
+      // Le chariot attend hors champ, à droite de l'écran, carton compris.
+      const dehors = () => plan.offsetWidth - quai.offsetLeft + colis[0].offsetWidth + 40;
 
       tl.fromTo($('[data-sol]'), { scaleX: 0 }, { scaleX: 1, duration: 0.06, ease: 'power1.out' }, 0.02);
       gsap.set(chariot, { x: dehors });

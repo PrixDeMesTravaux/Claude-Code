@@ -86,6 +86,7 @@ const { contact, devis } = donnees;
     font-family: var(--police-mono);
     font-size: 1.0625rem;
     text-decoration: none;
+    white-space: nowrap;
   }
 
   .s09__telephones a:hover {
@@ -101,6 +102,19 @@ const { contact, devis } = donnees;
     color: var(--signal);
   }
 
+  /* Compact : le titre est plus petit et les téléphones restent dans le bouton Appeler,
+     pour que le texte ne recouvre pas le camion. */
+  @media not all and (min-width: 560px) and (orientation: landscape) {
+    .s09 .titre {
+      font-size: var(--t-titre-2);
+      line-height: 1;
+    }
+
+    .s09__telephones {
+      display: none;
+    }
+  }
+
   @media (min-width: 560px) and (orientation: landscape) {
     .s09 .scene__texte {
       width: min(50vw, 44rem);
@@ -109,18 +123,19 @@ const { contact, devis } = donnees;
 
   @media (orientation: landscape) and (max-height: 520px) {
     .s09__actions {
-      grid-auto-flow: column;
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 1.25rem;
+      gap: 0.25rem 1.25rem;
     }
   }
 </style>
 
 <script>
-  import { enregistrer, entree } from '../../scripts/moteur';
+  import { enregistrer, entree, sortie } from '../../scripts/moteur';
 
-  // Timeline de la scène 9 : l'éblouissement se dissipe, le titre se pose ligne à ligne.
-  // Pas de sortie : la demande de devis recouvre la scène en montant.
+  // Timeline de la scène 9 : l'éblouissement se dissipe, le titre se pose ligne à ligne,
+  // puis la demande de devis recouvre la scène en montant.
   enregistrer('s09', ({ $, chrono }) => {
     const tl = chrono();
     tl.fromTo($('[data-voile]'), { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.14);
@@ -132,5 +147,8 @@ const { contact, devis } = donnees;
       0.22,
     );
     entree(tl, $('[data-suite]'), 0.44, { duree: 0.07 });
+    // La feuille de devis monte par-dessus : le texte s'efface pour ne pas rester à côté d'elle.
+    sortie(tl, [...$('[data-entree]'), ...$('[data-ligne]'), ...$('[data-suite]')], 0.68, 0.14);
+    tl.to($('[data-voile]'), { opacity: 0, duration: 0.14 }, 0.7);
   });
 </script>

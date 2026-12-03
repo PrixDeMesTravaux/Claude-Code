@@ -300,10 +300,12 @@ main {
 
 /* Avec le film : la section est haute, son plan reste collé à l'écran pendant qu'on la parcourt.
    Les sections se chevauchent d'un écran : une scène prend le relais à l'instant où la précédente
-   se décolle, sans temps mort. Seul le plan de la scène en cours reçoit les clics. */
+   se décolle, sans temps mort. Une section qui arrive recouvre donc la fin de la précédente :
+   elle laisse passer les clics, et seul le plan de la scène en cours les reçoit. */
 .film .scene {
   height: calc(var(--duree) * 1svh);
   margin-bottom: -100svh;
+  pointer-events: none;
 }
 
 .film .scene > .scene__plan {
@@ -312,7 +314,6 @@ main {
   height: 100svh;
   min-height: 0;
   overflow: hidden;
-  pointer-events: none;
 }
 
 .film .scene.est-active > .scene__plan {
@@ -347,14 +348,14 @@ main {
 
 @media (min-width: 560px) and (orientation: landscape) {
   .scene__voile {
-    background: linear-gradient(90deg, rgb(10 14 20 / 0.84) 0%, rgb(10 14 20 / 0.58) 28%, rgb(10 14 20 / 0) 58%);
+    background: linear-gradient(90deg, rgb(10 14 20 / 0.9) 0%, rgb(10 14 20 / 0.72) 30%, rgb(10 14 20 / 0) 62%);
   }
 
   .scene__texte {
     align-self: center;
     align-content: center;
     gap: 1.25rem;
-    width: min(46vw, 40rem);
+    width: min(42vw, 40rem);
     min-height: 0;
     padding: 1.5rem 0 1.5rem var(--marge);
   }

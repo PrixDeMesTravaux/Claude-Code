@@ -13,7 +13,7 @@ const scene = donnees.scenes.find((s) => s.id === 's07')!;
   class="scene scene--liste s07"
   id={scene.ancre}
   data-scene={scene.id}
-  data-arrivee="0.8"
+  data-arrivee="0.76"
   aria-labelledby="s07-titre"
   style={`--duree-d:${scene.duree.desktop};--duree-m:${scene.duree.mobile}`}
 >
@@ -302,13 +302,15 @@ const scene = donnees.scenes.find((s) => s.id === 's07')!;
       const tl = c.chrono();
       tl.fromTo($('[data-voile]'), { opacity: 0 }, { opacity: 1, duration: 0.08 }, 0.01);
       entree(tl, $('[data-entree]'), 0.04);
-      tl.to(etat, { t: 1, duration: 0.62, onUpdate: dessiner }, 0.16);
-      sortie(tl, [...$('[data-entree]'), parcours], 0.92);
-      tl.to($('[data-voile]'), { opacity: 0, duration: 0.07 }, 0.93);
+      tl.fromTo(parcours, { opacity: 0 }, { opacity: 1, duration: 0.05 }, 0.11);
+      tl.to(etat, { t: 1, duration: 0.56, onUpdate: dessiner }, 0.15);
+      // Le texte s'efface avant que la caméra ne plonge vers la cabine (fin du film de la scène).
+      sortie(tl, [...$('[data-entree]'), parcours], 0.81, 0.07);
+      tl.to($('[data-voile]'), { opacity: 0, duration: 0.07 }, 0.82);
     } else {
       const { tl, nettoyer } = sceneListe(c);
       nettoyerListe = nettoyer;
-      tl.to(etat, { t: 1, duration: 0.74, onUpdate: dessiner }, 0.1);
+      tl.to(etat, { t: 1, duration: 0.6, onUpdate: dessiner }, 0.1);
     }
 
     tracer();
