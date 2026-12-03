@@ -322,9 +322,10 @@ const cleTurnstile = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || undefined;
     align-items: start;
   }
 
+  /* Case à cocher : 44 px de côté, la taille minimale d'une cible tactile */
   .accord input {
-    width: 2rem;
-    height: 2rem;
+    width: 2.75rem;
+    height: 2.75rem;
     margin: 0;
     accent-color: var(--encre);
     cursor: pointer;
@@ -343,11 +344,13 @@ const cleTurnstile = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || undefined;
     color: inherit;
   }
 
+  /* Petit écran : le bouton prend toute la largeur de la case, sans jamais la dépasser */
   .case--signature .bouton {
-    justify-self: start;
+    justify-self: stretch;
+    min-width: 0;
     min-height: 3.5rem;
-    padding-inline: 2rem;
-    font-size: 1.5rem;
+    padding-inline: 1rem;
+    font-size: 1.375rem;
   }
 
   .feuille :focus-visible {
@@ -459,6 +462,12 @@ const cleTurnstile = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || undefined;
   }
 
   @media (min-width: 700px) {
+    .case--signature .bouton {
+      justify-self: start;
+      padding-inline: 2rem;
+      font-size: 1.5rem;
+    }
+
     .cases {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
