@@ -1,0 +1,159 @@
+---
+// Scène 3 — Le dépôt aujourd'hui.
+// Travelling le long de la flotte alignée. Trois compteurs montent avec le scroll
+// et redescendent quand on remonte.
+import donnees from '../../data/scenes.json';
+import Affiche from '../Affiche.astro';
+
+const scene = donnees.scenes.find((s) => s.id === 's03')!;
+---
+
+<section
+  class="scene s03"
+  id={scene.ancre}
+  data-scene={scene.id}
+  data-arrivee="0.85"
+  aria-labelledby="s03-titre"
+  style={`--duree-d:${scene.duree.desktop};--duree-m:${scene.duree.mobile}`}
+>
+  <Affiche scene={scene.id} />
+  <div class="scene__plan">
+    <div class="scene__voile" data-voile></div>
+    <div class="scene__texte">
+      <div class="s03__tete">
+        <p class="surtitre" data-entree>{scene.surtitre}</p>
+        <h2 class="titre titre--2" id="s03-titre" data-entree>{scene.titre}</h2>
+      </div>
+      <dl class="compteurs">
+        {
+          scene.compteurs!.map((compteur) => (
+            <div class="compteur" data-entree>
+              <dt>{compteur.libelle}</dt>
+              <dd>
+                <span class="sr-only">
+                  {compteur.valeur}
+                  {compteur.suffixe}
+                </span>
+                <span aria-hidden="true">
+                  <span data-compteur={compteur.valeur}>{compteur.valeur}</span>
+                  {compteur.suffixe && <span class="compteur__suffixe">{compteur.suffixe}</span>}
+                </span>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .s03__tete {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .compteurs {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  /* Mobile : compteurs empilés, le chiffre à gauche et son libellé à droite */
+  .compteur {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: 0.875rem;
+    padding: 0.25rem 0;
+    border-top: 1px solid rgb(242 244 245 / 0.2);
+  }
+
+  .compteur dd {
+    flex: none;
+    min-width: 2.6ch;
+    font-family: var(--police-titre);
+    font-size: clamp(3.25rem, 2rem + 6vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--signal);
+  }
+
+  .compteur dt {
+    font-size: 1.0625rem;
+    line-height: 1.25;
+  }
+
+  .compteur__suffixe {
+    margin-left: 0.04em;
+  }
+
+  @media (min-width: 560px) and (orientation: landscape) {
+    /* Grand format : titre en haut à gauche, compteurs en ligne sur le bas de l'image */
+    .s03 .scene__voile {
+      background:
+        linear-gradient(0deg, rgb(10 14 20 / 0.88) 0%, rgb(10 14 20 / 0.6) 20%, rgb(10 14 20 / 0) 42%),
+        linear-gradient(135deg, rgb(10 14 20 / 0.6) 0%, rgb(10 14 20 / 0) 42%);
+    }
+
+    .s03 .scene__texte {
+      align-self: stretch;
+      grid-template-rows: 1fr auto;
+      align-content: stretch;
+      width: auto;
+      padding: 4svh var(--marge) 4svh;
+    }
+
+    .s03__tete {
+      align-self: start;
+      max-width: 34rem;
+    }
+
+    .compteurs {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.5rem, 4vw, 5rem);
+      max-width: 82rem;
+    }
+
+    .compteur {
+      flex-direction: column-reverse;
+      align-items: flex-start;
+      gap: 0.25rem;
+      padding: 0.75rem 0 0;
+      border-top: 3px solid var(--marquage);
+    }
+
+    .compteur dd {
+      font-size: min(clamp(4.5rem, 2rem + 9vw, 10.5rem), 22svh);
+      line-height: 0.9;
+    }
+
+    .compteur dt {
+      font-size: var(--t-sous);
+    }
+  }
+</style>
+
+<script>
+  import { enregistrer, sceneTexte } from '../../scripts/moteur';
+
+  // Timeline de la scène 3 : les compteurs montent avec le scroll, et redescendent si l'on remonte.
+  enregistrer('s03', (c) => {
+    const tl = sceneTexte(c, { fin: 0.92 });
+    c.$('[data-compteur]').forEach((element, i) => {
+      const cible = Number(element.dataset.compteur);
+      const etat = { v: 0 };
+      const ecrire = () => {
+        element.textContent = String(Math.round(etat.v));
+      };
+      tl.fromTo(etat, { v: 0 }, { v: cible, duration: 0.5, ease: 'power2.out', onUpdate: ecrire }, 0.18 + i * 0.06);
+      ecrire();
+    });
+    return () => {
+      c.$('[data-compteur]').forEach((element) => {
+        element.textContent = element.dataset.compteur ?? '';
+      });
+    };
+  });
+</script>

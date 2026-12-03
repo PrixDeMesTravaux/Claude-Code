@@ -1,0 +1,193 @@
+---
+// Scène 6 — Réalisations.
+// Le film s'assombrit. Des photos en bandes inclinées (même angle, 14 px d'écart) tombent
+// et forment un collage. Les clients sont cités en toutes lettres : aucun logo dans le film.
+// Compact : deux bandes par ligne, angle réduit.
+import donnees from '../../data/scenes.json';
+import Affiche from '../Affiche.astro';
+
+const scene = donnees.scenes.find((s) => s.id === 's06')!;
+---
+
+<section
+  class="scene s06"
+  id={scene.ancre}
+  data-scene={scene.id}
+  data-arrivee="0.8"
+  aria-labelledby="s06-titre"
+  style={`--duree-d:${scene.duree.desktop};--duree-m:${scene.duree.mobile}`}
+>
+  <Affiche scene={scene.id} />
+  <div class="scene__plan">
+    <div class="scene__voile" data-voile></div>
+
+    <ul class="bandes" data-bandes>
+      {
+        scene.bandes!.map((bande) => (
+          <li class="bande" data-bande>
+            <img src={bande.image} alt={bande.alt} width="560" height="860" loading="lazy" decoding="async" />
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="s06__texte">
+      <p class="surtitre" data-entree>{scene.surtitre}</p>
+      <h2 class="titre titre--2" id="s06-titre" data-entree>{scene.titre}</h2>
+      <ul class="clients" aria-label="Clients">
+        {scene.clients!.map((client) => <li data-client>{client}</li>)}
+      </ul>
+      <p class="s06__note" data-suite>{scene.note}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .s06 {
+    /* Hauteur d'une bande, pente (tangente de l'angle) et écart entre deux bandes */
+    --hb: 11svh;
+    --pente: 0.123; /* tan(7°) */
+    --ecart: 14px;
+    --d: calc(var(--hb) * var(--pente));
+  }
+
+  .s06 .scene__voile {
+    background: rgb(10 14 20 / 0.78);
+  }
+
+  .s06 .scene__plan {
+    align-content: space-between;
+    gap: 1rem;
+  }
+
+  /* ---- Bandes : des parallélogrammes qui se recouvrent de la largeur de leur pente */
+  .bandes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: var(--ecart);
+    padding: 1rem var(--marge) 0;
+  }
+
+  .bande {
+    height: var(--hb);
+    clip-path: polygon(var(--d) 0, 100% 0, calc(100% - var(--d)) 100%, 0 100%);
+    will-change: transform;
+  }
+
+  /* La bande de droite recule sous la pente de sa voisine : il reste 14 px entre les deux */
+  .bande:nth-child(even) {
+    margin-left: calc(var(--ecart) - var(--d));
+  }
+
+  .bande img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .s06__texte {
+    display: grid;
+    gap: 0.875rem;
+    padding: 0 var(--marge) calc(5.5rem + env(safe-area-inset-bottom));
+  }
+
+  /* ---- Clients : une liste typographique, comme les destinations d'un panneau */
+  .clients {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1.25rem;
+  }
+
+  .clients li {
+    padding: 0.25rem 0;
+    border-top: 1px solid rgb(242 244 245 / 0.22);
+    font-family: var(--police-titre);
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  :global(html.film) .clients li {
+    opacity: 0;
+  }
+
+  .s06__note {
+    font-size: 1rem;
+    line-height: 1.35;
+    color: var(--brume);
+  }
+
+  @media (min-width: 560px) and (orientation: landscape) {
+    .s06 {
+      --hb: min(60svh, 36rem);
+      --pente: 0.2126; /* tan(12°) */
+    }
+
+    .s06 .scene__plan {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+      align-content: center;
+      align-items: center;
+      gap: clamp(1.5rem, 4vw, 4rem);
+      padding-right: calc(var(--marge) + 1.5rem);
+    }
+
+    .s06__texte {
+      order: -1;
+      gap: 1.125rem;
+      padding: 0 0 0 var(--marge);
+    }
+
+    /* Une seule ligne de six bandes */
+    .bandes {
+      display: flex;
+      padding: 0;
+    }
+
+    .bande {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+
+    .bande:nth-child(n + 2) {
+      margin-left: calc(var(--ecart) - var(--d));
+    }
+  }
+
+  /* Téléphone couché : la liste des clients passe sur trois colonnes */
+  @media (orientation: landscape) and (max-height: 520px) {
+    .clients {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .clients li {
+      font-size: 1.375rem;
+    }
+  }
+</style>
+
+<script>
+  import { enregistrer, entree, sortie } from '../../scripts/moteur';
+
+  // Timeline de la scène 6 : le film s'assombrit, les bandes tombent une à une, les clients s'alignent.
+  enregistrer('s06', ({ $, chrono, plan }) => {
+    const tl = chrono();
+    const voile = $('[data-voile]');
+    const bandes = $('[data-bande]');
+    const clients = $('[data-client]');
+
+    tl.fromTo(voile, { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.01);
+    entree(tl, $('[data-entree]'), 0.06);
+    tl.fromTo(
+      bandes,
+      { y: () => -plan.offsetHeight, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.2, stagger: 0.055, ease: 'power2.in' },
+      0.12,
+    );
+    tl.fromTo(clients, { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.06, stagger: 0.03, ease: 'power2.out' }, 0.48);
+    entree(tl, $('[data-suite]'), 0.7);
+    sortie(tl, [...$('[data-entree]'), ...$('[data-suite]'), ...clients, ...$('[data-bandes]')], 0.91);
+    tl.to(voile, { opacity: 0, duration: 0.07 }, 0.93);
+  });
+</script>

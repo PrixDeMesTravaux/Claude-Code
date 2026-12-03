@@ -1,0 +1,414 @@
+---
+// Scène 5 — La route des métiers.
+// Grand format : le plan reste collé, la route défile, le camion s'arrête sous six panneaux routiers
+// (un par métier). Les panneaux sont du HTML posé sur le film : ils avancent à la vitesse de la route.
+// Compact : pas de défilement horizontal. Le camion roule en bandeau en haut de l'écran,
+// les six panneaux défilent en dessous, empilés comme sur un mât directionnel.
+import donnees from '../../data/scenes.json';
+import Affiche from '../Affiche.astro';
+
+const scene = donnees.scenes.find((s) => s.id === 's05')!;
+const arrets = scene.arrets!;
+---
+
+<section
+  class="scene scene--liste s05"
+  id={scene.ancre}
+  data-scene={scene.id}
+  data-arrivee="0.07"
+  data-repere={JSON.stringify(scene.repere)}
+  aria-labelledby="s05-titre"
+  style={`--duree-d:${scene.duree.desktop};--duree-m:${scene.duree.mobile}`}
+>
+  <Affiche scene={scene.id} />
+  <div class="scene__plan">
+    <div class="scene__volet" data-volet>
+      <div class="scene__liste" data-liste>
+        <div class="s05__tete" data-tete>
+          <h2 class="s05__titre" id="s05-titre">{scene.titre}</h2>
+          <ol class="s05__bornes" aria-hidden="true">
+            {arrets.map(() => <li data-borne />)}
+          </ol>
+        </div>
+
+        <ol class="s05__piste" data-piste>
+          {
+            arrets.map((arret, i) => (
+              <li class="potence" style={`--i:${i}`}>
+                <span class="potence__bras" />
+                <span class="potence__mat" />
+                <article class={`panneau panneau--${arret.type}`}>
+                  <div class="panneau__tete">
+                    <span class="panneau__cartouche" aria-hidden="true">
+                      {arret.cartouche}
+                    </span>
+                    <h3>{arret.titre}</h3>
+                  </div>
+                  {arret.panneau && (
+                    <p class="panneau__direction">
+                      <svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true">
+                        <path d="M1 8h19M14 2l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2.5" />
+                      </svg>
+                      {arret.panneau}
+                    </p>
+                  )}
+                  <p class="panneau__texte">{arret.texte}</p>
+                </article>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .s05__tete {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .s05__titre {
+    font-family: var(--police-titre);
+    font-size: var(--t-titre-2);
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .s05__bornes {
+    display: none;
+  }
+
+  /* Par défaut (compact, ou sans animation) : les panneaux sont empilés */
+  .s05__piste {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 0.875rem;
+  }
+
+  .potence__bras,
+  .potence__mat {
+    display: none;
+  }
+
+  /* ---- Panneau routier : fond de couleur, listel blanc à l'intérieur du bord */
+  .panneau {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    height: 100%;
+    padding: 1.125rem 1.25rem 1.25rem;
+    border: 4px solid var(--fond);
+    border-radius: 0.625rem;
+    background: var(--fond);
+    color: var(--texte);
+    box-shadow:
+      inset 0 0 0 3px var(--listel),
+      0 10px 30px rgb(0 0 0 / 0.35);
+    --fond: var(--autoroute);
+    --texte: #fff;
+    --listel: #fff;
+  }
+
+  /* Route nationale : panneau blanc, cartouche rouge */
+  .panneau--nationale {
+    --fond: var(--papier);
+    --texte: var(--encre);
+    --listel: var(--encre);
+  }
+
+  /* Frontière : bleu européen, couronne d'étoiles */
+  .panneau--frontiere {
+    --fond: #0c3a94;
+  }
+
+  .panneau__tete {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .panneau h3 {
+    font-family: var(--police-titre);
+    font-size: clamp(1.75rem, 1.2rem + 1.7vw, 2.75rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+
+  .panneau__cartouche {
+    flex: none;
+    display: grid;
+    place-items: center;
+    min-width: 2.75rem;
+    height: 2rem;
+    padding: 0 0.5rem;
+    border: 2px solid currentColor;
+    border-radius: 999px;
+    font-family: var(--police-mono);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .panneau--nationale .panneau__cartouche {
+    border-color: var(--cmr);
+    border-radius: 0.25rem;
+    background: var(--cmr);
+    color: #fff;
+  }
+
+  .panneau--frontiere .panneau__cartouche {
+    width: 2.875rem;
+    height: 2.875rem;
+    min-width: 0;
+    padding: 0;
+    border: 4px dotted var(--signal);
+    border-radius: 50%;
+  }
+
+  .panneau__direction {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--police-mono);
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--signal);
+  }
+
+  .panneau__texte {
+    font-size: var(--t-texte);
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+
+  /* ---- Compact, avec le film : un trait de chaussée sépare le bandeau du volet */
+  @media not all and (min-width: 560px) and (orientation: landscape) {
+    :global(html.film) .s05 .scene__volet {
+      border-top: 3px solid var(--asphalte);
+    }
+
+    :global(html.film) .s05__piste {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ---- Grand format, avec le film : les panneaux sont plantés le long de la route */
+  @media (min-width: 560px) and (orientation: landscape) {
+    :global(html.film) .s05 .scene__volet,
+    :global(html.film) .s05 .scene__liste {
+      display: contents;
+    }
+
+    :global(html.film) .s05__tete {
+      position: absolute;
+      left: var(--marge);
+      bottom: 3.5svh;
+      z-index: 1;
+      grid-auto-flow: column;
+      align-items: center;
+      gap: 1.25rem;
+      margin: 0;
+    }
+
+    :global(html.film) .s05__titre {
+      font-size: clamp(1.5rem, 1rem + 1.4vw, 2.25rem);
+      text-shadow: 0 2px 12px rgb(0 0 0 / 0.6);
+    }
+
+    /* Six bornes : celle de l'arrêt en cours s'allume */
+    :global(html.film) .s05__bornes {
+      display: flex;
+      gap: 0.375rem;
+    }
+
+    .s05__bornes li {
+      width: 1.5rem;
+      height: 0.375rem;
+      border-radius: 2px;
+      background: rgb(242 244 245 / 0.4);
+      transition: background-color 0.2s;
+    }
+
+    .s05__bornes li:global(.est-active) {
+      background: var(--signal);
+    }
+
+    :global(html.film) .s05__piste {
+      position: absolute;
+      inset: 0;
+      display: block;
+      will-change: transform;
+    }
+
+    /* Une potence : le mât est planté au bord de la route, le panneau pend au bras, au-dessus du camion.
+       --pas-ecran et --pied sont calculés par le script à partir de la taille réelle de l'image. */
+    :global(html.film) .potence {
+      --haut: calc(var(--h-entete) + var(--h-route) + 1rem);
+      position: absolute;
+      top: var(--haut);
+      left: calc(var(--i) * var(--pas-ecran, 60vw));
+      width: min(37rem, 44vw);
+      height: calc(var(--pied, 76svh) - var(--haut));
+      padding-right: 2.5rem;
+      translate: -100% 0;
+    }
+
+    :global(html.film) .potence__bras {
+      display: block;
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 6%;
+      height: 0.625rem;
+      border-radius: 2px;
+      background: linear-gradient(#6b7786, #2b323c);
+    }
+
+    :global(html.film) .potence__mat {
+      display: block;
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 0.75rem;
+      border-radius: 2px 2px 0 0;
+      background: linear-gradient(90deg, #6b7786, #2b323c 65%);
+    }
+
+    :global(html.film) .potence .panneau {
+      height: auto;
+      margin-top: 1.5rem;
+    }
+
+    /* Les deux suspentes entre le bras et le panneau */
+    :global(html.film) .potence .panneau::before,
+    :global(html.film) .potence .panneau::after {
+      content: '';
+      position: absolute;
+      bottom: 100%;
+      width: 0.375rem;
+      height: 1.25rem;
+      background: #2b323c;
+    }
+
+    :global(html.film) .potence .panneau::before {
+      left: 16%;
+    }
+
+    :global(html.film) .potence .panneau::after {
+      right: 16%;
+    }
+  }
+
+  /* Téléphone couché : panneaux plus compacts */
+  @media (orientation: landscape) and (max-height: 520px) {
+    .panneau {
+      gap: 0.25rem;
+      padding: 0.625rem 0.875rem 0.75rem;
+    }
+
+    .panneau h3 {
+      font-size: 1.5rem;
+    }
+
+    .panneau__texte {
+      font-size: 1rem;
+      line-height: 1.25;
+    }
+  }
+</style>
+
+<script>
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { enregistrer, sceneListe } from '../../scripts/moteur';
+
+  /** Dimensions des images du film en grand format. */
+  const IMAGE = { largeur: 1920, hauteur: 1080 };
+  /** Rythme de la scène en grand format : durée d'un arrêt et d'un trajet (unités arbitraires). */
+  const ARRET = 0.62;
+  const TRAJET = 1;
+
+  interface Repere {
+    pas: number;
+    mat: number;
+    pied: number;
+    cadreDepart: number;
+    cadreCroisiere: number;
+    finRecadrage: number;
+  }
+
+  // Timeline de la scène 5.
+  enregistrer('s05', (c) => {
+    const { scene, plan, grand, $, chrono, ecran } = c;
+    const piste = $('[data-piste]')[0];
+
+    if (grand) {
+      const r = JSON.parse(scene.dataset.repere ?? '{}') as Repere;
+      const potences = $('.potence');
+      const bornes = $('[data-borne]');
+      const dernier = potences.length - 1;
+      const etat = { arret: 0 };
+      let echelle = 1;
+
+      // Décalage de la caméra par rapport au camion : même courbe que dans le film.
+      const cadre = (p: number) => {
+        const k = Math.min(1, Math.max(0, p / r.finRecadrage));
+        return r.cadreDepart + (r.cadreCroisiere - r.cadreDepart) * k * k * (3 - 2 * k);
+      };
+
+      const placer = () => {
+        const progression = etat.arret / dernier;
+        c.film(progression);
+        // La piste avance par les mêmes pas que les images du film : panneaux et route restent solidaires.
+        const p = c.caler(progression);
+        const x = plan.offsetWidth / 2 + (r.mat - r.pas * dernier * p - cadre(p)) * echelle;
+        piste.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
+        const enCours = Math.round(etat.arret);
+        bornes.forEach((borne, i) => borne.classList.toggle('est-active', i === enCours));
+      };
+
+      // L'image du film couvre l'écran : on retrouve son échelle pour poser les panneaux au bon endroit.
+      const mesurer = () => {
+        const l = ecran.clientWidth || window.innerWidth;
+        const h = ecran.clientHeight || window.innerHeight;
+        echelle = Math.max(l / IMAGE.largeur, h / IMAGE.hauteur);
+        scene.style.setProperty('--pas-ecran', `${(r.pas * echelle).toFixed(1)}px`);
+        scene.style.setProperty('--pied', `${((h - IMAGE.hauteur * echelle) / 2 + r.pied * echelle).toFixed(1)}px`);
+        placer();
+      };
+
+      // Le camion marque l'arrêt sous chaque panneau, puis repart.
+      const total = ARRET * (dernier + 1) + TRAJET * dernier;
+      const instant = (u: number) => 0.03 + (u / total) * 0.94;
+      const tl = chrono({ onUpdate: placer });
+      const tete = $('[data-tete]');
+      tl.fromTo([piste, ...tete], { opacity: 0 }, { opacity: 1, duration: 0.03 }, 0);
+      for (let i = 0; i < dernier; i++) {
+        const depart = ARRET * (i + 1) + TRAJET * i;
+        tl.to(etat, { arret: i + 1, duration: instant(TRAJET) - instant(0), ease: 'power2.inOut' }, instant(depart));
+      }
+      tl.to([piste, ...tete], { opacity: 0, duration: 0.03 }, 0.97);
+
+      mesurer();
+      ScrollTrigger.addEventListener('refreshInit', mesurer);
+      return () => {
+        ScrollTrigger.removeEventListener('refreshInit', mesurer);
+        piste.style.transform = '';
+        scene.style.removeProperty('--pas-ecran');
+        scene.style.removeProperty('--pied');
+        bornes.forEach((borne) => borne.classList.remove('est-active'));
+      };
+    }
+
+    // ---- Compact : le film monte en bandeau, la liste défile dans le volet.
+    return sceneListe(c).nettoyer;
+  });
+</script>

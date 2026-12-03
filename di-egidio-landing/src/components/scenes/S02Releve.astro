@@ -1,0 +1,36 @@
+---
+// Scène 2 — La relève.
+// Le camion de 1973 devient un ensemble articulé d'aujourd'hui, au même endroit.
+import donnees from '../../data/scenes.json';
+import Affiche from '../Affiche.astro';
+
+const scene = donnees.scenes.find((s) => s.id === 's02')!;
+---
+
+<section
+  class="scene s02"
+  id={scene.ancre}
+  data-scene={scene.id}
+  data-arrivee="0.75"
+  aria-labelledby="s02-titre"
+  style={`--duree-d:${scene.duree.desktop};--duree-m:${scene.duree.mobile}`}
+>
+  <Affiche scene={scene.id} />
+  <div class="scene__plan">
+    <div class="scene__voile" data-voile></div>
+    <div class="scene__texte">
+      <p class="surtitre" data-entree>{scene.surtitre}</p>
+      <h2 class="titre" id="s02-titre" data-entree>{scene.titre}</h2>
+      <p class="texte" data-suite>{scene.texte}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { enregistrer, sceneTexte } from '../../scripts/moteur';
+
+  // Timeline de la scène 2 : le titre arrive pendant que le camion de 1973 devient celui d'aujourd'hui.
+  enregistrer('s02', (c) => {
+    sceneTexte(c, { suite: 0.5, fin: 0.9 });
+  });
+</script>

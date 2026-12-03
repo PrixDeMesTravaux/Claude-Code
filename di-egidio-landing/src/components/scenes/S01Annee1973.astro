@@ -1,0 +1,116 @@
+---
+// Scène 1 — 1973.
+// Même cadrage que la fin de la scène 0, en sépia : le premier camion. L'image passe à la couleur
+// pendant que l'année défile de 1973 à aujourd'hui, comme un compteur kilométrique.
+import donnees from '../../data/scenes.json';
+import Affiche from '../Affiche.astro';
+
+const scene = donnees.scenes.find((s) => s.id === 's01')!;
+const annee = scene.annee!;
+const chiffres = [...String(annee.debut)].map(Number);
+const bande = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+---
+
+<section
+  class="scene s01"
+  id={scene.ancre}
+  data-scene={scene.id}
+  data-arrivee="0.86"
+  aria-labelledby="s01-titre"
+  style={`--duree-d:${scene.duree.desktop};--duree-m:${scene.duree.mobile}`}
+>
+  <Affiche scene={scene.id} />
+  <div class="scene__plan">
+    <div class="scene__voile" data-voile></div>
+    <div class="scene__texte">
+      <p class="surtitre" data-entree>{scene.surtitre}</p>
+      <p class="s01__annee" aria-hidden="true" data-odometre data-debut={annee.debut} data-fin={annee.fin} data-entree>
+        {
+          chiffres.map((chiffre) => (
+            <span class="rouleau">
+              <span class="rouleau__bande" style={`--pos:${chiffre}`}>
+                {bande.map((n) => (
+                  <span>{n}</span>
+                ))}
+              </span>
+            </span>
+          ))
+        }
+      </p>
+      <h2 class="titre" id="s01-titre" data-entree>
+        <span class="sr-only">{annee.debut}. </span>{scene.titre}
+      </h2>
+      <p class="texte" data-suite>{scene.texte}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Compteur à rouleaux : chaque chiffre est une bande verticale qui tourne */
+  .s01__annee {
+    display: flex;
+    margin: -0.04em 0 -0.06em -0.02em;
+    font-family: var(--police-titre);
+    font-size: var(--t-geant);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--marquage);
+  }
+
+  .rouleau {
+    display: block;
+    width: 0.5em;
+    height: 0.86em;
+    overflow: hidden;
+  }
+
+  .rouleau__bande {
+    display: block;
+    transform: translateY(calc(var(--pos) * -0.86em));
+    will-change: transform;
+  }
+
+  .rouleau__bande > span {
+    display: grid;
+    place-items: center;
+    height: 0.86em;
+    line-height: 0.86em;
+  }
+</style>
+
+<script>
+  import { enregistrer, sceneTexte } from '../../scripts/moteur';
+
+  /**
+   * Position de chaque rouleau pour une valeur donnée, comme sur un compteur kilométrique :
+   * les unités tournent en continu, un rouleau n'avance que pendant que son voisin passe de 9 à 0.
+   */
+  function positions(valeur: number, rouleaux: number): number[] {
+    const resultat: number[] = [];
+    let entier = Math.floor(valeur);
+    let report = valeur - entier;
+    for (let i = 0; i < rouleaux; i++) {
+      const chiffre = entier % 10;
+      resultat.unshift(chiffre + report);
+      if (chiffre !== 9) report = 0;
+      entier = Math.floor(entier / 10);
+    }
+    return resultat;
+  }
+
+  // Timeline de la scène 1 : le texte arrive, puis l'année défile de 1973 à aujourd'hui.
+  enregistrer('s01', (c) => {
+    const tl = sceneTexte(c, { suite: 0.62, fin: 0.92 });
+    const odometre = c.$('[data-odometre]')[0];
+    const bandes = c.$('.rouleau__bande');
+    const debut = Number(odometre.dataset.debut);
+    const fin = Number(odometre.dataset.fin);
+    const etat = { annee: debut };
+    const tourner = () => positions(etat.annee, bandes.length).forEach((p, i) => bandes[i].style.setProperty('--pos', p.toFixed(3)));
+    tl.to(etat, { annee: fin, duration: 0.5, ease: 'power1.inOut', onUpdate: tourner }, 0.24);
+    return () => {
+      etat.annee = debut;
+      tourner();
+    };
+  });
+</script>

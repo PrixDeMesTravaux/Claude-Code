@@ -1,0 +1,103 @@
+---
+// Scène 8 — Recrutement.
+// On est passé dans la cabine : vue du conducteur, la route devant soi.
+// Le bouton « Postuler » renvoie vers la page du site actuel si elle est renseignée dans scenes.json,
+// sinon il ouvre le mini-formulaire de candidature (composant Candidature).
+// Compact : le bouton reste en bas de l'écran pendant toute la scène.
+import donnees from '../../data/scenes.json';
+import Affiche from '../Affiche.astro';
+
+const scene = donnees.scenes.find((s) => s.id === 's08')!;
+const lien = scene.lienExterne?.trim();
+---
+
+<section
+  class="scene s08"
+  id={scene.ancre}
+  data-scene={scene.id}
+  data-arrivee="0.55"
+  aria-labelledby="s08-titre"
+  style={`--duree-d:${scene.duree.desktop};--duree-m:${scene.duree.mobile}`}
+>
+  <Affiche scene={scene.id} />
+  <div class="scene__plan">
+    <div class="scene__voile" data-voile></div>
+    <div class="scene__texte">
+      <p class="surtitre" data-entree>{scene.surtitre}</p>
+      <h2 class="titre" id="s08-titre" data-entree>{scene.titre}</h2>
+      <p class="texte" data-entree>{scene.texte}</p>
+      <p class="s08__action" data-entree>
+        {
+          lien ? (
+            <a class="bouton" href={lien} target="_blank" rel="noopener" data-suivi="Postuler : site">
+              {scene.bouton}
+            </a>
+          ) : (
+            <a class="bouton" href={`mailto:${donnees.contact.email}?subject=Candidature`} data-candidature-ouvrir data-suivi="Postuler : formulaire">
+              {scene.bouton}
+            </a>
+          )
+        }
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .s08 .scene__voile {
+    background: linear-gradient(180deg, rgb(10 14 20 / 0) 46%, rgb(10 14 20 / 0.8) 64%, var(--nuit) 80%);
+  }
+
+  .s08 .scene__texte {
+    padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  }
+
+  /* Compact : bouton sur toute la largeur, en bas de l'écran */
+  .s08__action {
+    display: grid;
+    margin-top: 0.5rem;
+  }
+
+  .s08__action .bouton {
+    min-height: 3.5rem;
+    font-size: 1.5rem;
+  }
+
+  @media (min-width: 560px) and (orientation: landscape) {
+    /* Grand format : le texte se pose à droite, sur la planche de bord */
+    .s08 .scene__voile {
+      background: linear-gradient(270deg, rgb(10 14 20 / 0.86) 0%, rgb(10 14 20 / 0.6) 30%, rgb(10 14 20 / 0) 60%);
+    }
+
+    .s08 .scene__texte {
+      justify-self: end;
+      align-self: end;
+      width: min(44vw, 38rem);
+      padding: 1.5rem calc(var(--marge) + 1.5rem) 6svh 0;
+    }
+
+    .s08__action {
+      display: block;
+    }
+  }
+</style>
+
+<script>
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { enregistrer, sceneTexte } from '../../scripts/moteur';
+
+  // Timeline de la scène 8 : le texte arrive sur la planche de bord, et repart avant l'éblouissement.
+  enregistrer('s08', (c) => {
+    sceneTexte(c, { fin: 0.82 });
+    if (c.grand) return;
+    // Compact : pendant la scène, le bouton Appeler remonte pour laisser la place au bouton Postuler.
+    const racine = document.documentElement;
+    ScrollTrigger.create({
+      trigger: c.scene,
+      start: 'top top',
+      end: 'bottom bottom',
+      onToggle: (self) => racine.classList.toggle('postuler-visible', self.isActive),
+    });
+    return () => racine.classList.remove('postuler-visible');
+  });
+</script>

@@ -1,0 +1,174 @@
+---
+// Scène 0 — Entrée par le logo.
+// Écran sombre, logo en grand. Au scroll, on zoome à travers le creux du « D » :
+// un masque SVG perce l'écran et ouvre sur le dépôt de Marange-Silvange à l'aube.
+import donnees from '../../data/scenes.json';
+import Affiche from '../Affiche.astro';
+import { composer, tracerMot, GLYPHES, GRAISSE } from '../../lib/logotype.mjs';
+
+const scene = donnees.scenes.find((s) => s.id === 's00')!;
+const mot = composer('DI EGIDIO');
+const demi = mot.largeur / 2;
+// Le logotype est centré sur l'origine, puis incliné.
+const transformation = `skewX(-10) translate(${-demi},-50)`;
+// Centre du creux du premier « D » : c'est le point visé par le zoom.
+const foyerX = 43 - demi;
+---
+
+<section class="scene s00" id={scene.ancre} data-scene={scene.id} style={`--duree-d:${scene.duree.desktop};--duree-m:${scene.duree.mobile}`}>
+  <Affiche scene={scene.id} prioritaire />
+  <div class="scene__plan">
+    <svg
+      class="s00__masque"
+      data-masque
+      data-largeur={mot.largeur}
+      data-foyer-x={foyerX}
+      viewBox="-530 -300 1060 600"
+      preserveAspectRatio="xMidYMid meet"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <mask id="creux-du-d" maskUnits="userSpaceOnUse" x="-9000" y="-9000" width="18000" height="18000">
+          <rect x="-9000" y="-9000" width="18000" height="18000" fill="#fff"></rect>
+          <path d={GLYPHES.D.creux} transform={transformation} fill="#000"></path>
+        </mask>
+      </defs>
+      <rect class="s00__ecran" x="-9000" y="-9000" width="18000" height="18000" mask="url(#creux-du-d)"></rect>
+      <g
+        class="s00__lettres"
+        transform={transformation}
+        fill="none"
+        stroke-width={GRAISSE}
+        stroke-linejoin="miter"
+        stroke-miterlimit="10"
+        set:html={tracerMot('DI EGIDIO')}
+      />
+    </svg>
+
+    <div class="s00__bas" data-bas>
+      <h1 class="s00__titre">
+        <span class="sr-only">{scene.titre}</span>
+        <span aria-hidden="true">{donnees.site.accroche} · depuis 1973</span>
+      </h1>
+      <p class="s00__indice">
+        {scene.indice}
+        <svg viewBox="0 0 16 24" width="16" height="24" aria-hidden="true"><path d="M8 2v18M2 14l6 7 6-7" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .s00 .scene__plan {
+    padding: 0;
+  }
+
+  .s00__masque {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .s00__ecran {
+    fill: var(--nuit);
+  }
+
+  /* Sans animation : pas de masque, l'affiche reste visible derrière un voile sombre */
+  :global(html:not(.film)) .s00__ecran {
+    mask: none;
+    opacity: 0.6;
+  }
+
+  .s00__lettres {
+    stroke: var(--marquage);
+  }
+
+  .s00__bas {
+    position: absolute;
+    inset: auto 0 0;
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+    padding: 0 var(--marge) calc(2.25rem + env(safe-area-inset-bottom));
+    text-align: center;
+  }
+
+  .s00__titre {
+    font-family: var(--police-mono);
+    font-size: var(--t-petit);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--signal);
+  }
+
+  .s00__indice {
+    display: grid;
+    justify-items: center;
+    gap: 0.625rem;
+    font-size: 1rem;
+    color: var(--brume);
+  }
+
+  .s00__indice svg {
+    color: var(--marquage);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .s00__indice svg {
+      animation: s00-descente 1.8s ease-in-out infinite;
+    }
+  }
+
+  @keyframes s00-descente {
+    50% {
+      transform: translateY(6px);
+    }
+  }
+</style>
+
+<script>
+  import { enregistrer } from '../../scripts/moteur';
+
+  // Timeline de la scène 0 : on zoome dans le creux du « D » jusqu'à ce qu'il remplisse l'écran.
+  enregistrer('s00', ({ $, chrono }) => {
+    const svg = $<SVGSVGElement>('[data-masque]')[0];
+    const largeurLogo = Number(svg.dataset.largeur);
+    const foyerX = Number(svg.dataset.foyerX);
+    const etat = { t: 0 };
+
+    // Le cadrage est recalculé à partir de la taille réelle de l'écran : le viewBox garde ses proportions.
+    const cadrer = () => {
+      const l = svg.clientWidth;
+      const h = svg.clientHeight;
+      if (!l || !h) return;
+      const ratio = l / h;
+      // Départ : le logotype occupe 80 % de la largeur, sans dépasser 22 % de la hauteur.
+      const largeurDepart = Math.max(largeurLogo / 0.8, (100 / 0.22) * ratio);
+      // Arrivée : le creux du D (environ 26 × 40 unités utiles) couvre tout l'écran.
+      const largeurArrivee = Math.min(26, 40 * ratio) * 0.8;
+      const zoomMax = largeurDepart / largeurArrivee;
+      // Zoom exponentiel : la vitesse perçue reste constante.
+      const zoom = Math.exp(etat.t * Math.log(zoomMax));
+      const largeur = largeurDepart / zoom;
+      const hauteur = largeur / ratio;
+      // Le centre glisse du milieu du logotype vers le creux du D.
+      const cx = (foyerX * (1 - 1 / zoom)) / (1 - 1 / zoomMax);
+      svg.setAttribute('viewBox', `${cx - largeur / 2} ${-hauteur / 2} ${largeur} ${hauteur}`);
+    };
+
+    const tl = chrono();
+    tl.to($('[data-bas]'), { opacity: 0, y: -24, duration: 0.14, ease: 'power1.in' }, 0.04)
+      .to(etat, { t: 1, duration: 0.84, ease: 'power1.in', onUpdate: cadrer }, 0.08)
+      .to(svg, { opacity: 0, duration: 0.1 }, 0.86);
+
+    cadrer();
+    window.addEventListener('resize', cadrer);
+    return () => {
+      window.removeEventListener('resize', cadrer);
+      svg.setAttribute('viewBox', '-530 -300 1060 600');
+    };
+  });
+</script>
