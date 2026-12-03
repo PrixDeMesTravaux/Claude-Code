@@ -107,13 +107,16 @@ const { navigation, contact, site } = donnees;
     background: transparent;
   }
 
-  :global(html.film) .entete:not(.est-plein) .entete__logo {
+  /* Le petit logo n'apparaît qu'une fois le grand logo traversé */
+  :global(html.film) .entete:not(.avec-logo) .entete__logo {
     opacity: 0;
     pointer-events: none;
   }
 
   .entete__logo {
-    display: block;
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
     flex: none;
     width: clamp(7.5rem, 5rem + 9vw, 11.5rem);
     margin-right: auto;

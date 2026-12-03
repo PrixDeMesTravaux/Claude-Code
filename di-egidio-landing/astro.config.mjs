@@ -8,5 +8,6 @@ export default defineConfig({
   output: 'static',
   compressHTML: true,
   devToolbar: { enabled: false },
-  build: { inlineStylesheets: 'auto' },
+  // Feuilles de style petites (une dizaine de Ko) : intégrées à la page, aucune requête bloquante.
+  build: { inlineStylesheets: 'always' },
 });
