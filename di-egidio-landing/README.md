@@ -1,11 +1,17 @@
 # Landing page Transports Di Egidio
 
-Page unique en « scrollytelling » : un camion roule de Marange-Silvange (1973) à Foetz (aujourd'hui),
-dix scènes pilotées par le défilement, sans coupure.
+Page unique en « scrollytelling » : de 1973 à aujourd'hui, de Marange-Silvange à Foetz, dix scènes
+pilotées par le défilement, sans coupure. Le film est fait de **vraies photos de la flotte Di Egidio**,
+animées en direct par des mouvements de caméra.
 
-> **Démo de prospection.** Le nom, le logo et les visuels servent à une présentation privée.
+> **Démo de prospection.** Le nom, le logo et les photos servent à une présentation privée.
 > Ne pas mettre en ligne publiquement sans l'accord de Di Egidio. Tant que `site.demo` vaut `true`
 > dans `src/data/scenes.json`, la page porte la balise `noindex` et la mention de démonstration.
+>
+> **Les photos ne sont pas dans le dépôt Git.** Elles appartiennent à Di Egidio. Le projet les
+> télécharge depuis le site public di-egidio.com au premier lancement, dans des dossiers ignorés par Git
+> (`sources/`, `public/photos/`, `public/posters/`, `public/realisations/`, `public/og-image.jpg`).
+> Ne pas les ajouter au dépôt tant que l'entreprise n'a pas donné son accord.
 
 ## Lancer le projet
 
@@ -17,8 +23,9 @@ npm run preview    # sert dist/ pour le contrôle final
 npm run check      # contrôle TypeScript et Astro
 ```
 
-Node 22 ou plus récent. Au premier lancement, `npm run dev` et `npm run build` génèrent les images
-de remplacement du film si le dossier `public/frames` est vide.
+Node 22 ou plus récent. Au premier lancement, `npm run dev` et `npm run build` téléchargent les photos
+(une connexion internet suffit, environ 20 Mo) et fabriquent les images du site. Les fois suivantes,
+rien n'est retéléchargé. Sans connexion, la page s'affiche avec des images grises à la place des photos.
 
 ## Où se trouve quoi
 
@@ -27,7 +34,10 @@ de remplacement du film si le dossier `public/frames` est vide.
 | Changer un texte, un chiffre, un numéro, un client | `src/data/scenes.json` |
 | Changer une couleur, une police, une taille | `src/styles/tokens.css` |
 | Modifier l'animation d'une scène | `src/components/scenes/SNN….astro` (une scène = un composant + une timeline) |
-| Lecteur d'images du film | `src/components/FrameSequence.ts` |
+| Choisir une photo, régler un mouvement de caméra | `src/data/scenes.json`, clé `plans` de la scène |
+| Liste des photos à télécharger | `scripts/photos.json` |
+| Lecteur du film (dessin des photos dans le canvas) | `src/components/FrameSequence.ts` |
+| Calcul du cadrage, partagé avec le script des photos | `src/lib/cadrage.mjs` |
 | Moteur de défilement (Lenis, ScrollTrigger, navigation) | `src/scripts/moteur.ts` |
 | Formulaire de devis | `src/components/QuoteForm.astro` et `src/scripts/formulaire.ts` |
 | Mini-formulaire de candidature | `src/components/Candidature.astro` |
@@ -42,31 +52,63 @@ Dans `scenes.json`, scène `s03`, tableau `compteurs` : changer `valeur`. Le com
 de la version sans animation et la description de la page à mettre à jour sont au même endroit
 (`site.description`).
 
-## Remplacer les images du film
+## Les photos du film
 
-Le film est une suite d'images WebP numérotées, dessinées sur un canvas selon la position de
-défilement. Les images livrées avec le projet sont des **images de remplacement** produites par
-`scripts/placeholder-frames.mjs`. Elles tiennent le cadrage et le rythme en attendant les vrais rendus.
+Le film n'est pas une vidéo. Chaque scène est faite de un ou plusieurs **plans** : une photo et un
+mouvement de caméra. Le navigateur dessine la photo dans un canvas à chaque image, selon la position
+de défilement. Le mouvement est donc continu, sans saccade, quelle que soit la vitesse du scroll.
 
-Pour poser une vraie séquence :
+### Régler un plan
 
-1. Exporter la scène en WebP, une image par fichier :
-   - `public/frames/desktop/s03_0001.webp`, `s03_0002.webp`… en 1920 × 1080 ;
-   - `public/frames/mobile/s03_0001.webp`… en 1080 × 1920.
-2. Reporter le nombre d'images dans `scenes.json`, scène concernée, clé `images` (`desktop` et `mobile`).
-3. Remplacer l'affiche fixe `public/posters/desktop/s03.webp` et `public/posters/mobile/s03.webp`
-   (affichée sans animation, en économie de données, et pendant le chargement).
-4. Retirer `public/frames/` et `public/posters/` de `.gitignore` pour versionner les vraies images,
-   ou les servir depuis un CDN en changeant `film.dossier`.
+Dans `scenes.json`, scène concernée, clé `plans` :
 
-`npm run frames` régénère toutes les images de remplacement et **écrase** le dossier : ne pas le
-lancer une fois les vraies séquences en place. Les commandes `dev` et `build` utilisent l'option
-`--si-absent`, qui ne touche à rien si des images existent.
+```json
+{
+  "photo": "03869",
+  "de": 0,
+  "desktop": [[0.38, 0.52, 1.22], [0.42, 0.5, 1.04]],
+  "mobile": [[0.33, 0.52, 1.16], [0.33, 0.52, 1.02]]
+}
+```
+
+- `photo` : nom de la photo dans `scripts/photos.json`.
+- `desktop` et `mobile` : la caméra de départ, puis celle d'arrivée. Une caméra s'écrit
+  `[fx, fy, zoom]`. `fx` et `fy` désignent le point de la photo que l'on vise, de 0 à 1 depuis le coin
+  haut gauche. `zoom` vaut 1 quand la photo couvre tout juste l'image, 1,2 quand elle est agrandie de 20 %.
+- `de` : moment de la scène (0 à 1) où le plan commence à apparaître. Deux plans se fondent l'un dans
+  l'autre. La fin d'une scène se fond dans le début de la suivante.
+- `pose` (sur la scène) : où le point visé se place à l'écran. `[0.68, 0.5]` le met à droite, pour
+  laisser la place au texte à gauche.
+- `variante` : une autre version de la même photo (sépia) qui laisse place à l'originale.
+- `enchainement` (scène 5) : `pellicule` fait défiler les photos à l'horizontale, `fondu` les enchaîne
+  sur place.
+
+En format compact (téléphone), la photo occupe le haut de l'écran sur la part `film.basCompact`
+et se fond dans le fond sombre. Le texte se pose en dessous.
+
+### Ajouter ou changer une photo
+
+1. Déclarer la photo dans `scripts/photos.json` (un nom court, le chemin du fichier, le sujet).
+   Pour une photo fournie par l'entreprise, déposer le fichier dans `sources/photos/` sous le même
+   nom de fichier : le script ne télécharge que ce qui manque.
+2. L'utiliser dans un plan de `scenes.json`.
+3. Lancer `npm run photos` : le script refait les images du site, les affiches fixes de chaque scène
+   (mode sans animation), les bandes de la scène 6 et l'image de partage.
+
+Les photos du site public font 1920 pixels de large. Pour une mise en ligne, demander les originaux
+en haute définition au photographe : l'image restera nette sur les grands écrans et en zoom.
+
+### Poser une vraie séquence vidéo
+
+Le lecteur sait aussi lire une suite d'images WebP numérotées, pour une scène tournée en vidéo.
+Dans la scène, remplacer `plans` par `"images": { "desktop": 72, "mobile": 36 }` et déposer les images
+dans `public/frames/desktop/s03_0001.webp`… (1920 × 1080) et `public/frames/mobile/s03_0001.webp`…
+(1080 × 1920). Remplacer aussi les affiches `public/posters/…/s03.webp`.
 
 La longueur de défilement d'une scène se règle avec `duree` (en hauteurs d'écran, 100 = un écran).
 
-Règle du cahier des charges à respecter au montage : pas de logo client dans le film (ils sont cités
-en texte dans la scène 6 uniquement), pas de visage reconnaissable sans accord écrit.
+Règles du cahier des charges à respecter au choix des photos : pas de logo client dans le film (les
+clients sont cités en texte dans la scène 6 uniquement), pas de visage reconnaissable sans accord écrit.
 
 ## Variables d'environnement
 
@@ -93,36 +135,37 @@ secret. Côté n8n, il faut :
 
 ## Comportements à connaître
 
-- **Deux formats.** « Grand » = écran en paysage d'au moins 560 px de large (images 16:9).
-  « Compact » = tout le reste (images 9:16, mise en page mobile). La requête est la même dans
-  `global.css` et dans `moteur.ts`.
+- **Deux formats.** « Grand » = écran en paysage d'au moins 560 px de large (photo plein écran, texte
+  par-dessus). « Compact » = tout le reste (photo en haut, texte en dessous). La requête est la même
+  dans `global.css` et dans `moteur.ts`.
 - **Sans animation.** Avec `prefers-reduced-motion`, l'économie de données ou sans JavaScript, la page
   affiche une affiche fixe par scène et tous les textes. Aucun contenu ne dépend du film.
-- **Chargement.** Seules la scène en cours et la suivante sont chargées. Le canvas est plafonné à une
-  densité de 2.
+- **Chargement.** Seules les photos de la scène en cours et de ses voisines sont en mémoire. Elles sont
+  décompressées hors du fil d'affichage, une à la fois. Le canvas est plafonné à une densité de 2.
 - **Postuler.** Si `lienExterne` (scène `s08`) contient une adresse, le bouton y renvoie. Sinon il
   ouvre le mini-formulaire.
 - **Langues.** Le sélecteur FR est en place, DE et EN sont prévus en phase 2.
 
 ## Contrôles faits
 
-Sur la version de build, avec les images de remplacement :
+Sur la version de build, avec les vraies photos :
 
-- Lighthouse mobile : performance 95, accessibilité 100, bonnes pratiques 100. Le score SEO (66)
-  vient uniquement de la balise `noindex` de la démo.
+- Fluidité : défilement complet à vitesse constante, 60 images par seconde, aucune image de plus de
+  34 ms, en 1600 × 900 comme en 390 × 844.
 - Navigation au clavier sur toute la page, anneau de focus visible partout.
-- Rotation portrait / paysage : la scène en cours est conservée.
+- Mode sans animation (`prefers-reduced-motion`) : une photo fixe par scène, tous les textes visibles.
 - Aucune erreur dans la console.
-- Formats testés : 1366 × 768, 1920 × 1080, 390 × 844, 768 × 1024, 844 × 390.
-
-Les scores de performance seront à refaire avec les vraies séquences, plus lourdes que les images
-de remplacement.
+- Formats testés : 1366 × 768, 1600 × 900, 390 × 844, 768 × 1024, 844 × 390.
 
 ## Avant une mise en ligne
 
 - Accord écrit de Di Egidio, puis `site.demo` à `false`.
-- Logo vectoriel officiel et couleurs de la livrée (`film.livree`, `tokens.css`).
-- Vraies séquences, affiches et photos de réalisations.
+- Droits d'usage des photos confirmés par écrit, originaux en haute définition, puis retrait des
+  dossiers d'images de `.gitignore` (ou hébergement sur un CDN en changeant `film.photos`).
+- Logo vectoriel officiel et couleurs de la charte (`tokens.css`).
+- Adresse postale à confirmer : le site actuel de l'entreprise indique « 2 rue Georges Claude,
+  57365 Ennery », le cahier des charges « 4 allée des Mineurs, ZAC de Jailly, 57535 Marange-Silvange ».
+- « Palme du Transport 2017 » (scène 7) : libellé exact à confirmer.
 - Chiffres, noms des clients, certifications et récit familial validés par l'entreprise.
 - Adresse de la page Facebook et, s'il y en a une, de la page Postuler du site actuel.
 - Mentions légales et politique de confidentialité complétées.
