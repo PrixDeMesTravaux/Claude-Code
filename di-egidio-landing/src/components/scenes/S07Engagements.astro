@@ -1,8 +1,8 @@
 ---
 // Scène 7 — Engagements.
-// Le camion roule de nuit, phares allumés. Un tracé GPS lumineux se dessine avec le scroll
+// Des remorques de nuit, sous les projecteurs. Un tracé GPS lumineux se dessine avec le scroll
 // et relie les trois engagements, qui s'allument à son passage.
-// Compact : le camion reste en bandeau, le tracé descend à la verticale le long du texte.
+// Compact : la photo reste en bandeau, le tracé descend à la verticale le long du texte.
 import donnees from '../../data/scenes.json';
 import Affiche from '../Affiche.astro';
 
@@ -171,10 +171,10 @@ const scene = donnees.scenes.find((s) => s.id === 's07')!;
   }
 
   @media (min-width: 560px) and (orientation: landscape) {
-    /* Grand format : le texte et le tracé occupent le ciel, au-dessus du camion */
+    /* Grand format : le texte et le tracé occupent le ciel de nuit, au-dessus des remorques */
     .s07 .scene__voile {
       display: block;
-      background: linear-gradient(180deg, rgb(7 10 17 / 0.72) 0%, rgb(7 10 17 / 0.4) 40%, rgb(7 10 17 / 0) 62%);
+      background: linear-gradient(180deg, rgb(7 10 17 / 0.86) 0%, rgb(7 10 17 / 0.76) 48%, rgb(7 10 17 / 0) 72%);
     }
 
     :global(html.film) .s07 .scene__volet,
@@ -304,7 +304,7 @@ const scene = donnees.scenes.find((s) => s.id === 's07')!;
       entree(tl, $('[data-entree]'), 0.04);
       tl.fromTo(parcours, { opacity: 0 }, { opacity: 1, duration: 0.05 }, 0.11);
       tl.to(etat, { t: 1, duration: 0.56, onUpdate: dessiner }, 0.15);
-      // Le texte s'efface avant que la caméra ne plonge vers la cabine (fin du film de la scène).
+      // Le texte s'efface avant la fin : la photo de nuit reste seule un instant, puis se fond dans la scène suivante.
       sortie(tl, [...$('[data-entree]'), parcours], 0.81, 0.07);
       tl.to($('[data-voile]'), { opacity: 0, duration: 0.07 }, 0.82);
     } else {

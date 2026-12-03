@@ -35,5 +35,6 @@ const { entites, contact, site } = donnees;
   <p>À compléter : nom, adresse et téléphone de l'hébergeur.</p>
 
   <h2>Images</h2>
-  <p>{site.mentionIA}</p>
+  {site.creditPhotos && <p>{site.creditPhotos}</p>}
+  {site.mentionIA && <p>{site.mentionIA}</p>}
 </PageSimple>

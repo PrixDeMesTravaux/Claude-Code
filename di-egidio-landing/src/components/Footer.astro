@@ -61,7 +61,8 @@ const annee = new Date().getFullYear();
       }
       <li><a href="#depart">{piedDePage.retour}</a></li>
     </ul>
-    <p>{site.mentionIA}</p>
+    {site.creditPhotos && <p>{site.creditPhotos}</p>}
+    {site.mentionIA && <p>{site.mentionIA}</p>}
     {site.demo && <p>{site.mentionDemo}</p>}
     <p>© {annee} {entites[0].nom}</p>
   </div>

@@ -5,11 +5,10 @@
   "type": "module",
   "description": "Landing page scrollytelling — Transports Di Egidio (concept de démonstration ALTEREGO)",
   "scripts": {
-    "frames": "node scripts/placeholder-frames.mjs",
-    "frames:debug": "node scripts/placeholder-frames.mjs --etiquettes",
-    "predev": "node scripts/placeholder-frames.mjs --si-absent",
+    "photos": "node scripts/photos.mjs",
+    "predev": "node scripts/photos.mjs --si-absent",
     "dev": "astro dev",
-    "prebuild": "node scripts/placeholder-frames.mjs --si-absent",
+    "prebuild": "node scripts/photos.mjs --si-absent",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check"

@@ -1,6 +1,6 @@
 ---
 // Scène 2 — La relève.
-// Le camion de 1973 devient un ensemble articulé d'aujourd'hui, au même endroit.
+// Deux photos de la flotte actuelle se fondent l'une dans l'autre : les tracteurs côte à côte, puis l'ensemble routier.
 import donnees from '../../data/scenes.json';
 import Affiche from '../Affiche.astro';
 
@@ -29,7 +29,7 @@ const scene = donnees.scenes.find((s) => s.id === 's02')!;
 <script>
   import { enregistrer, sceneTexte } from '../../scripts/moteur';
 
-  // Timeline de la scène 2 : le titre arrive pendant que le camion de 1973 devient celui d'aujourd'hui.
+  // Timeline de la scène 2 : le titre arrive, puis le texte, pendant que les deux photos s'enchaînent.
   enregistrer('s02', (c) => {
     sceneTexte(c, { suite: 0.5, fin: 0.9 });
   });

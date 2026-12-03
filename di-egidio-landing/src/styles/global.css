@@ -280,6 +280,13 @@ main {
   object-fit: cover;
 }
 
+/* Affiche portrait : la photo est en haut, on la garde quand l'écran est moins haut que l'image */
+@media not all and (min-width: 560px) and (orientation: landscape) {
+  .scene__affiche img {
+    object-position: 50% 0;
+  }
+}
+
 .film .scene__affiche {
   display: none;
 }
@@ -348,7 +355,7 @@ main {
 
 @media (min-width: 560px) and (orientation: landscape) {
   .scene__voile {
-    background: linear-gradient(90deg, rgb(10 14 20 / 0.9) 0%, rgb(10 14 20 / 0.72) 30%, rgb(10 14 20 / 0) 62%);
+    background: linear-gradient(90deg, rgb(10 14 20 / 0.92) 0%, rgb(10 14 20 / 0.8) 32%, rgb(10 14 20 / 0) 64%);
   }
 
   .scene__texte {

@@ -1,7 +1,7 @@
 ---
 // Scène 1 — 1973.
-// Même cadrage que la fin de la scène 0, en sépia : le premier camion. L'image passe à la couleur
-// pendant que l'année défile de 1973 à aujourd'hui, comme un compteur kilométrique.
+// Gros plan sur une portière : le macaron « 1973-2018 », d'abord en sépia. La photo prend ses couleurs
+// et la caméra recule pendant que l'année défile de 1973 à aujourd'hui, comme un compteur kilométrique.
 import donnees from '../../data/scenes.json';
 import Affiche from '../Affiche.astro';
 
@@ -46,6 +46,13 @@ const bande = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
 </section>
 
 <style>
+  /* La portière est couverte de lettrages : le voile est plus dense, pour que le texte reste lisible */
+  @media (min-width: 560px) and (orientation: landscape) {
+    .s01 .scene__voile {
+      background: linear-gradient(90deg, rgb(10 14 20 / 0.95) 0%, rgb(10 14 20 / 0.9) 30%, rgb(10 14 20 / 0) 58%);
+    }
+  }
+
   /* Compteur à rouleaux : chaque chiffre est une bande verticale qui tourne */
   .s01__annee {
     display: flex;

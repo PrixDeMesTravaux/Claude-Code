@@ -9,7 +9,9 @@
     "langue": "fr",
     "demo": true,
     "mentionDemo": "Concept de démonstration ALTEREGO. Présentation privée, non diffusée.",
-    "mentionIA": "Certaines scènes sont des rendus générés par IA."
+    "mentionIA": "",
+    "_mentionIA": "À renseigner si des scènes générées par IA sont ajoutées (« Certaines scènes sont des rendus générés par IA. »). Vide = mention masquée.",
+    "creditPhotos": "Photographies : Transports Di Egidio."
   },
   "contact": {
     "_": "Les numéros « lien » sont au format international, sans espace, pour les liens tel:.",
@@ -108,25 +110,26 @@
     "languesBientot": "bientôt"
   },
   "film": {
-    "_": "Réglages du film. « images » donne le nombre d'images de chaque scène dans public/frames/desktop et public/frames/mobile : à mettre à jour quand les vraies séquences remplacent les images de remplacement. « duree » est la longueur de défilement de la scène, en hauteurs d'écran (100 = un écran).",
+    "_": "Réglages du film. Chaque scène décrit ses « plans » : une photo et un mouvement de caméra. Une caméra s'écrit [fx, fy, zoom] : fx et fy désignent le point de la photo que l'on vise (0 à 1 depuis le coin haut gauche), zoom vaut 1 quand la photo couvre tout juste l'image. Chaque plan donne la caméra de départ puis celle d'arrivée, pour le grand format (desktop) et le format compact (mobile). « de » est le moment de la scène (0 à 1) où le plan commence à apparaître. « pose » dit où le point visé se place à l'écran, en part de la largeur et de la hauteur (par défaut au centre). « duree » est la longueur de défilement de la scène, en hauteurs d'écran (100 = un écran). Une scène peut aussi être une vraie séquence vidéo : remplacer « plans » par \"images\": { \"desktop\": N, \"mobile\": N } et déposer les images numérotées dans public/frames.",
+    "photos": "/photos",
     "dossier": "/frames",
     "extension": "webp",
-    "livree": {
-      "_": "Couleurs de la livrée des camions dans les images de remplacement. À caler sur la charte Di Egidio.",
-      "primaire": "#1D4F9C",
-      "accent": "#FFC400",
-      "caisse": "#F4F5F6"
-    }
+    "basCompact": 0.66,
+    "_basCompact": "En format compact, la photo occupe le haut de l'écran sur cette part de la hauteur ; le texte se pose en dessous."
   },
   "scenes": [
     {
       "id": "s00",
       "ancre": "depart",
       "chapitre": "Départ",
-      "images": {
-        "desktop": 36,
-        "mobile": 18
-      },
+      "plans": [
+        {
+          "photo": "03869",
+          "de": 0,
+          "desktop": [[0.38, 0.52, 1.22], [0.42, 0.5, 1.04]],
+          "mobile": [[0.33, 0.52, 1.16], [0.33, 0.52, 1.02]]
+        }
+      ],
       "duree": {
         "desktop": 240,
         "mobile": 170
@@ -140,10 +143,22 @@
       "id": "s01",
       "ancre": "histoire",
       "chapitre": "1973",
-      "images": {
-        "desktop": 48,
-        "mobile": 24
+      "pose": {
+        "desktop": [0.7, 0.5]
       },
+      "plans": [
+        {
+          "photo": "03927",
+          "de": 0,
+          "variante": {
+            "photo": "03927-sepia",
+            "de": 0.28,
+            "a": 0.72
+          },
+          "desktop": [[0.73, 0.78, 1.9], [0.62, 0.5, 1.1]],
+          "mobile": [[0.73, 0.78, 1.5], [0.6, 0.5, 1]]
+        }
+      ],
       "duree": {
         "desktop": 260,
         "mobile": 230
@@ -161,10 +176,23 @@
       "id": "s02",
       "ancre": "releve",
       "chapitre": "La relève",
-      "images": {
-        "desktop": 48,
-        "mobile": 24
+      "pose": {
+        "desktop": [0.68, 0.5]
       },
+      "plans": [
+        {
+          "photo": "03896",
+          "de": 0,
+          "desktop": [[0.66, 0.58, 1.16], [0.62, 0.56, 1.04]],
+          "mobile": [[0.52, 0.6, 1.1], [0.6, 0.6, 1]]
+        },
+        {
+          "photo": "03889",
+          "de": 0.5,
+          "desktop": [[0.7, 0.55, 1.04], [0.72, 0.52, 1.16]],
+          "mobile": [[0.72, 0.5, 1], [0.74, 0.5, 1.1]]
+        }
+      ],
       "duree": {
         "desktop": 240,
         "mobile": 220
@@ -178,10 +206,20 @@
       "id": "s03",
       "ancre": "depot",
       "chapitre": "Le dépôt",
-      "images": {
-        "desktop": 72,
-        "mobile": 36
-      },
+      "plans": [
+        {
+          "photo": "0256",
+          "de": 0,
+          "desktop": [[0.55, 0.45, 1.25], [0.5, 0.5, 1.06]],
+          "mobile": [[0.6, 0.4, 1.2], [0.55, 0.45, 1]]
+        },
+        {
+          "photo": "0283",
+          "de": 0.48,
+          "desktop": [[0.5, 0.5, 1.22], [0.5, 0.5, 1]],
+          "mobile": [[0.5, 0.55, 1.25], [0.5, 0.5, 1]]
+        }
+      ],
       "duree": {
         "desktop": 300,
         "mobile": 260
@@ -211,10 +249,17 @@
       "id": "s04",
       "ancre": "metiers",
       "chapitre": "Nos métiers",
-      "images": {
-        "desktop": 60,
-        "mobile": 30
+      "pose": {
+        "desktop": [0.5, 0.4]
       },
+      "plans": [
+        {
+          "photo": "0248",
+          "de": 0,
+          "desktop": [[0.3, 0.35, 1.04], [0.45, 0.4, 1.16]],
+          "mobile": [[0.2, 0.45, 1], [0.28, 0.45, 1.1]]
+        }
+      ],
       "duree": {
         "desktop": 260,
         "mobile": 230
@@ -230,24 +275,51 @@
       "id": "s05",
       "ancre": "route",
       "chapitre": "La route",
-      "images": {
-        "desktop": 144,
-        "mobile": 60
+      "_plans": "Une photo par métier, dans l'ordre des arrêts. Grand format : elles défilent à l'horizontale comme une pellicule. Compact : elles se fondent l'une dans l'autre dans le bandeau.",
+      "enchainement": {
+        "desktop": "pellicule",
+        "mobile": "fondu"
       },
+      "pose": {
+        "desktop": [0.62, 0.55]
+      },
+      "plans": [
+        {
+          "photo": "03904",
+          "desktop": [[0.6, 0.55, 1.1], [0.62, 0.55, 1.16]],
+          "mobile": [[0.5, 0.52, 1], [0.5, 0.52, 1.06]]
+        },
+        {
+          "photo": "03865",
+          "desktop": [[0.45, 0.5, 1.1], [0.47, 0.5, 1.16]],
+          "mobile": [[0.45, 0.5, 1], [0.45, 0.5, 1.06]]
+        },
+        {
+          "photo": "0265",
+          "desktop": [[0.5, 0.55, 1.1], [0.52, 0.55, 1.16]],
+          "mobile": [[0.5, 0.55, 1], [0.5, 0.55, 1.06]]
+        },
+        {
+          "photo": "03935",
+          "desktop": [[0.5, 0.5, 1.08], [0.5, 0.5, 1.14]],
+          "mobile": [[0.5, 0.5, 1], [0.5, 0.5, 1.06]]
+        },
+        {
+          "photo": "03922",
+          "desktop": [[0.42, 0.45, 1.08], [0.44, 0.45, 1.14]],
+          "mobile": [[0.42, 0.45, 1], [0.42, 0.45, 1.06]]
+        },
+        {
+          "photo": "broyeur",
+          "desktop": [[0.45, 0.5, 1.08], [0.47, 0.5, 1.14]],
+          "mobile": [[0.45, 0.5, 1], [0.45, 0.5, 1.06]]
+        }
+      ],
       "duree": {
         "desktop": 620,
         "mobile": 300
       },
       "affiche": 0.2,
-      "repere": {
-        "_": "Synchronisation des panneaux avec la route du film, en pixels de l'image desktop (1920 × 1080). À régler quand la vraie vidéo arrive. pas : distance parcourue par le camion entre deux arrêts. mat : distance entre le centre du camion et le mât du panneau. pied : hauteur du pied du mât dans l'image. cadreDepart, cadreCroisiere, finRecadrage : décalage de la caméra par rapport au camion, au début de la scène puis après le recadrage (fin exprimée en part de la scène).",
-        "pas": 1040,
-        "mat": 635,
-        "pied": 830,
-        "cadreDepart": -200,
-        "cadreCroisiere": 140,
-        "finRecadrage": 0.3
-      },
       "titre": "La route des métiers",
       "arrets": [
         {
@@ -294,10 +366,14 @@
       "id": "s06",
       "ancre": "realisations",
       "chapitre": "Réalisations",
-      "images": {
-        "desktop": 48,
-        "mobile": 24
-      },
+      "plans": [
+        {
+          "photo": "drone",
+          "de": 0,
+          "desktop": [[0.55, 0.55, 1.2], [0.55, 0.55, 1.05]],
+          "mobile": [[0.55, 0.55, 1.15], [0.55, 0.55, 1]]
+        }
+      ],
       "duree": {
         "desktop": 280,
         "mobile": 240
@@ -316,39 +392,58 @@
       "bandes": [
         {
           "image": "/realisations/r1.webp",
-          "alt": "Camion Di Egidio devant le dépôt de Marange-Silvange"
+          "photo": "0276",
+          "foyer": [0.74, 0.5],
+          "alt": "Porteur fourgon Di Egidio vu du ciel"
         },
         {
           "image": "/realisations/r2.webp",
-          "alt": "Flotte de camions alignée au dépôt"
+          "photo": "03872",
+          "foyer": [0.7, 0.45],
+          "alt": "Semi bâchée rouge Di Egidio"
         },
         {
           "image": "/realisations/r3.webp",
-          "alt": "Chargement de palettes dans une remorque"
+          "photo": "0293",
+          "foyer": [0.2, 0.55],
+          "alt": "Camion benne Di Egidio équipé d'une grue"
         },
         {
           "image": "/realisations/r4.webp",
-          "alt": "Camion sur la route, en Lorraine"
+          "photo": "03940",
+          "foyer": [0.15, 0.5],
+          "alt": "Ensemble citerne Di Egidio"
         },
         {
           "image": "/realisations/r5.webp",
-          "alt": "Livraison de nuit, phares allumés"
+          "photo": "03889",
+          "foyer": [0.8, 0.6],
+          "alt": "Tracteur Iveco Di Egidio et sa semi fourgon"
         },
         {
           "image": "/realisations/r6.webp",
-          "alt": "Arrivée au site de Foetz, au Luxembourg"
+          "photo": "03882",
+          "foyer": [0.27, 0.52],
+          "alt": "Tracteur Renault et semi benne Di Egidio"
         }
       ],
-      "note": "Visuels d'illustration, en attendant les photos de chantiers et de livraisons."
+      "note": "La flotte Di Egidio, photographiée au dépôt."
     },
     {
       "id": "s07",
       "ancre": "engagements",
       "chapitre": "Engagements",
-      "images": {
-        "desktop": 72,
-        "mobile": 36
+      "pose": {
+        "desktop": [0.5, 0.3]
       },
+      "plans": [
+        {
+          "photo": "nuit",
+          "de": 0,
+          "desktop": [[0.5, 0.3, 1.12], [0.42, 0.3, 1]],
+          "mobile": [[0.3, 0.62, 1.1], [0.3, 0.62, 1]]
+        }
+      ],
       "duree": {
         "desktop": 340,
         "mobile": 260
@@ -366,8 +461,9 @@
           "texte": "Chaque envoi est tracé. Vous savez où il se trouve, du chargement à la livraison."
         },
         {
-          "titre": "Certification",
-          "texte": "Une qualité de service certifiée, contrôlée et affichée."
+          "titre": "Palme du Transport 2017",
+          "texte": "Une distinction remise par L'Officiel des Transporteurs.",
+          "_": "D'après le macaron affiché sur di-egidio.com. Intitulé exact à confirmer avec Di Egidio."
         }
       ]
     },
@@ -375,10 +471,17 @@
       "id": "s08",
       "ancre": "recrutement",
       "chapitre": "Recrutement",
-      "images": {
-        "desktop": 72,
-        "mobile": 36
+      "pose": {
+        "desktop": [0.32, 0.5]
       },
+      "plans": [
+        {
+          "photo": "03883",
+          "de": 0,
+          "desktop": [[0.24, 0.5, 1.04], [0.22, 0.48, 1.2]],
+          "mobile": [[0.22, 0.5, 1], [0.22, 0.48, 1.12]]
+        }
+      ],
       "duree": {
         "desktop": 260,
         "mobile": 240
@@ -416,16 +519,23 @@
       "id": "s09",
       "ancre": "arrivee",
       "chapitre": "Arrivée",
-      "images": {
-        "desktop": 72,
-        "mobile": 36
+      "pose": {
+        "desktop": [0.66, 0.5]
       },
+      "plans": [
+        {
+          "photo": "0252",
+          "de": 0,
+          "desktop": [[0.58, 0.5, 1.2], [0.6, 0.5, 1.04]],
+          "mobile": [[0.6, 0.5, 1.15], [0.6, 0.5, 1]]
+        }
+      ],
       "duree": {
         "desktop": 340,
         "mobile": 320
       },
       "affiche": 0.85,
-      "surtitre": "Foetz, Luxembourg",
+      "surtitre": "Marange-Silvange · Foetz",
       "titreLignes": [
         "France.",
         "Luxembourg.",

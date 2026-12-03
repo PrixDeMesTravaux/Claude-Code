@@ -1,0 +1,33 @@
+{
+  "_": "Photos utilisées par le film. Elles viennent du site public di-egidio.com et ne sont PAS versionnées : le script scripts/photos.mjs les télécharge dans sources/photos/ puis fabrique les images du site dans public/. Usage limité à la présentation privée (voir README).",
+  "origine": "https://di-egidio.com/wp-content/uploads/",
+  "logo": "2021/06/logo.png",
+  "photos": {
+    "03869": { "fichier": "2022/02/DI-EGIDIO-03869.jpg", "sujet": "Tracteur Iveco S-Way rouge et sa semi bâchée, en contre-plongée devant le dépôt" },
+    "03927": { "fichier": "2022/02/DI-EGIDIO-03927.jpg", "sujet": "Logo Di Egidio sur une portière, avec le macaron des 45 ans (1973-2018)" },
+    "03896": { "fichier": "2022/02/DI-EGIDIO-03896.jpg", "sujet": "Deux tracteurs côte à côte, Iveco et Renault, aux couleurs Di Egidio" },
+    "03889": { "fichier": "2022/02/DI-EGIDIO-03889.jpg", "sujet": "Tracteur Iveco argent et sa semi fourgon" },
+    "0256": { "fichier": "2022/02/DI-EGIDIO-0256.jpg", "sujet": "Le dépôt vu du ciel : bâtiments et remorques à quai" },
+    "0283": { "fichier": "2022/02/DI-EGIDIO-0283.jpg", "sujet": "Le parc de remorques vu à la verticale" },
+    "0248": { "fichier": "2022/02/DI-EGIDIO-0248.jpg", "sujet": "Façade du dépôt avec l'enseigne Di Egidio et les remorques à quai" },
+    "03904": { "fichier": "2022/02/DI-EGIDIO-03904.jpg", "sujet": "Porteur fourgon au logo Di Egidio" },
+    "03865": { "fichier": "2022/02/DI-EGIDIO-03865.jpg", "sujet": "Ensemble routier rouge, tracteur Iveco S-Way et semi bâchée" },
+    "0265": { "fichier": "2022/02/DI-EGIDIO-0265.jpg", "sujet": "Site logistique vu du ciel, marchandises palettisées" },
+    "03935": { "fichier": "2022/02/DI-EGIDIO-03935.jpg", "sujet": "Camion benne équipé d'une grue auxiliaire" },
+    "03922": { "fichier": "2022/02/DI-EGIDIO-03922.jpg", "sujet": "Tracteur Iveco seul, devant le dépôt" },
+    "broyeur": { "fichier": "2021/06/diegidio.jpg", "sujet": "Broyeur en fonctionnement, activité de recyclage" },
+    "drone": { "fichier": "2022/02/DJI_0242.jpg", "sujet": "Vue d'ensemble du site, prise au drone" },
+    "nuit": { "fichier": "2021/06/diegidio-7.jpg", "sujet": "Remorques de nuit, sous les projecteurs" },
+    "03883": { "fichier": "2022/02/DI-EGIDIO-03883.jpg", "sujet": "Tracteur Renault et sa benne, vus de face" },
+    "0252": { "fichier": "2022/02/DI-EGIDIO-0252.jpg", "sujet": "Les bureaux vus du ciel" },
+    "0276": { "fichier": "2022/02/DI-EGIDIO-0276.jpg", "sujet": "Porteur fourgon vu du ciel" },
+    "03872": { "fichier": "2022/02/DI-EGIDIO-03872.jpg", "sujet": "Semi bâchée rouge, de trois quarts arrière" },
+    "0293": { "fichier": "2022/02/DI-EGIDIO-0293.jpg", "sujet": "Camion benne avec grue, de profil" },
+    "03940": { "fichier": "2022/02/DI-EGIDIO-03940.jpg", "sujet": "Ensemble citerne" },
+    "03882": { "fichier": "2022/02/DI-EGIDIO-03882.jpg", "sujet": "Tracteur Renault et semi benne" }
+  },
+  "variantes": {
+    "_": "Versions retouchées d'une photo, fabriquées par le script.",
+    "03927-sepia": { "base": "03927", "traitement": "sepia" }
+  }
+}

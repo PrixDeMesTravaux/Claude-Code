@@ -1,6 +1,6 @@
 ---
 // Scène 3 — Le dépôt aujourd'hui.
-// Travelling le long de la flotte alignée. Trois compteurs montent avec le scroll
+// Le dépôt vu du ciel, puis le parc de remorques à la verticale. Trois compteurs montent avec le scroll
 // et redescendent quand on remonte.
 import donnees from '../../data/scenes.json';
 import Affiche from '../Affiche.astro';
@@ -93,7 +93,7 @@ const scene = donnees.scenes.find((s) => s.id === 's03')!;
     /* Grand format : titre en haut à gauche, compteurs en ligne sur le bas de l'image */
     .s03 .scene__voile {
       background:
-        linear-gradient(0deg, rgb(10 14 20 / 0.88) 0%, rgb(10 14 20 / 0.6) 20%, rgb(10 14 20 / 0) 42%),
+        linear-gradient(0deg, rgb(10 14 20 / 0.92) 0%, rgb(10 14 20 / 0.72) 22%, rgb(10 14 20 / 0) 46%),
         linear-gradient(135deg, rgb(10 14 20 / 0.6) 0%, rgb(10 14 20 / 0) 42%);
     }
 

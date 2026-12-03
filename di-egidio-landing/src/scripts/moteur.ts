@@ -3,7 +3,7 @@
 // - Lenis adoucit le scroll, synchronisé avec le « ticker » de GSAP.
 // - Chaque scène est une <section> haute dont le plan reste collé à l'écran (position: sticky).
 //   Sa timeline GSAP est pilotée par le scroll (scrub) : rien ne se joue tout seul.
-// - Le film (suite d'images dans un <canvas> fixe) avance avec la scène en cours.
+// - Le film (de vraies photos animées dans un <canvas> fixe) avance avec la scène en cours.
 // - gsap.matchMedia() reconstruit tout quand on change de format (rotation, fenêtre redimensionnée)
 //   et coupe les animations si l'utilisateur demande moins de mouvement.
 //
@@ -33,8 +33,12 @@ export interface Contexte {
   chrono: (reglages?: gsap.TimelineVars) => gsap.core.Timeline;
   /** Pour piloter soi-même l'avancée du film dans la scène (0 à 1). Par défaut : linéaire avec le scroll. */
   film: (progression: number) => void;
-  /** Ramène une progression sur celle de l'image affichée : un élément HTML avance alors par les mêmes pas que le film. */
+  /** Ramène une progression sur celle de l'image affichée (utile seulement pour une séquence d'images numérotées). */
   caler: (progression: number) => number;
+  /** Fixe la hauteur occupée par la photo de la scène, en part de l'écran (0 à 1). null : la valeur du format. */
+  cadre: (bas: number | null) => void;
+  /** Hauteur de la photo par défaut en format compact, en part de l'écran. */
+  basCompact: number;
   /** Le canvas du film (pour le décaler ou l'assombrir). */
   ecran: HTMLCanvasElement;
 }
@@ -83,11 +87,12 @@ export function sceneTexte(c: Contexte, { suite = 0.45, fin = 0.9 }: { suite?: n
 }
 
 /**
- * Scène en liste, format compact : le film remonte pour laisser le camion en bandeau en haut de l'écran,
+ * Scène en liste, format compact : la photo se resserre en bandeau en haut de l'écran,
  * un volet monte par-dessous, et la liste y défile au rythme du doigt (un pixel de scroll = un pixel de liste).
  * La scène doit contenir un [data-volet] et, dedans, un [data-liste].
+ * @param surAvance appelé à chaque mouvement avec la course parcourue par la liste (en pixels) et sa course totale.
  */
-export function sceneListe(c: Contexte): { tl: gsap.core.Timeline; nettoyer: () => void } {
+export function sceneListe(c: Contexte, surAvance?: (parcouru: number, course: number) => void): { tl: gsap.core.Timeline; nettoyer: () => void } {
   const volet = c.$('[data-volet]')[0];
   const liste = c.$('[data-liste]')[0];
   const course = () => Math.max(0, liste.offsetHeight - volet.offsetHeight);
@@ -97,18 +102,29 @@ export function sceneListe(c: Contexte): { tl: gsap.core.Timeline; nettoyer: () 
   };
   regler();
   ScrollTrigger.addEventListener('refreshInit', regler);
+  // Le bandeau : la photo passe de sa hauteur habituelle à celle laissée libre au-dessus du volet.
+  // Un léger débord sous le volet évite tout liseré entre les deux.
+  const bandeau = () => Math.min(c.basCompact, (volet.offsetTop + 24) / Math.max(1, c.plan.offsetHeight));
+  const etat = { bas: c.basCompact, liste: 0 };
   const tl = c
-    .chrono()
+    .chrono({
+      onUpdate: () => {
+        c.cadre(etat.bas);
+        surAvance?.(-etat.liste, course());
+      },
+    })
     .fromTo(volet, { yPercent: 100 }, { yPercent: 0, duration: 0.06, ease: 'power1.out' }, 0)
-    .fromTo(c.ecran, { yPercent: 0 }, { yPercent: -20, duration: 0.06, ease: 'power1.out' }, 0)
+    .fromTo(etat, { bas: c.basCompact }, { bas: bandeau, duration: 0.06, ease: 'power1.out' }, 0)
     .fromTo(liste, { y: 0 }, { y: () => -course(), duration: 0.86 }, 0.07)
+    .fromTo(etat, { liste: 0 }, { liste: () => -course(), duration: 0.86 }, 0.07)
     .to(volet, { yPercent: 100, duration: 0.06, ease: 'power1.in' }, 0.94)
-    .to(c.ecran, { yPercent: 0, duration: 0.06, ease: 'power1.in' }, 0.94);
+    .to(etat, { bas: c.basCompact, duration: 0.06, ease: 'power1.in' }, 0.94);
   return {
     tl,
     nettoyer: () => {
       ScrollTrigger.removeEventListener('refreshInit', regler);
       c.scene.style.height = '';
+      c.cadre(null);
     },
   };
 }
@@ -189,10 +205,20 @@ export function suspendre(pause: boolean): void {
 function demarrer(): void {
   const ecran = document.querySelector<HTMLCanvasElement>('#film');
   if (!ecran) return;
-  const reglages = JSON.parse(ecran.dataset.film ?? '{}') as { dossier: string; extension: string; scenes: SceneFilm[] };
+  const reglages = JSON.parse(ecran.dataset.film ?? '{}') as {
+    photos: string;
+    dossier: string;
+    extension: string;
+    basCompact: number;
+    scenes: SceneFilm[];
+  };
   const film = new Film(ecran, reglages.scenes, {
+    photos: reglages.photos,
     dossier: reglages.dossier,
     extension: reglages.extension,
+    basCompact: reglages.basCompact,
+    // Même couleur que le fond de la page : la photo s'y fond sans raccord visible.
+    fond: getComputedStyle(racine).getPropertyValue('--bitume').trim() || '#12161c',
     auPremierDessin: () => racine.classList.add('film-pret'),
   });
   lecteur = film;
@@ -230,7 +256,7 @@ function demarrer(): void {
       gsap.ticker.add(battre);
       gsap.ticker.lagSmoothing(0);
 
-      // ---- Film : images paysage ou portrait ; une image sur deux sur les écrans moyens
+      // ---- Film : photos paysage ou portrait ; pour une séquence d'images, une sur deux sur les écrans moyens
       film.configurer(grand ? 'desktop' : 'mobile', grand && moyen ? 2 : 1);
       const dessiner = () => film.rendre();
       gsap.ticker.add(dessiner);
@@ -259,6 +285,8 @@ function demarrer(): void {
             surcharges[index] = borne(progression);
           },
           caler: (progression) => film.caler(index, borne(progression)),
+          cadre: (bas) => film.cadrer(index, bas),
+          basCompact: reglages.basCompact,
           ecran,
         };
         const nettoyage = constructeur(contexte);
@@ -297,7 +325,7 @@ function demarrer(): void {
           });
         }
         memoire = { scene: index, progression };
-        film.afficher(index, surcharges[index] ?? progression);
+        film.afficher(index, surcharges[index] ?? progression, progression);
         // L'en-tête devient plein dès que le zoom de la scène 0 amène du blanc derrière lui.
         entete?.classList.toggle('est-plein', index > 0 || progression > 0.3);
         entete?.classList.toggle('avec-logo', index > 0 || progression > 0.9);

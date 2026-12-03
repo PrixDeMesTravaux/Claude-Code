@@ -1,6 +1,7 @@
 ---
 // Affiche fixe d'une scène : visible sans JavaScript, en mode sans animation et en économie de données.
-// La première (prioritaire) sert aussi de premier affichage, avant le chargement de la moindre séquence.
+// La première (prioritaire) sert aussi de premier affichage, avant le chargement de la moindre photo du film.
+// Format compact (même requête que dans global.css) : affiche portrait, la photo en haut, le fond dessous.
 interface Props {
   scene: string;
   prioritaire?: boolean;
@@ -9,7 +10,7 @@ const { scene, prioritaire = false } = Astro.props;
 ---
 
 <picture class="scene__affiche">
-  <source media="(max-width: 767.98px)" srcset={`/posters/mobile/${scene}.webp`} width="720" height="1280" />
+  <source media="(max-width: 559.98px), (orientation: portrait)" srcset={`/posters/mobile/${scene}.webp`} width="720" height="1280" />
   <img
     src={`/posters/desktop/${scene}.webp`}
     width="1600"

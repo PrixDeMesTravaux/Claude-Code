@@ -8,12 +8,15 @@ dist/
 .env.*
 !.env.example
 
-# Images générées par scripts/placeholder-frames.mjs (npm run frames).
-# Quand les vraies séquences arrivent, retirer ces lignes pour les versionner
-# ou les servir depuis un CDN.
-public/frames/
+# Photos de Di Egidio : téléchargées par scripts/photos.mjs (npm run photos), jamais versionnées.
+# Elles appartiennent à Di Egidio et ne servent qu'à la présentation privée.
+sources/
+public/photos/
 public/posters/
 public/realisations/
 public/og-image.jpg
+
+# Séquences vidéo en images numérotées, si une scène en utilise un jour.
+public/frames/
 
 .DS_Store

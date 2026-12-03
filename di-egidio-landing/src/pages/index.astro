@@ -23,19 +23,53 @@ import S09Arrivee from '../components/scenes/S09Arrivee.astro';
 import donnees from '../data/scenes.json';
 
 const { film, scenes } = donnees;
-// Ce dont le lecteur d'images a besoin : où sont les séquences et combien d'images compte chaque scène.
+
+type Jeu = 'desktop' | 'mobile';
+interface PlanDonnees {
+  photo: string;
+  de?: number;
+  desktop: number[][];
+  mobile: number[][];
+  variante?: { photo: string; de: number; a: number };
+}
+interface SceneDonnees {
+  id: string;
+  plans?: PlanDonnees[];
+  images?: Record<Jeu, number>;
+  pose?: Partial<Record<Jeu, number[]>>;
+  enchainement?: Partial<Record<Jeu, string>>;
+}
+
+// Ce dont le lecteur du film a besoin : les plans de chaque scène, déjà triés par format.
+// Dans scenes.json, un plan donne [caméra de départ, caméra d'arrivée] pour « desktop » et pour « mobile ».
+const plansPour = (plans: PlanDonnees[], jeu: Jeu) =>
+  plans.map((plan) => ({
+    photo: plan.photo,
+    de: plan.de ?? 0,
+    depart: plan[jeu][0],
+    arrivee: plan[jeu][1],
+    ...(plan.variante ? { variante: plan.variante } : {}),
+  }));
 const reglagesFilm = {
+  photos: film.photos,
   dossier: film.dossier,
   extension: film.extension,
-  scenes: scenes.map((scene) => ({ id: scene.id, images: scene.images })),
+  basCompact: film.basCompact,
+  scenes: (scenes as SceneDonnees[]).map((scene) => ({
+    id: scene.id,
+    ...(scene.plans ? { plans: { desktop: plansPour(scene.plans, 'desktop'), mobile: plansPour(scene.plans, 'mobile') } } : {}),
+    ...(scene.images ? { images: scene.images } : {}),
+    ...(scene.pose ? { pose: scene.pose } : {}),
+    ...(scene.enchainement ? { enchainement: scene.enchainement } : {}),
+  })),
 };
 const candidatureInterne = !scenes.find((s) => s.id === 's08')?.lienExterne?.trim();
 ---
 
 <Base>
   <Fragment slot="tete">
-    <link rel="preload" as="image" href="/posters/mobile/s00.webp" media="(max-width: 767.98px)" fetchpriority="high" />
-    <link rel="preload" as="image" href="/posters/desktop/s00.webp" media="(min-width: 768px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/posters/mobile/s00.webp" media="(max-width: 559.98px), (orientation: portrait)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/posters/desktop/s00.webp" media="(min-width: 560px) and (orientation: landscape)" fetchpriority="high" />
     <!-- Avant le premier affichage : on annonce le mode « film » pour éviter un flash des textes.
          Si le moteur n'a pas démarré au bout de quelques secondes, on revient aux affiches fixes. -->
     <script is:inline>
