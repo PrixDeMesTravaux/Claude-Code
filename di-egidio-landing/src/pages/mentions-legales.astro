@@ -1,0 +1,39 @@
+---
+// Mentions légales. Trame à compléter et à faire valider par Di Egidio avant toute mise en ligne.
+import PageSimple from '../components/PageSimple.astro';
+import donnees from '../data/scenes.json';
+
+const { entites, contact, site } = donnees;
+---
+
+<PageSimple titre="Mentions légales">
+  <p class="a-completer">
+    Page à compléter avant la mise en ligne : forme juridique, capital, numéros d'immatriculation, directeur de la publication, hébergeur.
+    Ces informations doivent être fournies et validées par l'entreprise.
+  </p>
+
+  <h2>Éditeur du site</h2>
+  {
+    entites.map((entite) => (
+      <p>
+        <strong>{entite.nom}</strong>
+        <br />
+        {entite.lignes.join(', ')}
+        <br />
+        Téléphone : {contact.telephones[entite.telephone].affichage}
+      </p>
+    ))
+  }
+  <p>
+    Contact : <a href={`mailto:${contact.email}`}>{contact.email}</a>
+  </p>
+
+  <h2>Directeur de la publication</h2>
+  <p>À compléter.</p>
+
+  <h2>Hébergement</h2>
+  <p>À compléter : nom, adresse et téléphone de l'hébergeur.</p>
+
+  <h2>Images</h2>
+  <p>{site.mentionIA}</p>
+</PageSimple>

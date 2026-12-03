@@ -1,0 +1,90 @@
+---
+// Gabarit des pages de texte (mentions légales, confidentialité) : en-tête réduit, colonne de lecture, pied de page.
+import Base from '../layouts/Base.astro';
+import Logotype from './Logotype.astro';
+import Footer from './Footer.astro';
+import donnees from '../data/scenes.json';
+
+interface Props {
+  titre: string;
+}
+const { titre } = Astro.props;
+const { site, navigation } = donnees;
+---
+
+<Base titre={`${titre} — ${site.nom}`}>
+  <header class="bandeau">
+    <a class="bandeau__logo" href="/" aria-label={`${site.nom}, retour à l'accueil`}><Logotype /></a>
+    <a class="bouton" href="/#contact">{navigation.devis}</a>
+  </header>
+  <main class="lecture">
+    <h1>{titre}</h1>
+    <slot />
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .bandeau {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: var(--h-entete);
+    padding: 0.5rem var(--marge);
+    background: var(--nuit);
+    border-bottom: var(--h-route) solid var(--signal);
+  }
+
+  .bandeau__logo {
+    display: block;
+    width: clamp(7.5rem, 5rem + 9vw, 11.5rem);
+  }
+
+  .bandeau .bouton {
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    font-size: 1.125rem;
+  }
+
+  .lecture {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: clamp(2rem, 6vw, 5rem) var(--marge);
+  }
+
+  .lecture h1 {
+    margin-bottom: 1.5rem;
+    font-family: var(--police-titre);
+    font-size: var(--t-titre);
+    font-weight: 900;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  .lecture :global(h2) {
+    margin: 2rem 0 0.5rem;
+    font-family: var(--police-titre);
+    font-size: var(--t-titre-2);
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .lecture :global(p),
+  .lecture :global(li) {
+    margin-bottom: 0.75rem;
+    max-width: 65ch;
+  }
+
+  .lecture :global(ul) {
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+
+  .lecture :global(.a-completer) {
+    padding: 0.75rem 1rem;
+    border-left: 4px solid var(--signal);
+    background: var(--asphalte);
+  }
+</style>

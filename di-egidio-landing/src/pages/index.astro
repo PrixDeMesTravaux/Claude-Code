@@ -1,0 +1,86 @@
+---
+// Page unique : un film que l'on fait défiler, du logo (scène 0) à l'arrivée à Foetz (scène 9),
+// puis la demande de devis et le pied de page.
+// Une scène = un composant, avec sa timeline GSAP. Tous les textes viennent de src/data/scenes.json.
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import ProgressRoad from '../components/ProgressRoad.astro';
+import ChapterDots from '../components/ChapterDots.astro';
+import BoutonAppel from '../components/BoutonAppel.astro';
+import Footer from '../components/Footer.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import Candidature from '../components/Candidature.astro';
+import S00Logo from '../components/scenes/S00Logo.astro';
+import S01Annee1973 from '../components/scenes/S01Annee1973.astro';
+import S02Releve from '../components/scenes/S02Releve.astro';
+import S03Depot from '../components/scenes/S03Depot.astro';
+import S04TitreMetiers from '../components/scenes/S04TitreMetiers.astro';
+import S05Route from '../components/scenes/S05Route.astro';
+import S06Realisations from '../components/scenes/S06Realisations.astro';
+import S07Engagements from '../components/scenes/S07Engagements.astro';
+import S08Recrutement from '../components/scenes/S08Recrutement.astro';
+import S09Arrivee from '../components/scenes/S09Arrivee.astro';
+import donnees from '../data/scenes.json';
+
+const { film, scenes } = donnees;
+// Ce dont le lecteur d'images a besoin : où sont les séquences et combien d'images compte chaque scène.
+const reglagesFilm = {
+  dossier: film.dossier,
+  extension: film.extension,
+  scenes: scenes.map((scene) => ({ id: scene.id, images: scene.images })),
+};
+const candidatureInterne = !scenes.find((s) => s.id === 's08')?.lienExterne?.trim();
+---
+
+<Base>
+  <Fragment slot="tete">
+    <link rel="preload" as="image" href="/posters/mobile/s00.webp" media="(max-width: 767.98px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/posters/desktop/s00.webp" media="(min-width: 768px)" fetchpriority="high" />
+    <!-- Avant le premier affichage : on annonce le mode « film » pour éviter un flash des textes.
+         Si le moteur n'a pas démarré au bout de quelques secondes, on revient aux affiches fixes. -->
+    <script is:inline>
+      (function () {
+        var racine = document.documentElement;
+        var connexion = navigator.connection;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || (connexion && connexion.saveData)) return;
+        racine.classList.add('film');
+        setTimeout(function () {
+          if (!racine.classList.contains('film-moteur')) racine.classList.remove('film');
+        }, 6000);
+      })();
+    </script>
+  </Fragment>
+
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <Header />
+  <ProgressRoad />
+  <ChapterDots />
+
+  <canvas class="film-ecran" id="film" data-film={JSON.stringify(reglagesFilm)} aria-hidden="true"></canvas>
+
+  <main id="contenu">
+    <S00Logo />
+    <S01Annee1973 />
+    <S02Releve />
+    <S03Depot />
+    <S04TitreMetiers />
+    <S05Route />
+    <S06Realisations />
+    <S07Engagements />
+    <S08Recrutement />
+    <S09Arrivee />
+    <QuoteForm />
+  </main>
+
+  <Footer />
+  <BoutonAppel />
+  {candidatureInterne && <Candidature />}
+  <div class="fondu" data-fondu aria-hidden="true"></div>
+</Base>
+
+<script>
+  // Le moteur du film, puis l'interface. Les timelines des scènes sont déclarées dans leurs composants.
+  import '../scripts/moteur';
+  import '../scripts/interface';
+  import 'lenis/dist/lenis.css';
+</script>

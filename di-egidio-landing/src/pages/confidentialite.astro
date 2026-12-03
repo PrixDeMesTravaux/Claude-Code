@@ -1,0 +1,33 @@
+---
+// Politique de confidentialité. Trame à compléter et à faire valider avant toute mise en ligne.
+import PageSimple from '../components/PageSimple.astro';
+import donnees from '../data/scenes.json';
+
+const { contact } = donnees;
+---
+
+<PageSimple titre="Politique de confidentialité">
+  <p class="a-completer">
+    Page à compléter avant la mise en ligne : responsable de traitement, durées de conservation, sous-traitants. À faire valider par l'entreprise.
+  </p>
+
+  <h2>Données collectées</h2>
+  <ul>
+    <li>Demande de devis : société, nom, e-mail, téléphone, type de besoin, lieux, date et message.</li>
+    <li>Candidature : nom, téléphone, permis et CV.</li>
+  </ul>
+  <p>Ces données servent uniquement à répondre à votre demande ou à étudier votre candidature. Elles ne sont ni revendues ni utilisées à d'autres fins.</p>
+
+  <h2>Durée de conservation</h2>
+  <p>À compléter.</p>
+
+  <h2>Mesure d'audience</h2>
+  <p>Le site n'utilise pas de cookie publicitaire. Si une mesure d'audience est activée, elle se fait sans cookie et sans donnée personnelle.</p>
+
+  <h2>Vos droits</h2>
+  <p>
+    Vous pouvez demander l'accès à vos données, leur rectification ou leur suppression en écrivant à
+    <a href={`mailto:${contact.email}`}>{contact.email}</a>. Vous pouvez aussi saisir l'autorité de protection des données de votre pays (la CNIL en
+    France, la CNPD au Luxembourg).
+  </p>
+</PageSimple>
