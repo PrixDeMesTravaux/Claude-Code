@@ -1,0 +1,31 @@
+---
+// Logotype provisoire, en tracé vectoriel. La couleur suit la couleur du texte (currentColor).
+import { composer, tracerMot, GRAISSE } from '../lib/logotype.mjs';
+
+interface Props {
+  class?: string;
+  titre?: string;
+}
+const { class: classe, titre } = Astro.props;
+const mot = composer('DI EGIDIO');
+const marge = 24;
+---
+
+<svg
+  class={classe}
+  viewBox={`${-marge} ${-marge} ${mot.largeur + marge * 2} ${100 + marge * 2}`}
+  role={titre ? 'img' : undefined}
+  aria-label={titre}
+  aria-hidden={titre ? undefined : 'true'}
+  focusable="false"
+>
+  <g
+    transform={`translate(${mot.largeur / 2},50) skewX(-10) translate(${-mot.largeur / 2},-50)`}
+    fill="none"
+    stroke="currentColor"
+    stroke-width={GRAISSE}
+    stroke-linejoin="miter"
+    stroke-miterlimit="10"
+    set:html={tracerMot('DI EGIDIO')}
+  />
+</svg>

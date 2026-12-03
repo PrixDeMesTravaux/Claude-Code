@@ -1,0 +1,63 @@
+/* Jetons de design : couleurs, typographie, espacements.
+   Les couleurs viennent du monde de la route : bitume, marquage au sol, jaune de signalisation,
+   bleu des panneaux d'autoroute, rouge des lettres de voiture (CMR). */
+
+:root {
+  /* Couleurs */
+  --bitume: #12161c;
+  --nuit: #0a0e14;
+  --asphalte: #1b2129;
+  --marquage: #f2f4f5;
+  --brume: #b7c0ca;
+  --signal: #ffc400;
+  --signal-fonce: #d9a600;
+  --autoroute: #1d4f9c;
+  --autoroute-clair: #7fb0f2;
+  --cmr: #c8102e;
+  --cmr-pale: #f3c9cf;
+  --papier: #fbf8f1;
+  --encre: #17202c;
+  --kraft: #c9a06b;
+  --kraft-fonce: #a57f4c;
+  --vert-e: #1f7a4a;
+
+  /* Typographie */
+  --police-titre: 'Big Shoulders Variable', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+  --police-texte: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --police-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Tailles fluides. Aucun texte sous 16 px sur mobile. */
+  --t-geant: clamp(5rem, 2.2rem + 14vw, 15rem);
+  --t-titre: clamp(2.5rem, 1.7rem + 3.4vw, 5.25rem);
+  --t-titre-2: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  --t-sous: clamp(1.25rem, 1.1rem + 0.7vw, 1.75rem);
+  --t-texte: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --t-petit: 1rem;
+
+  /* Espacements */
+  --marge: clamp(1.25rem, 0.6rem + 3vw, 4rem);
+  --h-entete: 3.75rem;
+  --h-route: 3px;
+  --rayon: 0.375rem;
+
+  /* Hauteur du bandeau camion sur mobile (scènes en liste) et remontée du film */
+  --bandeau: 34svh;
+  --remontee: 20svh;
+
+  /* Couches */
+  --z-film: 0;
+  --z-contenu: 1;
+  --z-bandeau: 5;
+  --z-chapitres: 40;
+  --z-entete: 50;
+  --z-appel: 45;
+  --z-menu: 60;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --t-petit: 0.875rem;
+    --h-entete: 4.5rem;
+    --h-route: 6px;
+  }
+}

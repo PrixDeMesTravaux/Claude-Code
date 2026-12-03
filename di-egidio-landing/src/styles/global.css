@@ -1,0 +1,440 @@
+/* Styles communs : base, typographie, structure des scènes.
+   Conception mobile d'abord. Deux modes :
+   - par défaut (sans JavaScript, prefers-reduced-motion, économie de données) : affiches fixes, textes visibles ;
+   - html.film : le film défile, les scènes sont épinglées et animées par le scroll. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: var(--h-entete);
+  background: var(--bitume);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.film) {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bitume);
+  color: var(--marquage);
+  font-family: var(--police-texte);
+  font-size: var(--t-texte);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--nuit);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.evitement {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--signal);
+  color: var(--nuit);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--rayon);
+  transform: translateY(-200%);
+}
+
+.evitement:focus {
+  transform: none;
+}
+
+/* ---------------------------------------------------------------- Typographie */
+
+.surtitre {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--police-mono);
+  font-size: var(--t-petit);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+/* Trait de marquage au sol devant le surtitre */
+.surtitre::before {
+  content: '';
+  flex: none;
+  width: 2.25rem;
+  height: 3px;
+  background: currentColor;
+}
+
+.titre {
+  font-family: var(--police-titre);
+  font-size: var(--t-titre);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.titre--2 {
+  font-size: var(--t-titre-2);
+  line-height: 1;
+}
+
+.texte {
+  max-width: 34ch;
+  font-size: var(--t-sous);
+  line-height: 1.35;
+  color: var(--marquage);
+  text-wrap: pretty;
+}
+
+/* ---------------------------------------------------------------- Boutons */
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: var(--rayon);
+  background: var(--signal);
+  color: var(--nuit);
+  font-family: var(--police-titre);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    transform 0.15s;
+}
+
+.bouton:hover {
+  background: #ffd84d;
+}
+
+.bouton:active {
+  transform: translateY(1px);
+}
+
+.bouton--contour {
+  background: transparent;
+  border-color: currentColor;
+  color: var(--marquage);
+}
+
+.bouton--contour:hover {
+  background: rgb(242 244 245 / 0.12);
+}
+
+.bouton[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* ---------------------------------------------------------------- Film */
+
+.film-ecran {
+  display: none;
+}
+
+.film .film-ecran {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-film);
+  width: 100%;
+  height: 100lvh;
+  pointer-events: none;
+  will-change: transform;
+}
+
+main {
+  position: relative;
+  z-index: var(--z-contenu);
+}
+
+/* Fondu au noir des grands sauts de navigation (voir scripts/moteur.ts) */
+.fondu {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-chapitres);
+  background: var(--nuit);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s;
+}
+
+.fondu.est-ferme {
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------------- Scènes */
+
+/* « Grand format » : écran en paysage d'au moins 560 px de large (ordinateur, tablette ou téléphone
+   couché). Tout le reste (téléphone, tablette en portrait) reçoit la mise en page compacte et les
+   images portrait. La même requête est utilisée dans scripts/moteur.ts. */
+
+.scene {
+  position: relative;
+  min-height: 100svh;
+  --duree: var(--duree-m);
+}
+
+.scene:focus {
+  outline: none;
+}
+
+@media (min-width: 560px) and (orientation: landscape) {
+  .scene {
+    --duree: var(--duree-d);
+  }
+}
+
+/* Affiche fixe : visible sans animation, remplacée par le film sinon */
+.scene__affiche {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.scene__affiche img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.film .scene__affiche {
+  display: none;
+}
+
+/* La première affiche reste visible tant que le film n'a pas dessiné sa première image */
+.film:not(.film-pret) .s00 .scene__affiche {
+  display: block;
+  position: fixed;
+  height: 100lvh;
+}
+
+.scene__plan {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  padding: calc(var(--h-entete) + var(--h-route)) 0 0;
+}
+
+/* Avec le film : la section est haute, son plan reste collé à l'écran pendant qu'on la parcourt.
+   Les sections se chevauchent d'un écran : une scène prend le relais à l'instant où la précédente
+   se décolle, sans temps mort. Seul le plan de la scène en cours reçoit les clics. */
+.film .scene {
+  height: calc(var(--duree) * 1svh);
+  margin-bottom: -100svh;
+}
+
+.film .scene > .scene__plan {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.film .scene.est-active > .scene__plan {
+  pointer-events: auto;
+}
+
+/* Éléments animés à l'entrée : cachés d'emblée avec le film, pour éviter un flash au chargement */
+.film [data-entree],
+.film [data-suite],
+.film [data-voile] {
+  opacity: 0;
+}
+
+/* Voile : assombrit l'image derrière le texte. Vers le bas en compact, vers la gauche en grand format. */
+.scene__voile {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgb(18 22 28 / 0) 38%, rgb(18 22 28 / 0.82) 58%, var(--bitume) 74%);
+  pointer-events: none;
+}
+
+/* Bloc de texte : sous l'image en compact, en colonne à gauche en grand format */
+.scene__texte {
+  align-self: end;
+  display: grid;
+  align-content: end;
+  gap: 1rem;
+  min-height: 46svh;
+  padding: 2rem var(--marge) calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 560px) and (orientation: landscape) {
+  .scene__voile {
+    background: linear-gradient(90deg, rgb(10 14 20 / 0.84) 0%, rgb(10 14 20 / 0.58) 28%, rgb(10 14 20 / 0) 58%);
+  }
+
+  .scene__texte {
+    align-self: center;
+    align-content: center;
+    gap: 1.25rem;
+    width: min(46vw, 40rem);
+    min-height: 0;
+    padding: 1.5rem 0 1.5rem var(--marge);
+  }
+}
+
+/* Téléphone couché : peu de hauteur, on resserre */
+@media (orientation: landscape) and (max-height: 520px) {
+  :root {
+    --h-entete: 3.25rem;
+    --t-geant: clamp(4.5rem, 30svh, 9rem);
+    --t-titre: clamp(2rem, 12svh, 3.5rem);
+    --t-titre-2: clamp(1.75rem, 9svh, 2.5rem);
+    --t-sous: 1.0625rem;
+  }
+
+  .scene__texte {
+    gap: 0.5rem;
+    padding-block: 0.5rem;
+  }
+}
+
+/* ---- Scènes en liste (route des métiers, engagements) en format compact :
+   le camion reste en bandeau en haut de l'écran, la liste défile dans un volet en dessous. */
+
+.scene__volet {
+  position: relative;
+  padding: 2.5rem var(--marge) 4.5rem;
+  background: var(--bitume);
+}
+
+/* Sans animation : l'affiche occupe le haut de la section, la liste suit */
+html:not(.film) .scene--liste > .scene__affiche {
+  bottom: auto;
+  height: 52svh;
+}
+
+html:not(.film) .scene--liste > .scene__plan {
+  display: block;
+  padding-top: 44svh;
+}
+
+@media not all and (min-width: 560px) and (orientation: landscape) {
+  .film .scene--liste > .scene__plan {
+    display: block;
+    padding: 0;
+  }
+
+  .film .scene--liste .scene__volet {
+    position: absolute;
+    inset: var(--bandeau) 0 0;
+    padding: 0 var(--marge);
+    overflow: hidden;
+  }
+
+  /* Les textes s'effacent en passant sous le bandeau */
+  .film .scene--liste .scene__volet::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 2;
+    height: 2.25rem;
+    background: linear-gradient(var(--bitume), rgb(18 22 28 / 0));
+    pointer-events: none;
+  }
+
+  .film .scene--liste .scene__liste {
+    padding: 2.25rem 0 6rem;
+    will-change: transform;
+  }
+}
+
+/* ---------------------------------------------------------------- Mode sans animation */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,525 @@
+{
+  "_lisezmoi": "Tous les textes et chiffres de la page sont ici. On modifie ce fichier, jamais le code. Les clés qui commencent par « _ » sont des commentaires et ne sont pas affichées.",
+  "site": {
+    "_": "Référencement et partage. « demo: true » ajoute la balise noindex et le bandeau de démonstration : à passer à false le jour de la mise en ligne publique, avec l'accord de Di Egidio.",
+    "nom": "Transports Di Egidio",
+    "accroche": "Votre partenaire transport",
+    "titre": "Transports Di Egidio — Transport routier et logistique, Moselle et Luxembourg",
+    "description": "Entreprise familiale de transport routier et de logistique depuis 1973. 350 véhicules, deux sites à Marange-Silvange (Moselle) et Foetz (Luxembourg). Demandez votre devis.",
+    "langue": "fr",
+    "demo": true,
+    "mentionDemo": "Concept de démonstration ALTEREGO. Présentation privée, non diffusée.",
+    "mentionIA": "Certaines scènes sont des rendus générés par IA."
+  },
+  "contact": {
+    "_": "Les numéros « lien » sont au format international, sans espace, pour les liens tel:.",
+    "email": "contact@di-egidio.com",
+    "telephones": [
+      {
+        "pays": "France",
+        "code": "FR",
+        "affichage": "03 87 51 81 01",
+        "lien": "+33387518101"
+      },
+      {
+        "pays": "Luxembourg",
+        "code": "LU",
+        "affichage": "+352 26 51 29 01",
+        "lien": "+35226512901"
+      }
+    ],
+    "facebook": "",
+    "_facebook": "Adresse de la page Facebook à renseigner. Tant qu'elle est vide, le lien n'est pas affiché."
+  },
+  "entites": [
+    {
+      "nom": "Transports Di Egidio SAS",
+      "lignes": [
+        "4 allée des Mineurs",
+        "ZAC de Jailly",
+        "57535 Marange-Silvange"
+      ],
+      "ville": "Marange-Silvange",
+      "codePostal": "57535",
+      "rue": "4 allée des Mineurs, ZAC de Jailly",
+      "pays": "France",
+      "codePays": "FR",
+      "telephone": 0
+    },
+    {
+      "nom": "Di Egidio International SA",
+      "lignes": [
+        "16 rue du Commerce",
+        "L-3895 Foetz"
+      ],
+      "ville": "Foetz",
+      "codePostal": "L-3895",
+      "rue": "16 rue du Commerce",
+      "pays": "Luxembourg",
+      "codePays": "LU",
+      "telephone": 1
+    }
+  ],
+  "navigation": {
+    "_": "Ancres de l'en-tête. « cible » est l'identifiant de la section visée.",
+    "liens": [
+      {
+        "libelle": "Histoire",
+        "cible": "histoire"
+      },
+      {
+        "libelle": "Métiers",
+        "cible": "metiers"
+      },
+      {
+        "libelle": "Engagements",
+        "cible": "engagements"
+      },
+      {
+        "libelle": "Recrutement",
+        "cible": "recrutement"
+      },
+      {
+        "libelle": "Contact",
+        "cible": "contact"
+      }
+    ],
+    "devis": "Demander un devis",
+    "appeler": "Appeler",
+    "menu": "Menu",
+    "fermer": "Fermer",
+    "langues": [
+      {
+        "code": "FR",
+        "libelle": "Français",
+        "actif": true
+      },
+      {
+        "code": "DE",
+        "libelle": "Deutsch",
+        "actif": false
+      },
+      {
+        "code": "EN",
+        "libelle": "English",
+        "actif": false
+      }
+    ],
+    "languesBientot": "bientôt"
+  },
+  "film": {
+    "_": "Réglages du film. « images » donne le nombre d'images de chaque scène dans public/frames/desktop et public/frames/mobile : à mettre à jour quand les vraies séquences remplacent les images de remplacement. « duree » est la longueur de défilement de la scène, en hauteurs d'écran (100 = un écran).",
+    "dossier": "/frames",
+    "extension": "webp",
+    "livree": {
+      "_": "Couleurs de la livrée des camions dans les images de remplacement. À caler sur la charte Di Egidio.",
+      "primaire": "#1D4F9C",
+      "accent": "#FFC400",
+      "caisse": "#F4F5F6"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s00",
+      "ancre": "depart",
+      "chapitre": "Départ",
+      "images": {
+        "desktop": 36,
+        "mobile": 18
+      },
+      "duree": {
+        "desktop": 240,
+        "mobile": 170
+      },
+      "affiche": 1,
+      "titre": "Transports Di Egidio, votre partenaire transport depuis 1973",
+      "lieu": "Marange-Silvange, Moselle",
+      "indice": "Faites défiler pour prendre la route"
+    },
+    {
+      "id": "s01",
+      "ancre": "histoire",
+      "chapitre": "1973",
+      "images": {
+        "desktop": 48,
+        "mobile": 24
+      },
+      "duree": {
+        "desktop": 260,
+        "mobile": 230
+      },
+      "affiche": 0.25,
+      "surtitre": "Marange-Silvange, Moselle",
+      "annee": {
+        "debut": 1973,
+        "fin": 2026
+      },
+      "titre": "Guido Di Egidio prend la route.",
+      "texte": "Un premier camion, un dépôt en Moselle. Depuis, l'entreprise n'a jamais quitté la route."
+    },
+    {
+      "id": "s02",
+      "ancre": "releve",
+      "chapitre": "La relève",
+      "images": {
+        "desktop": 48,
+        "mobile": 24
+      },
+      "duree": {
+        "desktop": 240,
+        "mobile": 220
+      },
+      "affiche": 0.9,
+      "surtitre": "La relève",
+      "titre": "Une entreprise familiale, transmise de père en fils.",
+      "texte": "Frédéric Di Egidio a repris le volant. Les camions ont changé, le nom sur la remorque est resté."
+    },
+    {
+      "id": "s03",
+      "ancre": "depot",
+      "chapitre": "Le dépôt",
+      "images": {
+        "desktop": 72,
+        "mobile": 36
+      },
+      "duree": {
+        "desktop": 300,
+        "mobile": 260
+      },
+      "affiche": 0.5,
+      "surtitre": "Le dépôt aujourd'hui",
+      "titre": "Une flotte prête à partir.",
+      "compteurs": [
+        {
+          "valeur": 350,
+          "suffixe": "",
+          "libelle": "véhicules"
+        },
+        {
+          "valeur": 2,
+          "suffixe": "",
+          "libelle": "sites, en France et au Luxembourg"
+        },
+        {
+          "valeur": 50,
+          "suffixe": "+",
+          "libelle": "années sur la route"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "ancre": "metiers",
+      "chapitre": "Nos métiers",
+      "images": {
+        "desktop": 60,
+        "mobile": 30
+      },
+      "duree": {
+        "desktop": 260,
+        "mobile": 230
+      },
+      "affiche": 0.6,
+      "titreLignes": [
+        "NOS",
+        "MÉTIERS"
+      ],
+      "texte": "Six métiers, une seule route."
+    },
+    {
+      "id": "s05",
+      "ancre": "route",
+      "chapitre": "La route",
+      "images": {
+        "desktop": 144,
+        "mobile": 60
+      },
+      "duree": {
+        "desktop": 620,
+        "mobile": 300
+      },
+      "affiche": 0.2,
+      "repere": {
+        "_": "Synchronisation des panneaux avec la route du film, en pixels de l'image desktop (1920 × 1080). À régler quand la vraie vidéo arrive. pas : distance parcourue par le camion entre deux arrêts. mat : distance entre le centre du camion et le mât du panneau. pied : hauteur du pied du mât dans l'image. cadreDepart, cadreCroisiere, finRecadrage : décalage de la caméra par rapport au camion, au début de la scène puis après le recadrage (fin exprimée en part de la scène).",
+        "pas": 1040,
+        "mat": 635,
+        "pied": 830,
+        "cadreDepart": -200,
+        "cadreCroisiere": 140,
+        "finRecadrage": 0.3
+      },
+      "titre": "La route des métiers",
+      "arrets": [
+        {
+          "type": "nationale",
+          "cartouche": "FR",
+          "titre": "Transport national",
+          "texte": "De la palette au camion complet, partout en France, au départ de la Moselle."
+        },
+        {
+          "type": "frontiere",
+          "cartouche": "LU",
+          "titre": "Transport international",
+          "texte": "France, Luxembourg et au-delà : passer la frontière fait partie du trajet.",
+          "panneau": "Luxembourg"
+        },
+        {
+          "type": "direction",
+          "cartouche": "03",
+          "titre": "Logistique et stockage",
+          "texte": "Vos marchandises entreposées à Marange-Silvange, puis préparées et expédiées à la demande."
+        },
+        {
+          "type": "direction",
+          "cartouche": "04",
+          "titre": "Manutention",
+          "texte": "Chargement, déchargement, levage : les bons engins, avec les caristes qui les conduisent."
+        },
+        {
+          "type": "direction",
+          "cartouche": "05",
+          "titre": "Location",
+          "texte": "Des véhicules et du matériel à louer quand votre activité accélère."
+        },
+        {
+          "type": "direction",
+          "cartouche": "06",
+          "titre": "Recyclage",
+          "texte": "Vos matières à recycler, collectées et acheminées vers la bonne filière."
+        }
+      ],
+      "bornes": "Arrêt"
+    },
+    {
+      "id": "s06",
+      "ancre": "realisations",
+      "chapitre": "Réalisations",
+      "images": {
+        "desktop": 48,
+        "mobile": 24
+      },
+      "duree": {
+        "desktop": 280,
+        "mobile": 240
+      },
+      "affiche": 0.3,
+      "surtitre": "Nos réalisations",
+      "titre": "Ils nous confient leurs chargements.",
+      "clients": [
+        "Vinci",
+        "Knauf",
+        "Eqiom",
+        "Westfalen",
+        "Chaussea",
+        "Gefco"
+      ],
+      "bandes": [
+        {
+          "image": "/realisations/r1.webp",
+          "alt": "Camion Di Egidio devant le dépôt de Marange-Silvange"
+        },
+        {
+          "image": "/realisations/r2.webp",
+          "alt": "Flotte de camions alignée au dépôt"
+        },
+        {
+          "image": "/realisations/r3.webp",
+          "alt": "Chargement de palettes dans une remorque"
+        },
+        {
+          "image": "/realisations/r4.webp",
+          "alt": "Camion sur la route, en Lorraine"
+        },
+        {
+          "image": "/realisations/r5.webp",
+          "alt": "Livraison de nuit, phares allumés"
+        },
+        {
+          "image": "/realisations/r6.webp",
+          "alt": "Arrivée au site de Foetz, au Luxembourg"
+        }
+      ],
+      "note": "Visuels d'illustration, en attendant les photos de chantiers et de livraisons."
+    },
+    {
+      "id": "s07",
+      "ancre": "engagements",
+      "chapitre": "Engagements",
+      "images": {
+        "desktop": 72,
+        "mobile": 36
+      },
+      "duree": {
+        "desktop": 340,
+        "mobile": 260
+      },
+      "affiche": 0.4,
+      "surtitre": "Nos engagements",
+      "titre": "La nuit aussi, on sait où est votre marchandise.",
+      "engagements": [
+        {
+          "titre": "Éco-conduite",
+          "texte": "Nos chauffeurs sont formés à l'éco-conduite : moins de carburant, moins d'émissions, plus de sécurité."
+        },
+        {
+          "titre": "Suivi en temps réel",
+          "texte": "Chaque envoi est tracé. Vous savez où il se trouve, du chargement à la livraison."
+        },
+        {
+          "titre": "Certification",
+          "texte": "Une qualité de service certifiée, contrôlée et affichée."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "ancre": "recrutement",
+      "chapitre": "Recrutement",
+      "images": {
+        "desktop": 72,
+        "mobile": 36
+      },
+      "duree": {
+        "desktop": 260,
+        "mobile": 240
+      },
+      "affiche": 0.62,
+      "surtitre": "Prenez le volant",
+      "titre": "On recrute des chauffeurs.",
+      "texte": "Chauffeurs, caristes : rejoignez une entreprise familiale, sur la route depuis 1973.",
+      "bouton": "Postuler",
+      "lienExterne": "",
+      "_lienExterne": "Si une adresse est renseignée ici (page Postuler du site actuel), le bouton y renvoie. Sinon il ouvre le mini-formulaire ci-dessous.",
+      "candidature": {
+        "titre": "Postuler chez Di Egidio",
+        "intro": "Laissez-nous vos coordonnées. Nous vous rappelons.",
+        "nom": "Nom et prénom",
+        "telephone": "Téléphone",
+        "permis": "Permis et habilitations",
+        "permisChoix": [
+          "Permis C",
+          "Permis CE",
+          "CACES"
+        ],
+        "cv": "CV (PDF ou Word, 5 Mo maximum)",
+        "consentement": "J'accepte que Transports Di Egidio utilise ces informations pour étudier ma candidature.",
+        "envoyer": "Envoyer ma candidature",
+        "envoiEnCours": "Envoi en cours…",
+        "succes": "Candidature envoyée. Nous vous rappelons rapidement.",
+        "succesDemo": "Mode démonstration : aucune donnée n'a été envoyée. Le formulaire fonctionne dès que l'adresse d'envoi est configurée.",
+        "erreur": "L'envoi n'a pas abouti. Réessayez, ou appelez-nous directement.",
+        "erreurFichier": "Le fichier dépasse 5 Mo. Choisissez un fichier plus léger.",
+        "fermer": "Fermer"
+      }
+    },
+    {
+      "id": "s09",
+      "ancre": "arrivee",
+      "chapitre": "Arrivée",
+      "images": {
+        "desktop": 72,
+        "mobile": 36
+      },
+      "duree": {
+        "desktop": 340,
+        "mobile": 320
+      },
+      "affiche": 0.85,
+      "surtitre": "Foetz, Luxembourg",
+      "titreLignes": [
+        "France.",
+        "Luxembourg.",
+        "Votre partenaire transport."
+      ],
+      "texte": "Dites-nous ce que vous avez à transporter. Nous revenons vers vous avec un devis.",
+      "bouton": "Demander un devis"
+    }
+  ],
+  "devis": {
+    "_": "Formulaire de devis, présenté comme une lettre de voiture. Les numéros de cases font partie du décor.",
+    "ancre": "contact",
+    "titre": "Demande de devis",
+    "sousTitre": "Lettre de voiture",
+    "intro": "Remplissez ce que vous savez déjà. Nous vous rappelons pour le reste.",
+    "champs": {
+      "societe": {
+        "libelle": "Société",
+        "exemple": "Nom de votre entreprise"
+      },
+      "nom": {
+        "libelle": "Nom et prénom",
+        "exemple": ""
+      },
+      "email": {
+        "libelle": "E-mail",
+        "exemple": "vous@entreprise.fr"
+      },
+      "telephone": {
+        "libelle": "Téléphone",
+        "exemple": "06 00 00 00 00"
+      },
+      "besoin": {
+        "libelle": "Type de besoin",
+        "exemple": "Choisir"
+      },
+      "depart": {
+        "libelle": "Lieu de départ",
+        "exemple": "Ville ou code postal"
+      },
+      "arrivee": {
+        "libelle": "Lieu d'arrivée",
+        "exemple": "Ville ou code postal"
+      },
+      "date": {
+        "libelle": "Date souhaitée",
+        "exemple": ""
+      },
+      "message": {
+        "libelle": "Marchandise et précisions",
+        "exemple": "Nature, poids, nombre de palettes, contraintes de livraison…"
+      }
+    },
+    "besoins": [
+      "Transport national",
+      "Transport international",
+      "Stockage",
+      "Manutention",
+      "Location",
+      "Recyclage"
+    ],
+    "consentement": "J'accepte que Transports Di Egidio utilise ces informations pour répondre à ma demande. Elles ne servent à rien d'autre.",
+    "envoyer": "Envoyer ma demande",
+    "envoiEnCours": "Envoi en cours…",
+    "requis": "obligatoire",
+    "erreurs": {
+      "requis": "Ce champ est obligatoire.",
+      "email": "Cette adresse e-mail n'est pas valide.",
+      "telephone": "Ce numéro de téléphone n'est pas valide.",
+      "consentement": "Cochez cette case pour envoyer votre demande.",
+      "antispam": "Validez la vérification anti-robot pour envoyer votre demande.",
+      "envoi": "L'envoi n'a pas abouti. Réessayez, ou appelez-nous directement."
+    },
+    "succes": {
+      "tampon": "Bien reçu",
+      "titre": "Demande envoyée",
+      "texte": "Notre équipe vous recontacte rapidement, par téléphone ou par e-mail.",
+      "demo": "Mode démonstration : aucune donnée n'a été envoyée. Le formulaire fonctionne dès que l'adresse d'envoi est configurée.",
+      "nouvelle": "Faire une autre demande"
+    },
+    "appel": "Vous préférez téléphoner ?"
+  },
+  "piedDePage": {
+    "liens": [
+      {
+        "libelle": "Mentions légales",
+        "cible": "/mentions-legales/"
+      },
+      {
+        "libelle": "Politique de confidentialité",
+        "cible": "/confidentialite/"
+      }
+    ],
+    "facebook": "Facebook",
+    "retour": "Retour au départ"
+  }
+}

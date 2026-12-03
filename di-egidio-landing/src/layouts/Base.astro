@@ -1,0 +1,79 @@
+---
+// Gabarit commun : balises de référencement, données structurées, polices, styles globaux.
+import '@fontsource-variable/big-shoulders/wght.css';
+import '@fontsource/barlow/latin-400.css';
+import '@fontsource/barlow/latin-500.css';
+import '@fontsource/barlow/latin-600.css';
+import '@fontsource/dm-mono/latin-400.css';
+import '@fontsource/dm-mono/latin-500.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import policeTitre from '@fontsource-variable/big-shoulders/files/big-shoulders-latin-wght-normal.woff2?url';
+import donnees from '../data/scenes.json';
+
+interface Props {
+  titre?: string;
+  description?: string;
+}
+
+const { site, contact, entites } = donnees;
+const { titre = site.titre, description = site.description } = Astro.props;
+const racine = import.meta.env.PUBLIC_SITE_URL?.replace(/\/$/, '') ?? '';
+const canonique = racine ? racine + Astro.url.pathname : null;
+const imagePartage = `${racine}/og-image.jpg`;
+const plausible = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
+
+// Données structurées : une fiche LocalBusiness par site (Marange-Silvange et Foetz).
+const fiches = entites.map((entite) => ({
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: entite.nom,
+  description,
+  foundingDate: '1973',
+  slogan: site.accroche,
+  email: contact.email,
+  telephone: contact.telephones[entite.telephone].lien,
+  ...(racine ? { url: racine, image: imagePartage } : {}),
+  areaServed: ['FR', 'LU'],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: entite.rue,
+    postalCode: entite.codePostal,
+    addressLocality: entite.ville,
+    addressCountry: entite.codePays,
+  },
+}));
+---
+
+<!doctype html>
+<html lang={site.langue}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    {site.demo && <meta name="robots" content="noindex, nofollow" />}
+    {canonique && <link rel="canonical" href={canonique} />}
+    <meta name="theme-color" content="#12161c" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={policeTitre} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={site.nom} />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={imagePartage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    {canonique && <meta property="og:url" content={canonique} />}
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {fiches.map((fiche) => <script type="application/ld+json" set:html={JSON.stringify(fiche)} />)}
+    {plausible && <script is:inline defer data-domain={plausible} src="https://plausible.io/js/script.js" />}
+    <slot name="tete" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
