@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Standalone Astro sub-project with its own toolchain:
+    "di-egidio-landing/**",
   ]),
 ]);
 

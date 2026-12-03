@@ -1,0 +1,19 @@
+# Dépendances et sorties de build
+node_modules/
+dist/
+.astro/
+
+# Variables d'environnement (jamais de secret dans le dépôt)
+.env
+.env.*
+!.env.example
+
+# Images générées par scripts/placeholder-frames.mjs (npm run frames).
+# Quand les vraies séquences arrivent, retirer ces lignes pour les versionner
+# ou les servir depuis un CDN.
+public/frames/
+public/posters/
+public/realisations/
+public/og-image.jpg
+
+.DS_Store
