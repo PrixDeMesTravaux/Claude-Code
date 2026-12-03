@@ -1,0 +1,346 @@
+---
+// Mini-formulaire de candidature, dans une fenêtre (<dialog>) ouverte par le bouton « Postuler ».
+// Nom, téléphone, permis, CV. Envoi vers l'adresse PUBLIC_APPLY_WEBHOOK ; mode démonstration si elle est vide.
+// Si scenes.json donne une adresse de page « Postuler » (lienExterne), ce composant n'est pas utilisé.
+import donnees from '../data/scenes.json';
+
+const scene = donnees.scenes.find((s) => s.id === 's08')!;
+const c = scene.candidature!;
+const { devis } = donnees;
+const adresse = import.meta.env.PUBLIC_APPLY_WEBHOOK || undefined;
+const cleTurnstile = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || undefined;
+---
+
+<dialog class="candidature" id="candidature" aria-labelledby="candidature-titre" data-candidature data-lenis-prevent>
+  <div class="candidature__tete">
+    <h2 id="candidature-titre">{c.titre}</h2>
+    <button class="candidature__fermer" type="button" data-candidature-fermer>
+      <span class="sr-only">{c.fermer}</span>
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5" fill="none"></path></svg>
+    </button>
+  </div>
+
+  <form
+    class="candidature__champs"
+    action={adresse}
+    method="post"
+    enctype="multipart/form-data"
+    novalidate
+    data-candidature-formulaire
+    data-messages={JSON.stringify({ ...devis.erreurs, envoi: c.erreur, fichier: c.erreurFichier })}
+    data-envoi={c.envoiEnCours}
+  >
+    <p>{c.intro}</p>
+
+    <div class="champ">
+      <label for="candidature-nom">{c.nom} <abbr title={devis.requis}>*</abbr></label>
+      <input id="candidature-nom" name="nom" type="text" autocomplete="name" required aria-describedby="candidature-nom-erreur" />
+      <p class="champ__erreur" id="candidature-nom-erreur" hidden></p>
+    </div>
+
+    <div class="champ">
+      <label for="candidature-telephone">{c.telephone} <abbr title={devis.requis}>*</abbr></label>
+      <input id="candidature-telephone" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="candidature-telephone-erreur" />
+      <p class="champ__erreur" id="candidature-telephone-erreur" hidden></p>
+    </div>
+
+    <fieldset class="champ champ--choix" data-hors-controle>
+      <legend>{c.permis}</legend>
+      {
+        c.permisChoix.map((choix, i) => (
+          <label class="coche" for={`candidature-permis-${i}`}>
+            <input id={`candidature-permis-${i}`} name="permis" type="checkbox" value={choix} />
+            {choix}
+          </label>
+        ))
+      }
+    </fieldset>
+
+    <div class="champ">
+      <label for="candidature-cv">{c.cv}</label>
+      <input id="candidature-cv" name="cv" type="file" accept=".pdf,.doc,.docx,application/pdf" aria-describedby="candidature-cv-erreur" />
+      <p class="champ__erreur" id="candidature-cv-erreur" hidden></p>
+    </div>
+
+    <div class="sr-only" aria-hidden="true">
+      <label for="candidature-site-web">Ne pas remplir ce champ</label>
+      <input id="candidature-site-web" name="site_web" type="text" tabindex="-1" autocomplete="off" data-piege />
+    </div>
+
+    <div class="champ champ--accord">
+      <input id="candidature-consentement" name="consentement" type="checkbox" value="oui" required aria-describedby="candidature-consentement-erreur" />
+      <label for="candidature-consentement">{c.consentement}</label>
+      <p class="champ__erreur" id="candidature-consentement-erreur" hidden></p>
+    </div>
+
+    {cleTurnstile && <div class="cf-turnstile" data-sitekey={cleTurnstile} data-theme="dark" data-language="fr" />}
+
+    <p class="champ__erreur" role="alert" data-erreur hidden></p>
+    <button class="bouton" type="submit" data-envoyer>{c.envoyer}</button>
+  </form>
+
+  <div class="candidature__recu" data-candidature-recu hidden>
+    <p tabindex="-1" data-recu-message data-succes={c.succes} data-demo={c.succesDemo}></p>
+    <button class="bouton bouton--contour" type="button" data-candidature-fermer>{c.fermer}</button>
+  </div>
+</dialog>
+
+<style>
+  .candidature {
+    width: min(100% - 2rem, 34rem);
+    max-height: calc(100dvh - 2rem);
+    padding: 0;
+    border: 0;
+    border-top: 6px solid var(--signal);
+    border-radius: 0.5rem;
+    background: var(--asphalte);
+    color: var(--marquage);
+    overflow-y: auto;
+    box-shadow: 0 30px 80px rgb(0 0 0 / 0.6);
+  }
+
+  .candidature::backdrop {
+    background: rgb(10 14 20 / 0.78);
+  }
+
+  .candidature__tete {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.25rem 0;
+  }
+
+  .candidature h2 {
+    font-family: var(--police-titre);
+    font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .candidature__fermer {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: -0.5rem -0.5rem 0 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .candidature__champs,
+  .candidature__recu {
+    display: grid;
+    gap: 1rem;
+    padding: 1rem 1.25rem 1.5rem;
+  }
+
+  .candidature__champs[hidden],
+  .candidature__recu[hidden] {
+    display: none;
+  }
+
+  .candidature__recu p:focus {
+    outline: none;
+  }
+
+  .candidature__recu .bouton {
+    justify-self: start;
+  }
+
+  .champ {
+    display: grid;
+    gap: 0.375rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .champ > label,
+  .champ legend {
+    padding: 0;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .champ abbr {
+    text-decoration: none;
+    color: var(--signal);
+  }
+
+  .champ input[type='text'],
+  .champ input[type='tel'],
+  .champ input[type='file'] {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.5rem 0.75rem;
+    border: 2px solid rgb(242 244 245 / 0.4);
+    border-radius: var(--rayon);
+    background: var(--nuit);
+    font-size: 1.0625rem;
+  }
+
+  .champ input[aria-invalid='true'] {
+    border-color: #ff8a9b;
+  }
+
+  .champ--choix {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
+
+  .champ--choix legend {
+    margin-bottom: 0.375rem;
+  }
+
+  .coche {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    font-size: 1.0625rem;
+    cursor: pointer;
+  }
+
+  .coche input,
+  .champ--accord input {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0;
+    accent-color: var(--signal);
+  }
+
+  .champ--accord {
+    grid-template-columns: auto 1fr;
+    gap: 0.375rem 0.75rem;
+    align-items: start;
+  }
+
+  .champ--accord label {
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .champ--accord .champ__erreur {
+    grid-column: 1 / -1;
+  }
+
+  .champ__erreur {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ff9aa8;
+  }
+
+  .candidature__champs .bouton {
+    justify-self: start;
+  }
+</style>
+
+<script>
+  import { chargerTurnstile, controler, estUnRobot, jetonTurnstile, signaler, surveiller, toutControler, type Messages } from '../scripts/formulaire';
+  import { suspendre } from '../scripts/moteur';
+  import { suivre } from '../scripts/suivi';
+
+  /** Taille maximale du CV : 5 Mo. */
+  const TAILLE_MAX = 5 * 1024 * 1024;
+
+  const fenetre = document.querySelector<HTMLDialogElement>('[data-candidature]');
+  const formulaire = document.querySelector<HTMLFormElement>('[data-candidature-formulaire]');
+  const recu = document.querySelector<HTMLElement>('[data-candidature-recu]');
+
+  if (fenetre && formulaire && recu) {
+    const messages = JSON.parse(formulaire.dataset.messages ?? '{}') as Messages & { antispam: string; envoi: string; fichier: string };
+    const bouton = formulaire.querySelector<HTMLButtonElement>('[data-envoyer]')!;
+    const erreur = formulaire.querySelector<HTMLElement>('[data-erreur]')!;
+    const fichier = formulaire.querySelector<HTMLInputElement>('#candidature-cv')!;
+    const message = recu.querySelector<HTMLElement>('[data-recu-message]')!;
+    const libelle = bouton.textContent ?? '';
+    const adresse = import.meta.env.PUBLIC_APPLY_WEBHOOK;
+    let declencheur: HTMLElement | null = null;
+
+    surveiller(formulaire, messages);
+
+    // ---- Ouverture et fermeture
+    document.querySelectorAll<HTMLElement>('[data-candidature-ouvrir]').forEach((ouvrir) => {
+      ouvrir.addEventListener('click', (evenement) => {
+        evenement.preventDefault();
+        declencheur = ouvrir;
+        formulaire.hidden = false;
+        recu.hidden = true;
+        fenetre.showModal();
+        suspendre(true);
+        chargerTurnstile(formulaire);
+      });
+    });
+    fenetre.querySelectorAll('[data-candidature-fermer]').forEach((fermer) => fermer.addEventListener('click', () => fenetre.close()));
+    // Un clic sur le fond (en dehors de la fenêtre) la ferme aussi.
+    fenetre.addEventListener('click', (evenement) => {
+      if (evenement.target === fenetre) fenetre.close();
+    });
+    fenetre.addEventListener('close', () => {
+      suspendre(false);
+      declencheur?.focus();
+    });
+
+    const controlerFichier = (): boolean => {
+      const trop = (fichier.files?.[0]?.size ?? 0) > TAILLE_MAX;
+      signaler(fichier, trop ? messages.fichier : '');
+      return !trop;
+    };
+    fichier.addEventListener('change', controlerFichier);
+
+    const confirmer = (demo: boolean) => {
+      message.textContent = (demo ? message.dataset.demo : message.dataset.succes) ?? '';
+      formulaire.hidden = true;
+      recu.hidden = false;
+      message.focus();
+      formulaire.reset();
+    };
+
+    formulaire.addEventListener('submit', async (evenement) => {
+      evenement.preventDefault();
+      erreur.hidden = true;
+      if (estUnRobot(formulaire)) return confirmer(false);
+      const champsCorrects = toutControler(formulaire, messages);
+      // Le champ fichier n'a pas de règle « obligatoire » : on revérifie seulement sa taille.
+      if (!controler(fichier, messages) && !controlerFichier()) return fichier.focus();
+      if (!champsCorrects) return;
+
+      const turnstile = formulaire.querySelector('.cf-turnstile');
+      if (turnstile && !jetonTurnstile(formulaire)) {
+        erreur.textContent = messages.antispam;
+        erreur.hidden = false;
+        return;
+      }
+
+      bouton.disabled = true;
+      bouton.textContent = formulaire.dataset.envoi ?? libelle;
+      try {
+        if (adresse) {
+          const saisie = new FormData(formulaire);
+          saisie.delete('site_web');
+          const reponse = await fetch(adresse, { method: 'POST', body: saisie });
+          if (!reponse.ok) throw new Error(`Réponse ${reponse.status}`);
+          suivre('Candidature envoyée');
+          confirmer(false);
+        } else {
+          // Mode démonstration : rien ne quitte le navigateur.
+          await new Promise((resoudre) => setTimeout(resoudre, 600));
+          confirmer(true);
+        }
+      } catch {
+        erreur.textContent = messages.envoi;
+        erreur.hidden = false;
+      } finally {
+        bouton.disabled = false;
+        bouton.textContent = libelle;
+      }
+    });
+  }
+</script>

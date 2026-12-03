@@ -1,0 +1,568 @@
+---
+// Demande de devis, présentée comme une lettre de voiture : feuille de papier, cases numérotées,
+// tampon « Bien reçu » à l'envoi.
+//
+// - Contrôle des champs côté client (scripts/formulaire.ts).
+// - Anti-spam : champ piège invisible + Cloudflare Turnstile si PUBLIC_TURNSTILE_SITEKEY est renseigné.
+// - Envoi par fetch vers l'adresse PUBLIC_QUOTE_WEBHOOK (webhook n8n). Aucune adresse n'est écrite dans le code.
+//   Tant que la variable est vide, le formulaire tourne en mode démonstration : rien n'est envoyé.
+// - Confirmation affichée dans la page, sans rechargement.
+import donnees from '../data/scenes.json';
+
+const { devis, contact } = donnees;
+const { champs } = devis;
+const adresse = import.meta.env.PUBLIC_QUOTE_WEBHOOK || undefined;
+const cleTurnstile = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || undefined;
+---
+
+<section class="devis" id={devis.ancre} aria-labelledby="devis-titre">
+  <div class="feuille">
+    <header class="feuille__tete">
+      <p class="feuille__genre">{devis.sousTitre}</p>
+      <h2 id="devis-titre">{devis.titre}</h2>
+      <p class="feuille__intro">{devis.intro}</p>
+    </header>
+
+    <form
+      class="cases"
+      action={adresse}
+      method="post"
+      novalidate
+      data-devis
+      data-messages={JSON.stringify(devis.erreurs)}
+      data-envoi={devis.envoiEnCours}
+    >
+      <p class="cases__legende">
+        <span aria-hidden="true">*</span>
+        {devis.requis}
+      </p>
+
+      <div class="case">
+        <label for="devis-societe"><span class="case__numero" aria-hidden="true">1</span>{champs.societe.libelle} <abbr title={devis.requis}>*</abbr></label>
+        <input id="devis-societe" name="societe" type="text" autocomplete="organization" placeholder={champs.societe.exemple} required aria-describedby="devis-societe-erreur" />
+        <p class="case__erreur" id="devis-societe-erreur" hidden></p>
+      </div>
+
+      <div class="case">
+        <label for="devis-nom"><span class="case__numero" aria-hidden="true">2</span>{champs.nom.libelle} <abbr title={devis.requis}>*</abbr></label>
+        <input id="devis-nom" name="nom" type="text" autocomplete="name" required aria-describedby="devis-nom-erreur" />
+        <p class="case__erreur" id="devis-nom-erreur" hidden></p>
+      </div>
+
+      <div class="case">
+        <label for="devis-email"><span class="case__numero" aria-hidden="true">3</span>{champs.email.libelle} <abbr title={devis.requis}>*</abbr></label>
+        <input id="devis-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder={champs.email.exemple} required aria-describedby="devis-email-erreur" />
+        <p class="case__erreur" id="devis-email-erreur" hidden></p>
+      </div>
+
+      <div class="case">
+        <label for="devis-telephone"><span class="case__numero" aria-hidden="true">4</span>{champs.telephone.libelle} <abbr title={devis.requis}>*</abbr></label>
+        <input id="devis-telephone" name="telephone" type="tel" autocomplete="tel" inputmode="tel" placeholder={champs.telephone.exemple} required aria-describedby="devis-telephone-erreur" />
+        <p class="case__erreur" id="devis-telephone-erreur" hidden></p>
+      </div>
+
+      <div class="case case--large">
+        <label for="devis-besoin"><span class="case__numero" aria-hidden="true">5</span>{champs.besoin.libelle} <abbr title={devis.requis}>*</abbr></label>
+        <select id="devis-besoin" name="besoin" required aria-describedby="devis-besoin-erreur">
+          <option value="">{champs.besoin.exemple}</option>
+          {devis.besoins.map((besoin) => <option value={besoin}>{besoin}</option>)}
+        </select>
+        <p class="case__erreur" id="devis-besoin-erreur" hidden></p>
+      </div>
+
+      <div class="case">
+        <label for="devis-depart"><span class="case__numero" aria-hidden="true">6</span>{champs.depart.libelle}</label>
+        <input id="devis-depart" name="depart" type="text" autocomplete="off" placeholder={champs.depart.exemple} />
+      </div>
+
+      <div class="case">
+        <label for="devis-arrivee"><span class="case__numero" aria-hidden="true">7</span>{champs.arrivee.libelle}</label>
+        <input id="devis-arrivee" name="arrivee" type="text" autocomplete="off" placeholder={champs.arrivee.exemple} />
+      </div>
+
+      <div class="case case--large">
+        <label for="devis-date"><span class="case__numero" aria-hidden="true">8</span>{champs.date.libelle}</label>
+        <input id="devis-date" name="date" type="date" />
+      </div>
+
+      <div class="case case--large">
+        <label for="devis-message"><span class="case__numero" aria-hidden="true">9</span>{champs.message.libelle}</label>
+        <textarea id="devis-message" name="message" rows="4" placeholder={champs.message.exemple}></textarea>
+      </div>
+
+      <!-- Piège à robots : invisible et hors du parcours clavier. Un humain ne le remplit pas. -->
+      <div class="sr-only" aria-hidden="true">
+        <label for="devis-site-web">Ne pas remplir ce champ</label>
+        <input id="devis-site-web" name="site_web" type="text" tabindex="-1" autocomplete="off" data-piege />
+      </div>
+
+      <div class="case case--large case--signature">
+        <div class="accord">
+          <input id="devis-consentement" name="consentement" type="checkbox" value="oui" required aria-describedby="devis-consentement-erreur" />
+          <label for="devis-consentement">{devis.consentement} <a href={donnees.piedDePage.liens[1].cible}>{donnees.piedDePage.liens[1].libelle}</a></label>
+        </div>
+        <p class="case__erreur" id="devis-consentement-erreur" hidden></p>
+
+        {cleTurnstile && <div class="cf-turnstile" data-sitekey={cleTurnstile} data-theme="light" data-language="fr" />}
+
+        <p class="case__erreur case__erreur--envoi" role="alert" data-erreur hidden></p>
+        <button class="bouton" type="submit" data-envoyer>{devis.envoyer}</button>
+      </div>
+    </form>
+
+    <!-- Confirmation : remplace le formulaire après l'envoi, sans rechargement de la page -->
+    <div class="recu" data-recu hidden>
+      <p class="recu__tampon" aria-hidden="true">{devis.succes.tampon}</p>
+      <h3 tabindex="-1" data-recu-titre>{devis.succes.titre}</h3>
+      <p>{devis.succes.texte}</p>
+      <p class="recu__demo" data-recu-demo hidden>{devis.succes.demo}</p>
+      <button class="bouton bouton--encre" type="button" data-recu-nouvelle>{devis.succes.nouvelle}</button>
+    </div>
+
+    <footer class="feuille__pied">
+      <p>{devis.appel}</p>
+      <ul>
+        {
+          contact.telephones.map((tel) => (
+            <li>
+              <a href={`tel:${tel.lien}`} data-suivi={`Appel : ${tel.code}`}>
+                <span>{tel.pays}</span> {tel.affichage}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </footer>
+  </div>
+</section>
+
+<style>
+  /* La section monte par-dessus la dernière image du film : transparente en haut, opaque ensuite */
+  .devis {
+    position: relative;
+    padding: clamp(3rem, 12svh, 8rem) var(--marge) clamp(3rem, 8vw, 6rem);
+    background: linear-gradient(180deg, rgb(18 22 28 / 0) 0, var(--bitume) min(38svh, 22rem));
+    scroll-margin-top: calc(var(--h-entete) + var(--h-route));
+  }
+
+  :global(html:not(.film)) .devis {
+    background: var(--bitume);
+  }
+
+  /* ---- La feuille */
+  .feuille {
+    --trait: 1.5px solid var(--cmr);
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: clamp(1.25rem, 4vw, 3rem);
+    border-radius: 3px;
+    background: var(--papier);
+    color: var(--encre);
+    box-shadow:
+      0 1px 0 #fff inset,
+      0 30px 80px rgb(0 0 0 / 0.55);
+  }
+
+  .feuille__tete {
+    display: grid;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 4px solid var(--cmr);
+  }
+
+  .feuille__genre {
+    font-family: var(--police-mono);
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cmr);
+  }
+
+  .feuille h2 {
+    font-family: var(--police-titre);
+    font-size: var(--t-titre);
+    font-weight: 900;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  .feuille__intro {
+    max-width: 44ch;
+    font-size: var(--t-texte);
+  }
+
+  /* ---- Les cases : une grille dont les cellules partagent leurs traits rouges */
+  .cases {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-top: var(--trait);
+    border-left: var(--trait);
+  }
+
+  .cases[hidden] {
+    display: none;
+  }
+
+  .cases__legende {
+    grid-column: 1 / -1;
+    padding: 0.375rem 0.75rem;
+    border-right: var(--trait);
+    border-bottom: var(--trait);
+    font-family: var(--police-mono);
+    font-size: 1rem;
+    color: var(--cmr);
+  }
+
+  .case {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.125rem;
+    padding: 0.5rem 0.75rem 0.625rem;
+    border-right: var(--trait);
+    border-bottom: var(--trait);
+    transition: background-color 0.15s;
+  }
+
+  /* La case en cours de saisie est surlignée, comme au feutre jaune */
+  .case:focus-within {
+    background: rgb(255 196 0 / 0.16);
+  }
+
+  .case label {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #9c0c24;
+  }
+
+  .case__numero {
+    font-family: var(--police-mono);
+    font-weight: 500;
+  }
+
+  .case abbr {
+    text-decoration: none;
+  }
+
+  .case input:not([type='checkbox']),
+  .case select,
+  .case textarea {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.25rem 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--encre);
+    font-family: var(--police-mono);
+    font-size: 1.125rem;
+    line-height: 1.4;
+  }
+
+  .case textarea {
+    display: block;
+    min-height: 7rem;
+    resize: vertical;
+  }
+
+  .case select {
+    cursor: pointer;
+  }
+
+  .case ::placeholder {
+    color: #6b7480;
+    opacity: 1;
+  }
+
+  /* Le focus est porté par la case entière */
+  .case input:not([type='checkbox']):focus-visible,
+  .case select:focus-visible,
+  .case textarea:focus-visible {
+    outline: none;
+  }
+
+  .case:has(input:not([type='checkbox']):focus-visible, select:focus-visible, textarea:focus-visible) {
+    outline: 3px solid var(--encre);
+    outline-offset: -3px;
+  }
+
+  .case:has([aria-invalid='true']) {
+    background: var(--cmr-pale);
+  }
+
+  .case__erreur {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #9c0c24;
+  }
+
+  .case__erreur::before {
+    content: '▲ ';
+    font-size: 0.75em;
+  }
+
+  /* ---- Dernière case : accord, anti-robot, envoi */
+  .case--signature {
+    gap: 1rem;
+    padding: 1rem 0.75rem 1.125rem;
+  }
+
+  .case--signature:focus-within {
+    background: none;
+  }
+
+  .accord {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.75rem;
+    align-items: start;
+  }
+
+  .accord input {
+    width: 1.75rem;
+    height: 1.75rem;
+    margin: 0.125rem 0 0;
+    accent-color: var(--encre);
+    cursor: pointer;
+  }
+
+  .accord label {
+    display: block;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--encre);
+    cursor: pointer;
+  }
+
+  .accord a {
+    color: inherit;
+  }
+
+  .case--signature .bouton {
+    justify-self: start;
+    min-height: 3.5rem;
+    padding-inline: 2rem;
+    font-size: 1.5rem;
+  }
+
+  .feuille :focus-visible {
+    outline-color: var(--encre);
+  }
+
+  /* ---- Confirmation */
+  .recu {
+    position: relative;
+    display: grid;
+    justify-items: start;
+    gap: 0.75rem;
+    padding: clamp(1.5rem, 5vw, 3rem) 0.25rem;
+    border-block: var(--trait);
+  }
+
+  .recu[hidden] {
+    display: none;
+  }
+
+  .recu h3 {
+    font-family: var(--police-titre);
+    font-size: var(--t-titre-2);
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .recu h3:focus {
+    outline: none;
+  }
+
+  .recu__tampon {
+    margin-bottom: 0.5rem;
+    padding: 0.375rem 1rem 0.25rem;
+    border: 4px double var(--cmr);
+    border-radius: 0.5rem;
+    font-family: var(--police-titre);
+    font-size: clamp(2rem, 1.4rem + 3vw, 3.5rem);
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--cmr);
+    transform: rotate(-5deg);
+    opacity: 0.88;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .recu:not([hidden]) .recu__tampon {
+      animation: tampon 0.32s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+    }
+  }
+
+  @keyframes tampon {
+    from {
+      transform: rotate(-5deg) scale(1.9);
+      opacity: 0;
+    }
+  }
+
+  .recu__demo {
+    padding: 0.625rem 0.875rem;
+    border-left: 4px solid var(--signal-fonce);
+    background: rgb(255 196 0 / 0.16);
+    font-size: 1rem;
+  }
+
+  .bouton--encre {
+    margin-top: 0.5rem;
+    background: transparent;
+    border-color: var(--encre);
+    color: var(--encre);
+  }
+
+  .bouton--encre:hover {
+    background: rgb(23 32 44 / 0.08);
+  }
+
+  /* ---- Bas de feuille : téléphones */
+  .feuille__pied {
+    display: grid;
+    gap: 0.25rem;
+    margin-top: 1.5rem;
+    font-size: var(--t-texte);
+  }
+
+  .feuille__pied ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2rem;
+  }
+
+  .feuille__pied a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    font-family: var(--police-mono);
+    font-size: 1.125rem;
+    color: var(--encre);
+  }
+
+  .feuille__pied span {
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #9c0c24;
+  }
+
+  @media (min-width: 700px) {
+    .cases {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .case--large {
+      grid-column: 1 / -1;
+    }
+
+    .case label {
+      font-size: 0.9375rem;
+    }
+  }
+</style>
+
+<script>
+  import { chargerTurnstile, estUnRobot, jetonTurnstile, surveiller, toutControler, type Messages } from '../scripts/formulaire';
+  import { suivre } from '../scripts/suivi';
+
+  const formulaire = document.querySelector<HTMLFormElement>('[data-devis]');
+  const recu = document.querySelector<HTMLElement>('[data-recu]');
+
+  if (formulaire && recu) {
+    const messages = JSON.parse(formulaire.dataset.messages ?? '{}') as Messages & { antispam: string; envoi: string };
+    const bouton = formulaire.querySelector<HTMLButtonElement>('[data-envoyer]')!;
+    const erreur = formulaire.querySelector<HTMLElement>('[data-erreur]')!;
+    const libelle = bouton.textContent ?? '';
+    // Adresse du webhook : lue dans l'environnement au moment de la construction du site, jamais écrite ici.
+    const adresse = import.meta.env.PUBLIC_QUOTE_WEBHOOK;
+
+    surveiller(formulaire, messages);
+    chargerTurnstile(formulaire);
+
+    const confirmer = (demo: boolean) => {
+      recu.querySelector<HTMLElement>('[data-recu-demo]')!.hidden = !demo;
+      formulaire.hidden = true;
+      recu.hidden = false;
+      recu.querySelector<HTMLElement>('[data-recu-titre]')?.focus();
+    };
+
+    const echouer = (message: string) => {
+      erreur.textContent = message;
+      erreur.hidden = false;
+    };
+
+    formulaire.addEventListener('submit', async (evenement) => {
+      evenement.preventDefault();
+      erreur.hidden = true;
+
+      // Un robot a rempli le champ piège : on affiche la confirmation sans rien envoyer.
+      if (estUnRobot(formulaire)) return confirmer(false);
+      if (!toutControler(formulaire, messages)) return;
+
+      const turnstile = formulaire.querySelector('.cf-turnstile');
+      const jeton = jetonTurnstile(formulaire);
+      if (turnstile && !jeton) return echouer(messages.antispam);
+
+      const saisie = new FormData(formulaire);
+      const texte = (nom: string) => String(saisie.get(nom) ?? '').trim();
+      const demande = {
+        societe: texte('societe'),
+        nom: texte('nom'),
+        email: texte('email'),
+        telephone: texte('telephone'),
+        besoin: texte('besoin'),
+        depart: texte('depart'),
+        arrivee: texte('arrivee'),
+        date: texte('date'),
+        message: texte('message'),
+        consentement: true,
+        langue: document.documentElement.lang,
+        page: location.origin + location.pathname,
+        turnstile: jeton,
+      };
+
+      bouton.disabled = true;
+      bouton.textContent = formulaire.dataset.envoi ?? libelle;
+      try {
+        if (adresse) {
+          const reponse = await fetch(adresse, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(demande),
+          });
+          if (!reponse.ok) throw new Error(`Réponse ${reponse.status}`);
+          suivre('Devis envoyé');
+          confirmer(false);
+        } else {
+          // Mode démonstration : aucune adresse d'envoi configurée, rien ne quitte le navigateur.
+          await new Promise((resoudre) => setTimeout(resoudre, 600));
+          confirmer(true);
+        }
+      } catch {
+        echouer(messages.envoi);
+      } finally {
+        bouton.disabled = false;
+        bouton.textContent = libelle;
+      }
+    });
+
+    recu.querySelector('[data-recu-nouvelle]')?.addEventListener('click', () => {
+      formulaire.reset();
+      recu.hidden = true;
+      formulaire.hidden = false;
+      formulaire.querySelector<HTMLElement>('input, select, textarea')?.focus();
+    });
+  }
+</script>
