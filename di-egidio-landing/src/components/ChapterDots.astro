@@ -1,0 +1,91 @@
+---
+// Navigation par chapitres : un point par scène, à droite de l'écran (grand écran seulement).
+import donnees from '../data/scenes.json';
+---
+
+<nav class="chapitres" aria-label="Chapitres" data-chapitres>
+  <ol>
+    {
+      donnees.scenes.map((scene) => (
+        <li>
+          <a href={`#${scene.ancre}`} data-chapitre={scene.id}>
+            <span class="chapitres__nom">{scene.chapitre}</span>
+            <span class="chapitres__point" aria-hidden="true" />
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<style>
+  .chapitres {
+    display: none;
+  }
+
+  @media (min-width: 1200px) {
+    .chapitres {
+      display: block;
+      position: fixed;
+      top: 50%;
+      right: 0.75rem;
+      z-index: var(--z-chapitres);
+      transform: translateY(-50%);
+    }
+
+    .chapitres a {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      height: 1.75rem;
+      padding: 0 0.5rem;
+      text-decoration: none;
+    }
+
+    .chapitres__point {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: rgb(242 244 245 / 0.55);
+      box-shadow: 0 0 0 1px rgb(10 14 20 / 0.5);
+      transition:
+        height 0.2s,
+        background-color 0.2s;
+    }
+
+    .chapitres__nom {
+      padding: 0.125rem 0.5rem;
+      border-radius: 2px;
+      background: var(--nuit);
+      font-family: var(--police-mono);
+      font-size: 0.8125rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--marquage);
+      opacity: 0;
+      transform: translateX(0.5rem);
+      transition:
+        opacity 0.2s,
+        transform 0.2s;
+      pointer-events: none;
+    }
+
+    .chapitres a:hover .chapitres__nom,
+    .chapitres a:focus-visible .chapitres__nom {
+      opacity: 1;
+      transform: none;
+    }
+
+    .chapitres a:hover .chapitres__point {
+      background: var(--marquage);
+    }
+
+    /* Chapitre en cours : le point s'allonge comme un trait de marquage */
+    .chapitres a[aria-current='true'] .chapitres__point {
+      height: 1.375rem;
+      border-radius: 0.25rem;
+      background: var(--signal);
+    }
+  }
+</style>

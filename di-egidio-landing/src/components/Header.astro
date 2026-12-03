@@ -1,0 +1,339 @@
+---
+// En-tête : logo, ancres, bouton de devis. Transparent pendant la scène 0, plein ensuite.
+// Sur mobile : menu plein écran (élément <dialog>), bouton de devis toujours visible.
+import donnees from '../data/scenes.json';
+import Logotype from './Logotype.astro';
+
+const { navigation, contact, site } = donnees;
+---
+
+<header class="entete" data-entete>
+  <a class="entete__logo" href="#depart" aria-label={`${site.nom}, retour au départ`}>
+    <Logotype />
+  </a>
+
+  <nav class="entete__nav" aria-label="Navigation principale">
+    <ul>
+      {
+        navigation.liens.map((lien) => (
+          <li>
+            <a href={`#${lien.cible}`}>{lien.libelle}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <a class="bouton entete__devis" href="#contact" data-suivi="Devis : en-tête" aria-label={navigation.devis}>
+    <span class="entete__devis-court" aria-hidden="true">Devis</span>
+    <span class="entete__devis-long" aria-hidden="true">{navigation.devis}</span>
+  </a>
+
+  <button class="entete__burger" type="button" data-menu-ouvrir aria-haspopup="dialog" aria-controls="menu">
+    <span class="sr-only">{navigation.menu}</span>
+    <span class="entete__burger-traits" aria-hidden="true"></span>
+  </button>
+</header>
+
+<dialog class="menu" id="menu" data-menu aria-label={navigation.menu} data-lenis-prevent>
+  <div class="menu__tete">
+    <Logotype class="menu__logo" />
+    <button class="menu__fermer" type="button" data-menu-fermer>
+      <span class="sr-only">{navigation.fermer}</span>
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5" fill="none"></path></svg>
+    </button>
+  </div>
+  <nav aria-label="Navigation principale">
+    <ul class="menu__liens">
+      {
+        navigation.liens.map((lien) => (
+          <li>
+            <a href={`#${lien.cible}`} data-menu-lien>
+              {lien.libelle}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <a class="bouton menu__devis" href="#contact" data-menu-lien data-suivi="Devis : menu">{navigation.devis}</a>
+  <ul class="menu__telephones">
+    {
+      contact.telephones.map((tel) => (
+        <li>
+          <a href={`tel:${tel.lien}`} data-suivi={`Appel : ${tel.code}`}>
+            <span>{tel.pays}</span>
+            {tel.affichage}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <ul class="menu__langues" aria-label="Langue">
+    {
+      navigation.langues.map((langue) => (
+        <li>
+          {langue.actif ? (
+            <span class="est-active" aria-current="true" lang={langue.code.toLowerCase()}>
+              {langue.code}
+            </span>
+          ) : (
+            <span class="est-inactive">
+              {langue.code} <small>{navigation.languesBientot}</small>
+            </span>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</dialog>
+
+<style>
+  .entete {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: var(--z-entete);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: var(--h-entete);
+    padding: 0 var(--marge);
+    background: var(--nuit);
+    transition: background-color 0.3s;
+  }
+
+  /* Pendant la scène 0, l'en-tête laisse toute la place au grand logo */
+  :global(html.film) .entete:not(.est-plein) {
+    background: transparent;
+  }
+
+  :global(html.film) .entete:not(.est-plein) .entete__logo {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .entete__logo {
+    display: block;
+    flex: none;
+    width: clamp(7.5rem, 5rem + 9vw, 11.5rem);
+    margin-right: auto;
+    color: var(--marquage);
+    transition: opacity 0.3s;
+  }
+
+  .entete__nav {
+    display: none;
+  }
+
+  .entete__devis {
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    font-size: 1.125rem;
+  }
+
+  .entete__devis-long {
+    display: none;
+  }
+
+  .entete__burger {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .entete__burger-traits,
+  .entete__burger-traits::before,
+  .entete__burger-traits::after {
+    display: block;
+    width: 1.625rem;
+    height: 3px;
+    background: var(--marquage);
+  }
+
+  .entete__burger-traits {
+    position: relative;
+  }
+
+  .entete__burger-traits::before,
+  .entete__burger-traits::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+
+  .entete__burger-traits::before {
+    top: -8px;
+  }
+
+  .entete__burger-traits::after {
+    top: 8px;
+  }
+
+  @media (min-width: 400px) {
+    .entete__devis-court {
+      display: none;
+    }
+
+    .entete__devis-long {
+      display: inline;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .entete__logo {
+      margin-right: 0;
+    }
+
+    .entete__nav {
+      display: block;
+      margin: 0 auto;
+    }
+
+    .entete__nav ul {
+      display: flex;
+      gap: clamp(0.25rem, 1.4vw, 1.5rem);
+    }
+
+    .entete__nav a {
+      display: block;
+      padding: 0.75rem 0.625rem;
+      font-family: var(--police-mono);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--marquage);
+    }
+
+    .entete__nav a:hover {
+      color: var(--signal);
+    }
+
+    .entete__burger {
+      display: none;
+    }
+  }
+
+  /* ---- Menu plein écran (mobile et tablette) */
+
+  .menu {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0 var(--marge) calc(1.5rem + env(safe-area-inset-bottom));
+    border: 0;
+    background: var(--nuit);
+    color: var(--marquage);
+    overflow-y: auto;
+  }
+
+  .menu::backdrop {
+    background: var(--nuit);
+  }
+
+  .menu[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .menu__tete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--h-entete);
+    flex: none;
+  }
+
+  .menu__logo {
+    width: 7.5rem;
+  }
+
+  .menu__fermer {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .menu__liens a {
+    display: block;
+    padding: 0.375rem 0;
+    font-family: var(--police-titre);
+    font-size: clamp(2.5rem, 12vw, 4rem);
+    font-weight: 800;
+    line-height: 1.05;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .menu__liens a:hover {
+    color: var(--signal);
+  }
+
+  .menu__devis {
+    align-self: start;
+  }
+
+  .menu__telephones {
+    display: grid;
+    gap: 0.25rem;
+    margin-top: auto;
+  }
+
+  .menu__telephones a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    font-family: var(--police-mono);
+    font-size: 1.125rem;
+    text-decoration: none;
+  }
+
+  .menu__telephones span {
+    width: 6.5rem;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--signal);
+  }
+
+  .menu__langues {
+    display: flex;
+    gap: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgb(242 244 245 / 0.18);
+    font-family: var(--police-mono);
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+  }
+
+  .menu__langues .est-active {
+    color: var(--signal);
+  }
+
+  .menu__langues .est-inactive {
+    color: var(--brume);
+  }
+
+  .menu__langues small {
+    font-size: 1rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+</style>

@@ -1,0 +1,112 @@
+---
+// Bouton flottant « Appeler », sur mobile seulement : propose le numéro français et le numéro luxembourgeois.
+import donnees from '../data/scenes.json';
+
+const { navigation, contact } = donnees;
+---
+
+<div class="appel" data-appel>
+  <ul class="appel__numeros" id="appel-numeros" hidden>
+    {
+      contact.telephones.map((tel) => (
+        <li>
+          <a href={`tel:${tel.lien}`} data-suivi={`Appel : ${tel.code}`}>
+            <span>{tel.pays}</span>
+            <strong>{tel.affichage}</strong>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <button class="appel__bouton" type="button" aria-expanded="false" aria-controls="appel-numeros" data-appel-bouton>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path
+        d="M6.6 3h3l1.5 4.5-2 1.6a12 12 0 0 0 5.8 5.8l1.6-2L21 14.4v3A2.6 2.6 0 0 1 18.4 20 15.4 15.4 0 0 1 4 5.6 2.6 2.6 0 0 1 6.6 3z"
+        fill="currentColor"></path>
+    </svg>
+    {navigation.appeler}
+  </button>
+</div>
+
+<style>
+  .appel {
+    position: fixed;
+    right: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    z-index: var(--z-appel);
+    display: grid;
+    justify-items: end;
+    gap: 0.5rem;
+    transition:
+      opacity 0.2s,
+      visibility 0.2s;
+  }
+
+  /* Le bouton s'efface pendant la scène de recrutement (le bouton Postuler occupe le bas de l'écran)
+     et quand la demande de devis est à l'écran (il ne doit pas recouvrir les champs). */
+  :global(html.postuler-visible) .appel,
+  :global(html.devis-visible) .appel {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .appel__bouton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0 1.125rem 0 0.875rem;
+    border: 2px solid var(--marquage);
+    border-radius: 999px;
+    background: var(--nuit);
+    color: var(--marquage);
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.45);
+    cursor: pointer;
+  }
+
+  .appel__numeros {
+    display: grid;
+    gap: 2px;
+    min-width: 15rem;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: var(--marquage);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+  }
+
+  .appel__numeros[hidden] {
+    display: none;
+  }
+
+  .appel__numeros a {
+    display: grid;
+    gap: 0.125rem;
+    min-height: 3.5rem;
+    padding: 0.625rem 1rem;
+    background: var(--papier);
+    color: var(--encre);
+    text-decoration: none;
+  }
+
+  .appel__numeros span {
+    font-family: var(--police-mono);
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--autoroute);
+  }
+
+  .appel__numeros strong {
+    font-family: var(--police-mono);
+    font-size: 1.1875rem;
+    font-weight: 500;
+  }
+
+  @media (min-width: 768px) {
+    .appel {
+      display: none;
+    }
+  }
+</style>

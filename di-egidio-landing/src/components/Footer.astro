@@ -1,0 +1,155 @@
+---
+// Pied de page : coordonnées des deux entités, liens légaux, mention sur les rendus IA.
+import donnees from '../data/scenes.json';
+import Logotype from './Logotype.astro';
+
+const { entites, contact, piedDePage, site } = donnees;
+const annee = new Date().getFullYear();
+---
+
+<footer class="pied">
+  <div class="pied__haut">
+    <Logotype class="pied__logo" titre={site.nom} />
+    <p class="pied__accroche">{site.accroche}, depuis 1973.</p>
+  </div>
+
+  <div class="pied__entites">
+    {
+      entites.map((entite) => {
+        const tel = contact.telephones[entite.telephone];
+        return (
+          <address class="pied__entite">
+            <p class="pied__pays">{entite.pays}</p>
+            <p class="pied__nom">{entite.nom}</p>
+            {entite.lignes.map((ligne) => (
+              <p>{ligne}</p>
+            ))}
+            <p>
+              <a href={`tel:${tel.lien}`} data-suivi={`Appel : ${tel.code}`}>
+                {tel.affichage}
+              </a>
+            </p>
+          </address>
+        );
+      })
+    }
+    <div class="pied__entite">
+      <p class="pied__pays">Écrire</p>
+      <p>
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      </p>
+      {
+        contact.facebook && (
+          <p>
+            <a href={contact.facebook} rel="noopener noreferrer" target="_blank">
+              {piedDePage.facebook}
+            </a>
+          </p>
+        )
+      }
+    </div>
+  </div>
+
+  <div class="pied__bas">
+    <ul class="pied__liens">
+      {
+        piedDePage.liens.map((lien) => (
+          <li>
+            <a href={lien.cible}>{lien.libelle}</a>
+          </li>
+        ))
+      }
+      <li><a href="#depart">{piedDePage.retour}</a></li>
+    </ul>
+    <p>{site.mentionIA}</p>
+    {site.demo && <p>{site.mentionDemo}</p>}
+    <p>© {annee} {entites[0].nom}</p>
+  </div>
+</footer>
+
+<style>
+  .pied {
+    position: relative;
+    z-index: var(--z-contenu);
+    display: grid;
+    gap: 2.5rem;
+    padding: 3.5rem var(--marge) calc(6rem + env(safe-area-inset-bottom));
+    background: var(--nuit);
+    border-top: var(--h-route) solid var(--signal);
+    font-size: 1rem;
+  }
+
+  .pied__logo {
+    width: 11rem;
+    color: var(--marquage);
+  }
+
+  .pied__accroche {
+    margin-top: 0.5rem;
+    color: var(--brume);
+  }
+
+  .pied__entites {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .pied__entite {
+    font-style: normal;
+    line-height: 1.55;
+  }
+
+  .pied__pays {
+    margin-bottom: 0.375rem;
+    font-family: var(--police-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--signal);
+  }
+
+  .pied__nom {
+    font-weight: 600;
+  }
+
+  .pied a {
+    display: inline-block;
+    padding: 0.5rem 0;
+    text-underline-offset: 0.2em;
+  }
+
+  .pied a:hover {
+    color: var(--signal);
+  }
+
+  .pied__bas {
+    display: grid;
+    gap: 0.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(242 244 245 / 0.16);
+    color: var(--brume);
+  }
+
+  .pied__liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.75rem;
+    margin-bottom: 0.5rem;
+    color: var(--marquage);
+  }
+
+  @media (min-width: 768px) {
+    .pied {
+      padding-bottom: 3rem;
+      font-size: 0.9375rem;
+    }
+
+    .pied__entites {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: 62rem;
+    }
+
+    .pied a {
+      padding: 0.125rem 0;
+    }
+  }
+</style>
