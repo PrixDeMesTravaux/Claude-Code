@@ -12,6 +12,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "autonome": "npm run build && node scripts/autonome.mjs",
+    "apercu": "npm run build && node scripts/autonome.mjs --apercu",
     "check": "astro check"
   },
   "dependencies": {

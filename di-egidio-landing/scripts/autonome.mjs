@@ -5,6 +5,11 @@
 // Tout y est incorporé : styles, scripts, polices, photos du film.
 //
 // Usage : npm run autonome   (lance d'abord le build, puis ce script)
+//         npm run apercu     (même chose, en version « aperçu » : demo/di-egidio-apercu.html)
+//
+// La version « aperçu » est faite pour être déposée sur un espace d'aperçu privé. Elle porte en
+// permanence une étiquette « Maquette de démonstration · site non officiel », pour que personne ne
+// puisse la prendre pour le site de l'entreprise, et ne contient pas les données de référencement.
 //
 // Attention : le fichier contient les photos de Di Egidio. Il reste hors du dépôt Git (dossier demo/
 // ignoré) et ne doit pas être mis en ligne publiquement sans l'accord de l'entreprise.
@@ -13,14 +18,15 @@
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { rolldown } from 'rolldown';
 import sharp from 'sharp';
 
 const racine = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(racine, 'dist');
-const sortie = join(racine, 'demo', 'di-egidio-demo.html');
+const apercu = process.argv.includes('--apercu');
+const sortie = join(racine, 'demo', apercu ? 'di-egidio-apercu.html' : 'di-egidio-demo.html');
 
 /** Taille et qualité des images incorporées : un peu plus légères que celles du site, pour un fichier raisonnable. */
 const PHOTOS = { desktop: { largeur: 1600, qualite: 74 }, mobile: { largeur: 1080, qualite: 72 } };
@@ -101,7 +107,39 @@ const reserve = `<script>
 
 html = html.replace('</body>', `${reserve}\n<script type="module">\n${programme}\n</script>\n</body>`);
 
+// ---------------------------------------------------------------- Version « aperçu »
+if (apercu) {
+  // Une étiquette toujours visible : c'est une maquette, pas le site officiel.
+  const etiquette = `<style>
+  .maquette {
+    position: fixed;
+    top: calc(var(--h-entete) + var(--h-route) + 0.5rem);
+    left: 50%;
+    z-index: 2147483000;
+    transform: translateX(-50%);
+    max-width: calc(100vw - 1rem);
+    padding: 0.3rem 0.75rem;
+    border: 1px solid rgb(242 244 245 / 0.35);
+    border-radius: 999px;
+    background: rgb(10 14 20 / 0.82);
+    color: #f2f4f5;
+    font: 500 0.75rem/1.2 var(--police-mono), monospace;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+</style>
+<p class="maquette" role="note">Maquette de démonstration · site non officiel</p>`;
+  html = html.replace(/<body([^>]*)>/, (tout) => `${tout}\n${etiquette}`);
+  // Pas de données de référencement ni de partage : la maquette ne se présente pas comme l'entreprise.
+  html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+  html = html.replace(/<link rel="canonical"[^>]*>/g, '').replace(/<meta (?:property="og:|name="twitter:)[^>]*>/g, '');
+  // Dans un cadre d'aperçu, la page ne doit pas passer sous la barre de l'application.
+  html = html.replace(', viewport-fit=cover', '');
+}
+
 await mkdir(dirname(sortie), { recursive: true });
 await writeFile(sortie, html);
 const mo = (Buffer.byteLength(html) / 1048576).toFixed(1);
-console.log(`Fichier autonome prêt : demo/di-egidio-demo.html (${mo} Mo, ${Object.keys(photos).length} photos incorporées).`);
+console.log(`Fichier autonome prêt : demo/${basename(sortie)} (${mo} Mo, ${Object.keys(photos).length} photos incorporées).`);

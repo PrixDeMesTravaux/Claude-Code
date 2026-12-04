@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 3000
+    },
+    {
+      "name": "di-egidio-landing",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "di-egidio-landing", "run", "dev"],
+      "port": 4321
     }
   ]
 }
