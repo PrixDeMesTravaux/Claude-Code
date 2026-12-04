@@ -16,6 +16,9 @@ public/posters/
 public/realisations/
 public/og-image.jpg
 
+# Version en un seul fichier (npm run autonome) : elle contient les photos, donc jamais versionnée.
+demo/
+
 # Séquences vidéo en images numérotées, si une scène en utilise un jour.
 public/frames/
 

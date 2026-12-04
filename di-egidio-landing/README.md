@@ -21,7 +21,13 @@ npm run dev        # http://localhost:4321
 npm run build      # site statique dans dist/
 npm run preview    # sert dist/ pour le contrôle final
 npm run check      # contrôle TypeScript et Astro
+npm run autonome   # toute la page dans un seul fichier : demo/di-egidio-demo.html
 ```
+
+`npm run autonome` fabrique un fichier unique (environ 10 Mo) qui s'ouvre d'un double-clic dans un
+navigateur, sans serveur, sans installation et sans connexion. Il sert à montrer la démo sur un autre
+ordinateur. Il contient les photos : il reste hors du dépôt Git et ne se diffuse pas publiquement.
+Les pages « Mentions légales » et « Confidentialité » n'y sont pas incluses.
 
 Node 22 ou plus récent. Au premier lancement, `npm run dev` et `npm run build` téléchargent les photos
 (une connexion internet suffit, environ 20 Mo) et fabriquent les images du site. Les fois suivantes,
