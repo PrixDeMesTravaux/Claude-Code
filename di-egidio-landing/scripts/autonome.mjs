@@ -63,7 +63,7 @@ await rm(atelier, { recursive: true, force: true });
 const programme = output[0].code.replaceAll('</script', '<\\/script');
 
 // ---------------------------------------------------------------- Polices
-html = html.replace(/url\((\/_astro\/[^)]+\.woff2)\)/g, (tout, chemin) => `url(${enDonnees(readFileSync(join(dist, chemin)), 'woff2')})`);
+html = html.replace(/url\((\/_astro\/[^)]+\.woff2)\)/g, (_, chemin) => `url(${enDonnees(readFileSync(join(dist, chemin)), 'woff2')})`);
 // Les variantes .woff ne servent qu'aux très vieux navigateurs : on les retire.
 html = html.replace(/,url\(\/_astro\/[^)]+\.woff\)\s*format\("woff"\)/g, '');
 
