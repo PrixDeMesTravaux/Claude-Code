@@ -10,7 +10,8 @@
     {
       "name": "di-egidio-landing",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "di-egidio-landing", "run", "dev"],
+      "runtimeArgs": ["run", "dev"],
+      "cwd": "di-egidio-landing",
       "port": 4321
     }
   ]
