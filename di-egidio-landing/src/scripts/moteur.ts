@@ -394,6 +394,18 @@ function demarrer(): void {
   );
 }
 
-// Les scripts des scènes s'enregistrent au chargement du module ; on démarre une fois la page prête.
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer, { once: true });
-else requestAnimationFrame(demarrer);
+// Les scripts des scènes s'enregistrent chacun au chargement de son module. On ne démarre qu'une fois
+// TOUS ces modules exécutés, c'est-à-dire à DOMContentLoaded : partir plus tôt (à la première image,
+// par exemple) laisserait sans animation les scènes dont le script n'est pas encore arrivé.
+let demarre = false;
+const lancer = () => {
+  if (demarre) return;
+  demarre = true;
+  demarrer();
+};
+if (document.readyState === 'complete') lancer();
+else {
+  document.addEventListener('DOMContentLoaded', lancer, { once: true });
+  // Filet de sécurité si le module est chargé après DOMContentLoaded.
+  window.addEventListener('load', lancer, { once: true });
+}
