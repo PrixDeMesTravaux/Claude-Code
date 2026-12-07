@@ -10,7 +10,8 @@ animées en direct par des mouvements de caméra.
 >
 > **Les photos ne sont pas dans le dépôt Git.** Elles appartiennent à Di Egidio. Le projet les
 > télécharge depuis le site public di-egidio.com au premier lancement, dans des dossiers ignorés par Git
-> (`sources/`, `public/photos/`, `public/posters/`, `public/realisations/`, `public/og-image.jpg`).
+> (`sources/`, `public/photos/`, `public/posters/`, `public/clients/`, `public/og-image.jpg`).
+> Il en va de même pour les logos des clients (scène 6), qui sont les marques de leurs propriétaires.
 > Ne pas les ajouter au dépôt tant que l'entreprise n'a pas donné son accord.
 
 ## Lancer le projet
@@ -103,7 +104,7 @@ et se fond dans le fond sombre. Le texte se pose en dessous.
    nom de fichier : le script ne télécharge que ce qui manque.
 2. L'utiliser dans un plan de `scenes.json`.
 3. Lancer `npm run photos` : le script refait les images du site, les affiches fixes de chaque scène
-   (mode sans animation), les bandes de la scène 6 et l'image de partage.
+   (mode sans animation), les logos des clients et l'image de partage.
 
 Les photos du site public font 1920 pixels de large. Pour une mise en ligne, demander les originaux
 en haute définition au photographe : l'image restera nette sur les grands écrans et en zoom.
@@ -117,8 +118,17 @@ dans `public/frames/desktop/s03_0001.webp`… (1920 × 1080) et `public/frames/m
 
 La longueur de défilement d'une scène se règle avec `duree` (en hauteurs d'écran, 100 = un écran).
 
-Règles du cahier des charges à respecter au choix des photos : pas de logo client dans le film (les
-clients sont cités en texte dans la scène 6 uniquement), pas de visage reconnaissable sans accord écrit.
+### Scène 6 : la photo découpée et les logos des clients
+
+- La photo en bandes est UNE seule photo (`collage.photo` dans `scenes.json`), découpée par le style :
+  les bandes tombent l'une après l'autre et recomposent l'image. `collage.cadre` règle ce qu'on en voit,
+  avec la même écriture que les caméras du film (`[fx, fy, zoom]`, pour `desktop` et `mobile`).
+- Les logos des clients sont déclarés dans `scripts/photos.json` (`clients`) et reliés à la liste
+  `clients` de la scène. Ils viennent de la page d'accueil du site actuel de l'entreprise. Si un logo
+  manque, le nom du client s'écrit en toutes lettres à sa place.
+
+Règles du cahier des charges à respecter : les logos des clients n'apparaissent que dans cette
+section dédiée, jamais dans le film ; pas de visage reconnaissable sans accord écrit.
 
 ## Variables d'environnement
 
@@ -179,7 +189,8 @@ Sur la version de build, avec les vraies photos :
 - Adresse postale à confirmer : le site actuel de l'entreprise indique « 2 rue Georges Claude,
   57365 Ennery », le cahier des charges « 4 allée des Mineurs, ZAC de Jailly, 57535 Marange-Silvange ».
 - « Palme du Transport 2017 » (scène 7) : libellé exact à confirmer.
-- Chiffres, noms des clients, certifications et récit familial validés par l'entreprise.
+- Chiffres, noms et logos des clients, certifications et récit familial validés par l'entreprise
+  (l'usage d'un logo suppose l'accord du client concerné).
 - Adresse de la page Facebook et, s'il y en a une, de la page Postuler du site actuel.
 - Mentions légales et politique de confidentialité complétées.
 - Webhooks n8n, Turnstile et Plausible branchés et testés.

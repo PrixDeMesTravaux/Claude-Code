@@ -8,12 +8,12 @@ dist/
 .env.*
 !.env.example
 
-# Photos de Di Egidio : téléchargées par scripts/photos.mjs (npm run photos), jamais versionnées.
-# Elles appartiennent à Di Egidio et ne servent qu'à la présentation privée.
+# Photos de Di Egidio et logos de ses clients : téléchargés par scripts/photos.mjs (npm run photos),
+# jamais versionnés. Ils appartiennent à leurs propriétaires et ne servent qu'à la présentation privée.
 sources/
 public/photos/
 public/posters/
-public/realisations/
+public/clients/
 public/og-image.jpg
 
 # Version en un seul fichier (npm run autonome) : elle contient les photos, donc jamais versionnée.

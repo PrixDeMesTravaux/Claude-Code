@@ -381,52 +381,25 @@
       "affiche": 0.3,
       "surtitre": "Nos réalisations",
       "titre": "Ils nous confient leurs chargements.",
+      "_clients": "« logo » renvoie à la liste « clients » de scripts/photos.json. Si le fichier du logo manque, le nom s'affiche en toutes lettres. Les logos des clients n'apparaissent que dans cette scène, jamais dans le film.",
       "clients": [
-        "Vinci",
-        "Knauf",
-        "Eqiom",
-        "Westfalen",
-        "Chaussea",
-        "Gefco"
+        { "nom": "Vinci", "logo": "vinci" },
+        { "nom": "Knauf", "logo": "knauf" },
+        { "nom": "Eqiom", "logo": "eqiom" },
+        { "nom": "Westfalen", "logo": "westfalen" },
+        { "nom": "Chaussea", "logo": "chaussea" },
+        { "nom": "Gefco", "logo": "gefco" }
       ],
-      "bandes": [
-        {
-          "image": "/realisations/r1.webp",
-          "photo": "0276",
-          "foyer": [0.74, 0.5],
-          "alt": "Porteur fourgon Di Egidio vu du ciel"
+      "_collage": "Une seule photo, découpée en bandes inclinées qui tombent l'une après l'autre et recomposent l'image. « photo » renvoie à scripts/photos.json. « cadre » s'écrit comme une caméra du film, [fx, fy, zoom], pour le grand format (desktop) et le format compact (mobile) : fx et fy disent quelle partie de la photo reste visible (0 = bord gauche ou haut, 1 = bord droit ou bas), zoom agrandit la photo.",
+      "collage": {
+        "photo": "03872",
+        "cadre": {
+          "desktop": [0.62, 0.2, 1.3],
+          "mobile": [0.72, 0.3, 1.4]
         },
-        {
-          "image": "/realisations/r2.webp",
-          "photo": "03872",
-          "foyer": [0.7, 0.45],
-          "alt": "Semi bâchée rouge Di Egidio"
-        },
-        {
-          "image": "/realisations/r3.webp",
-          "photo": "0293",
-          "foyer": [0.2, 0.55],
-          "alt": "Camion benne Di Egidio équipé d'une grue"
-        },
-        {
-          "image": "/realisations/r4.webp",
-          "photo": "03940",
-          "foyer": [0.15, 0.5],
-          "alt": "Ensemble citerne Di Egidio"
-        },
-        {
-          "image": "/realisations/r5.webp",
-          "photo": "03889",
-          "foyer": [0.8, 0.6],
-          "alt": "Tracteur Iveco Di Egidio et sa semi fourgon"
-        },
-        {
-          "image": "/realisations/r6.webp",
-          "photo": "03882",
-          "foyer": [0.27, 0.52],
-          "alt": "Tracteur Renault et semi benne Di Egidio"
-        }
-      ],
+        "bandes": 6,
+        "alt": "Ensemble routier Di Egidio : tracteur et semi-remorque bâchée rouges, vus de trois quarts"
+      },
       "note": "La flotte Di Egidio, photographiée au dépôt."
     },
     {

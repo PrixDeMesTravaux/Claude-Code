@@ -12,9 +12,9 @@
 // Ce que le script fabrique, dans public/ (non versionné non plus) :
 //   photos/desktop et photos/mobile   les photos du film, en WebP
 //   posters/desktop et posters/mobile une affiche fixe par scène (mode sans animation)
-//   realisations/                     les bandes de la scène 6
 //   og-image.jpg                      l'image de partage
 //   photos/logo.png                   le logo, s'il a pu être téléchargé
+//   clients/                          les logos des clients, pour la scène 6 uniquement
 
 import { mkdir, readFile, readdir, writeFile, copyFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -39,6 +39,26 @@ const LARGEURS = { desktop: 1920, mobile: 1440 };
 /** Couleur du bas de l'écran en format compact (jeton --bitume). */
 const BITUME = '#12161c';
 const BAS_COMPACT = donnees.film.basCompact ?? 0.66;
+
+// ---------------------------------------------------------------- 0. Logos des clients (scène 6)
+// Étape indépendante des photos : avec --si-absent, elle ne tourne que s'il manque un logo.
+
+const clients = Object.entries(catalogue.clients ?? {}).filter(([id]) => !id.startsWith('_'));
+const logoClient = (id) => join(pub, 'clients', `${id}.webp`);
+let logosClients = clients.filter(([id]) => existsSync(logoClient(id))).length;
+if (!siAbsent || logosClients < clients.length) {
+  await mkdir(sources, { recursive: true });
+  await mkdir(join(pub, 'clients'), { recursive: true });
+  logosClients = 0;
+  for (const [id, fichier] of clients) {
+    const source = await obtenir(fichier);
+    if (!source) continue; // sans logo, la page écrit le nom du client en toutes lettres
+    // Fond blanc, marges rognées : tous les logos se posent ensuite de la même façon sur leur plaque.
+    await sharp(source).flatten({ background: '#ffffff' }).trim({ background: '#ffffff', threshold: 12 }).webp({ lossless: true }).toFile(logoClient(id));
+    logosClients++;
+  }
+  console.log(`Logos des clients préparés : ${logosClients} sur ${clients.length}.`);
+}
 
 if (siAbsent && existsSync(join(pub, 'photos', 'desktop'))) {
   const deja = (await readdir(join(pub, 'photos', 'desktop'))).filter((n) => n.endsWith('.webp')).length;
@@ -183,16 +203,7 @@ for (const scene of donnees.scenes) {
   }
 }
 
-// ---------------------------------------------------------------- 4. Bandes de la scène 6
-
-const bandes = donnees.scenes.find((s) => s.id === 's06')?.bandes ?? [];
-await mkdir(join(pub, 'realisations'), { recursive: true });
-for (const [i, bande] of bandes.entries()) {
-  const image = await cadrer(bande.photo, [bande.foyer[0], bande.foyer[1], 1], [0.5, 0.5], 560, 860);
-  await sharp(image).webp({ quality: 80 }).toFile(join(pub, 'realisations', `r${i + 1}.webp`));
-}
-
-// ---------------------------------------------------------------- 5. Image de partage
+// ---------------------------------------------------------------- 4. Image de partage
 
 {
   const heros = donnees.scenes[0].plans[0];

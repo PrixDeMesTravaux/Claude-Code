@@ -80,6 +80,16 @@ for (const chemin of references) {
   html = html.replaceAll(`"${chemin}"`, `"${enDonnees(tampon, extension)}"`);
 }
 
+// Images appelées depuis un style (la photo découpée en bandes de la scène 6)
+const fonds = [...new Set([...html.matchAll(/url\((\/[^)]+\.webp)\)/g)].map((m) => m[1]))];
+for (const chemin of fonds) {
+  const fichier = join(dist, chemin);
+  if (!existsSync(fichier)) continue;
+  const jeu = chemin.match(/^\/photos\/(desktop|mobile)\//);
+  const tampon = jeu ? await alleger(fichier, PHOTOS[jeu[1]]) : await readFile(fichier);
+  html = html.replaceAll(`url(${chemin})`, `url(${enDonnees(tampon, 'webp')})`);
+}
+
 // ---------------------------------------------------------------- Photos du film
 // Le lecteur du film demande ses photos par fetch('/photos/…'). Ici elles sont dans la page :
 // on répond à ces demandes sans passer par le réseau.
@@ -113,7 +123,8 @@ if (apercu) {
   const etiquette = `<style>
   .maquette {
     position: fixed;
-    top: calc(var(--h-entete) + var(--h-route) + 0.5rem);
+    /* sous l'encoche du camion de la barre de progression */
+    top: calc(var(--h-entete) + var(--h-route) + 5.75rem);
     left: 50%;
     z-index: 2147483000;
     transform: translateX(-50%);

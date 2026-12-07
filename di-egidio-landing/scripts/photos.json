@@ -20,11 +20,16 @@
     "nuit": { "fichier": "2021/06/diegidio-7.jpg", "sujet": "Remorques de nuit, sous les projecteurs" },
     "03883": { "fichier": "2022/02/DI-EGIDIO-03883.jpg", "sujet": "Tracteur Renault et sa benne, vus de face" },
     "0252": { "fichier": "2022/02/DI-EGIDIO-0252.jpg", "sujet": "Les bureaux vus du ciel" },
-    "0276": { "fichier": "2022/02/DI-EGIDIO-0276.jpg", "sujet": "Porteur fourgon vu du ciel" },
-    "03872": { "fichier": "2022/02/DI-EGIDIO-03872.jpg", "sujet": "Semi bâchée rouge, de trois quarts arrière" },
-    "0293": { "fichier": "2022/02/DI-EGIDIO-0293.jpg", "sujet": "Camion benne avec grue, de profil" },
-    "03940": { "fichier": "2022/02/DI-EGIDIO-03940.jpg", "sujet": "Ensemble citerne" },
-    "03882": { "fichier": "2022/02/DI-EGIDIO-03882.jpg", "sujet": "Tracteur Renault et semi benne" }
+    "03872": { "fichier": "2022/02/DI-EGIDIO-03872.jpg", "sujet": "Semi bâchée rouge, de trois quarts arrière" }
+  },
+  "clients": {
+    "_": "Logos des clients, repris de la page d'accueil de di-egidio.com. Ils ne s'affichent que dans la scène 6 (la section dédiée), jamais dans le film. Ce sont les marques de leurs propriétaires : comme les photos, ils ne sont pas versionnés.",
+    "vinci": "2021/06/logo-vinci.jpg",
+    "knauf": "2022/01/knauf.png",
+    "eqiom": "2022/01/EQIOM-14-05-2021-16-56-8075.png",
+    "westfalen": "2021/06/westfalen.jpg",
+    "chaussea": "2021/06/logo-chaussea.jpg",
+    "gefco": "2021/06/gefco-logo.png"
   },
   "variantes": {
     "_": "Versions retouchées d'une photo, fabriquées par le script.",
