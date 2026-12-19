@@ -1,0 +1,736 @@
+{
+ "photos": [
+  {
+   "f": "img/photos/6d8fd47888df.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "commission-permanente-07-07-"
+  },
+  {
+   "f": "img/photos/85fc2a6acd6e.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "commission-permanente-10-02-"
+  },
+  {
+   "f": "img/photos/d02c00c4675d.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "commission-permanente-13-10-"
+  },
+  {
+   "f": "img/photos/ac5946597e2b.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "commission-permanente-17-11-"
+  },
+  {
+   "f": "img/photos/22808295cfb6.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "commission-permanente-18-11-"
+  },
+  {
+   "f": "img/photos/e854524ae6c6.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "commission-permanente-19-04-"
+  },
+  {
+   "f": "img/photos/0fe57d1fcb38.webp",
+   "w": 700,
+   "h": 467,
+   "src": "commission-permanente-19-11-"
+  },
+  {
+   "f": "img/photos/4588adae57a3.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "commission-permanente-19-11-"
+  },
+  {
+   "f": "img/photos/4bf1b43d43f7.webp",
+   "w": 1100,
+   "h": 732,
+   "src": "commission-permanente-20-05-"
+  },
+  {
+   "f": "img/photos/c1ec40392d04.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "commission-permanente-20-05-"
+  },
+  {
+   "f": "img/photos/6ffbadd3915c.webp",
+   "w": 1100,
+   "h": 620,
+   "src": "commission-permanente-22-09-"
+  },
+  {
+   "f": "img/photos/ea0eda970400.webp",
+   "w": 963,
+   "h": 742,
+   "src": "commission-permanente-23-02-"
+  },
+  {
+   "f": "img/photos/1003dabf2521.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "commission-permanente-24-05-"
+  },
+  {
+   "f": "img/photos/2bd2b0b1b503.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "commission-permanente-25-09-"
+  },
+  {
+   "f": "img/photos/215df26b8248.webp",
+   "w": 1075,
+   "h": 587,
+   "src": "commission-permanente-26-01-"
+  },
+  {
+   "f": "img/photos/be0daf574792.webp",
+   "w": 1100,
+   "h": 781,
+   "src": "commission-permanente-du-04-"
+  },
+  {
+   "f": "img/photos/ebfe9475a8fc.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "commission-permanente-du-04-"
+  },
+  {
+   "f": "img/photos/8bfbc8e13c09.webp",
+   "w": 565,
+   "h": 735,
+   "src": "commission-permanente-du-26-"
+  },
+  {
+   "f": "img/photos/2c5474b0d433.webp",
+   "w": 1100,
+   "h": 682,
+   "src": "contact"
+  },
+  {
+   "f": "img/photos/a20008f64d58.webp",
+   "w": 1100,
+   "h": 733,
+   "src": "interventions"
+  },
+  {
+   "f": "img/photos/990f7503241a.webp",
+   "w": 1100,
+   "h": 733,
+   "src": "interventions"
+  },
+  {
+   "f": "img/photos/c540c4352519.webp",
+   "w": 1100,
+   "h": 733,
+   "src": "interventions"
+  },
+  {
+   "f": "img/photos/6dab42041f82.webp",
+   "w": 1100,
+   "h": 733,
+   "src": "interventions"
+  },
+  {
+   "f": "img/photos/460e11e0693c.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "interventions-1"
+  },
+  {
+   "f": "img/photos/ea0c2a521c02.webp",
+   "w": 978,
+   "h": 756,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/0598507b8adc.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/702452317a9a.webp",
+   "w": 1100,
+   "h": 578,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/ea309606c6c8.webp",
+   "w": 978,
+   "h": 756,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/11e31622707b.webp",
+   "w": 1080,
+   "h": 684,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/f9d9e15c3f85.webp",
+   "w": 1100,
+   "h": 578,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/715c98135e6d.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/43d47eb896bf.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/2d29a5a87303.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/ca605c598e16.webp",
+   "w": 1100,
+   "h": 770,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/7cf6f5c88dbe.webp",
+   "w": 1100,
+   "h": 624,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/4347cfc97790.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/4f542a320f8a.webp",
+   "w": 1100,
+   "h": 528,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/f872cf5fc3f5.webp",
+   "w": 1100,
+   "h": 816,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/41e297053f78.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/68bb89ddf7d4.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/0a246e590bb0.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/90f1e3cb53fc.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/ba6127af3507.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/9ff7170b17da.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/7636dca5f6f5.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/6fe7f9af661d.webp",
+   "w": 960,
+   "h": 720,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/56c14fd85d2a.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/9ca4514aae2b.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/8a5294bc436c.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/4c4ec4ddaa1b.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/e5e7bed64f65.webp",
+   "w": 960,
+   "h": 720,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/0c77746f36d6.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/195a6cc3d0df.webp",
+   "w": 1100,
+   "h": 523,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/33a8085bcf9c.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/acaa1123afee.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/41757fed9ee3.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "lettres-d-information-centri"
+  },
+  {
+   "f": "img/photos/4f2bbe110114.webp",
+   "w": 964,
+   "h": 832,
+   "src": "seance-pleniere-05-04-24"
+  },
+  {
+   "f": "img/photos/8f9e5dfaedf3.webp",
+   "w": 948,
+   "h": 829,
+   "src": "seance-pleniere-05-04-24"
+  },
+  {
+   "f": "img/photos/c8df41474297.webp",
+   "w": 919,
+   "h": 830,
+   "src": "seance-pleniere-05-04-24"
+  },
+  {
+   "f": "img/photos/00a97309a6a9.webp",
+   "w": 1006,
+   "h": 833,
+   "src": "seance-pleniere-05-04-24"
+  },
+  {
+   "f": "img/photos/0716d9a6cf04.webp",
+   "w": 993,
+   "h": 829,
+   "src": "seance-pleniere-05-04-24"
+  },
+  {
+   "f": "img/photos/509424b10b6d.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "seance-pleniere-12-10-23"
+  },
+  {
+   "f": "img/photos/152f4df9607c.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "seance-pleniere-12-12-24"
+  },
+  {
+   "f": "img/photos/38e6317ba1c9.webp",
+   "w": 1080,
+   "h": 1080,
+   "src": "seance-pleniere-17-10-24"
+  },
+  {
+   "f": "img/photos/40349ddbe320.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "seance-pleniere-17-10-24"
+  },
+  {
+   "f": "img/photos/71c135844cbe.webp",
+   "w": 1100,
+   "h": 800,
+   "src": "seance-pleniere-17-10-24"
+  },
+  {
+   "f": "img/photos/bde24b8587eb.webp",
+   "w": 1027,
+   "h": 648,
+   "src": "seance-pleniere-17-11-22"
+  },
+  {
+   "f": "img/photos/1c01e1d3e9f3.webp",
+   "w": 1027,
+   "h": 648,
+   "src": "seance-pleniere-17-11-22"
+  },
+  {
+   "f": "img/photos/6d2ce6c5da01.webp",
+   "w": 1100,
+   "h": 750,
+   "src": "seance-pleniere-17-mars-2022"
+  },
+  {
+   "f": "img/photos/937ae3a84ccf.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "seance-pleniere-17-mars-2022"
+  },
+  {
+   "f": "img/photos/2a78493191aa.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "seance-pleniere-27-01-22"
+  },
+  {
+   "f": "img/photos/b5873173f67c.webp",
+   "w": 960,
+   "h": 838,
+   "src": "seance-pleniere-des-15-16-de"
+  },
+  {
+   "f": "img/photos/6795934d3986.webp",
+   "w": 960,
+   "h": 838,
+   "src": "seance-pleniere-des-15-16-de"
+  },
+  {
+   "f": "img/photos/996837bf8f25.webp",
+   "w": 960,
+   "h": 840,
+   "src": "seance-pleniere-des-15-16-de"
+  },
+  {
+   "f": "img/photos/98947776bca6.webp",
+   "w": 960,
+   "h": 840,
+   "src": "seance-pleniere-des-15-16-de"
+  },
+  {
+   "f": "img/photos/e1bdf478f051.webp",
+   "w": 1100,
+   "h": 773,
+   "src": "séance-plénière-26-06-25"
+  },
+  {
+   "f": "img/photos/1e430ad48b34.webp",
+   "w": 1100,
+   "h": 773,
+   "src": "séance-plénière-27-03-25"
+  },
+  {
+   "f": "img/photos/67cdf4905648.webp",
+   "w": 1100,
+   "h": 825,
+   "src": "commission-permanente-13-11-"
+  }
+ ],
+ "presse": [
+  {
+   "f": "img/presse/14e612678b68.webp",
+   "w": 777,
+   "h": 1100,
+   "src": "presse"
+  },
+  {
+   "f": "img/presse/2a15203a875c.webp",
+   "w": 789,
+   "h": 1100,
+   "src": "presse"
+  },
+  {
+   "f": "img/presse/4b4307a1baab.webp",
+   "w": 1100,
+   "h": 1093,
+   "src": "presse"
+  },
+  {
+   "f": "img/presse/5166d00258ac.webp",
+   "w": 775,
+   "h": 1100,
+   "src": "presse"
+  },
+  {
+   "f": "img/presse/873d478222f7.webp",
+   "w": 1100,
+   "h": 1065,
+   "src": "presse"
+  },
+  {
+   "f": "img/presse/4bb758248726.webp",
+   "w": 773,
+   "h": 1100,
+   "src": "presse"
+  },
+  {
+   "f": "img/presse/931bff79c27e.webp",
+   "w": 777,
+   "h": 1100,
+   "src": "presse"
+  },
+  {
+   "f": "img/presse/b3e348364102.webp",
+   "w": 775,
+   "h": 1100,
+   "src": "presse"
+  },
+  {
+   "f": "img/presse/6d0bee35d57f.webp",
+   "w": 1005,
+   "h": 845,
+   "src": "presse"
+  },
+  {
+   "f": "img/presse/6aed65e8bd8b.webp",
+   "w": 958,
+   "h": 572,
+   "src": "presse"
+  },
+  {
+   "f": "img/presse/41f16f65b612.webp",
+   "w": 979,
+   "h": 533,
+   "src": "presse"
+  },
+  {
+   "f": "img/presse/4eaa50003781.webp",
+   "w": 754,
+   "h": 829,
+   "src": "presse"
+  },
+  {
+   "f": "img/presse/db6a90517ad7.webp",
+   "w": 750,
+   "h": 1038,
+   "src": "presse"
+  },
+  {
+   "f": "img/presse/d92b20690b74.webp",
+   "w": 734,
+   "h": 1047,
+   "src": "presse"
+  }
+ ],
+ "docs": [
+  {
+   "f": "img/docs/e0e36ee9fff3.webp",
+   "w": 592,
+   "h": 813,
+   "src": "commission-permanente-19-11-"
+  },
+  {
+   "f": "img/docs/4fe53dc69fd0.webp",
+   "w": 619,
+   "h": 793,
+   "src": "commission-permanente-24-06-"
+  },
+  {
+   "f": "img/docs/38dc29f5251f.webp",
+   "w": 581,
+   "h": 492,
+   "src": "commission-permanente-24-06-"
+  },
+  {
+   "f": "img/docs/8fc5e8aab308.webp",
+   "w": 704,
+   "h": 691,
+   "src": "commission-permanente-du-14-"
+  },
+  {
+   "f": "img/docs/0d3291deed93.webp",
+   "w": 777,
+   "h": 764,
+   "src": "commission-permanente-du-14-"
+  },
+  {
+   "f": "img/docs/522531e5296d.webp",
+   "w": 534,
+   "h": 697,
+   "src": "commission-permanente-du-14-"
+  },
+  {
+   "f": "img/docs/ab2751e7e1e3.webp",
+   "w": 532,
+   "h": 732,
+   "src": "commission-permanente-du-14-"
+  },
+  {
+   "f": "img/docs/16a9d4ecdeb0.webp",
+   "w": 507,
+   "h": 537,
+   "src": "commission-permanente-du-14-"
+  },
+  {
+   "f": "img/docs/4d09c02207c3.webp",
+   "w": 615,
+   "h": 789,
+   "src": "seance-pleniere-17-mars-2022"
+  },
+  {
+   "f": "img/docs/0ec09bdcb371.webp",
+   "w": 867,
+   "h": 1100,
+   "src": "seance-pleniere-20-06-24"
+  },
+  {
+   "f": "img/docs/81e4c4d3d50d.webp",
+   "w": 1100,
+   "h": 867,
+   "src": "seance-pleniere-20-06-24"
+  },
+  {
+   "f": "img/docs/d4d36d34740f.webp",
+   "w": 675,
+   "h": 719,
+   "src": "seance-pleniere-decembre-202"
+  },
+  {
+   "f": "img/docs/e339d5e23222.webp",
+   "w": 718,
+   "h": 765,
+   "src": "seance-pleniere-decembre-202"
+  },
+  {
+   "f": "img/docs/c0729449913f.webp",
+   "w": 568,
+   "h": 172,
+   "src": "seance-pleniere-decembre-202"
+  },
+  {
+   "f": "img/docs/9118313af3c1.webp",
+   "w": 690,
+   "h": 772,
+   "src": "seance-pleniere-des-29-30-ju"
+  }
+ ],
+ "actus": [
+  {
+   "titre": "Hauts-fourneaux au lever du soleil – Grand Est : le soleil industriel se lève à l'Est, 22 projets, 524 millions d'euros",
+   "image": "img/actus/3ce9f0a5f80d.webp"
+  },
+  {
+   "titre": "Le récap de Christophe Choserot, séance plénière des 12 et 13 novembre 2026",
+   "image": "img/actus/c247d8c9074b.webp"
+  },
+  {
+   "titre": "Le mur antibruit de Maxéville enfin inauguré",
+   "image": "img/actus/fb1f935fa6fb.webp"
+  },
+  {
+   "titre": "Vincent Thiébaut invité de « Dimanche en politique »",
+   "image": "img/actus/d6ded8d564c4.webp"
+  },
+  {
+   "titre": "Ludovic Haye élu vice-président de l'OPECST",
+   "image": "img/actus/c9b1ccdde3b1.webp"
+  },
+  {
+   "titre": "Marie-Paule Gay élue vice-présidente des maires ruraux de France",
+   "image": "img/actus/a20410ca0db9.webp"
+  },
+  {
+   "titre": "Commission permanente du 16 octobre 2026",
+   "image": "img/actus/0598507b8adc.webp"
+  },
+  {
+   "titre": "Séance plénière du 15 octobre 2026",
+   "image": "img/actus/aa66578d0655.webp"
+  },
+  {
+   "titre": "Ludovic Haye réélu sénateur du Haut-Rhin",
+   "image": "img/actus/f72053424e47.webp"
+  },
+  {
+   "titre": "Commission permanente du 25 septembre 2026",
+   "image": "img/actus/0598507b8adc.webp"
+  },
+  {
+   "titre": "Retour sur notre mandat pour la force de nos territoires !",
+   "image": "img/actus/a6cbdbcdac8b.webp"
+  },
+  {
+   "titre": "Commission permanente du 26 juin 2026",
+   "image": "img/actus/2bd2b0b1b503.webp"
+  },
+  {
+   "titre": "Séance plénière du 25 juin 2026",
+   "image": "img/actus/aa66578d0655.webp"
+  },
+  {
+   "titre": "Renouveau Industriel du Grand Est : « Résister avant d’accélérer »",
+   "image": "img/actus/099ee1c78114.webp"
+  },
+  {
+   "titre": "Renouveau Industriel du Grand Est : « Résister avant d’accélérer »",
+   "image": "img/actus/099ee1c78114.webp"
+  },
+  {
+   "titre": "Bienvenue à Anne-Laure Moyses dans notre groupe!",
+   "image": "img/actus/1e72d1a685c3.webp"
+  },
+  {
+   "titre": "Séance plénière du 10 avril 2026",
+   "image": "img/actus/ea0c2a521c02.webp"
+  },
+  {
+   "titre": "De belles victoires dans nos territoires",
+   "image": "img/actus/a07979e6f943.webp"
+  },
+  {
+   "titre": "Félicitations à nos Maires réélus!",
+   "image": "img/actus/30901b6a4d30.webp"
+  },
+  {
+   "titre": "Commission permanente du 30 janvier 2026",
+   "image": "img/actus/470f19be3273.webp"
+  },
+  {
+   "titre": "Séance plénière consacrée à la décentralisation",
+   "image": "img/actus/67cdf4905648.webp"
+  }
+ ]
+}

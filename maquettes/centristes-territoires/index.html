@@ -3,272 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Centristes &amp; Territoires · Groupe de la Région Grand Est (maquette)</title>
-<meta name="description" content="Le groupe Centristes et Territoires au Conseil régional du Grand Est : 16 élus, leurs interventions en séance, nos contributions et nos actualités.">
+<title>Centristes &amp; Territoires · maquette de refonte en scroll</title>
+<meta name="claude:search" content="Maquette de refonte du site du groupe Centristes et Territoires au Conseil régional du Grand Est. Une page en scroll avec transitions animées : vidéo d'accueil, valeurs, portraits des élus, interventions en séance, vidéothèque filtrable, galerie photo, actualités, contributions et presse. Un bouton affiche pour chaque section l'élément Wix équivalent.">
+<meta name="description" content="Le groupe Centristes et Territoires au Conseil régional du Grand Est : 16 élus, leurs interventions en séance, la vidéothèque, les contributions et les actualités.">
 <link rel="icon" href="img/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/lenis.css">
-<style>
-/* DA : 1 couleur d'accent (jaune du « & »), titres Barlow Condensed, un seul mouvement à la fois */
-:root{
-  --nuit:#14235a; --bleu:#2d4f9e; --ciel:#22a9ee; --jaune:#ffd200; --papier:#f3f6fb; --encre:#0e1733; --gris:#5b6787;
-  --grad:linear-gradient(160deg,#2b3f8f 0%,#2d6cc0 55%,#22a9ee 100%);
-  --titre:"Barlow Condensed","Arial Narrow",sans-serif; --texte:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --r:18px; --marge:clamp(20px,5vw,80px);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--papier);color:var(--encre);font:400 17px/1.6 var(--texte);-webkit-text-size-adjust:100%}
-body{overflow-x:hidden}
-img{display:block;max-width:100%}
-a{color:inherit}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-h1,h2,h3,h4{font-family:var(--titre);font-weight:800;line-height:.95;letter-spacing:.005em}
-h2{font-size:clamp(44px,7vw,104px);text-transform:uppercase}
-h3{font-size:clamp(26px,2.6vw,38px)}
-.amp{color:var(--jaune)}
-.kicker{font:700 13px/1 var(--texte);letter-spacing:.14em;text-transform:uppercase;color:var(--ciel)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-:focus-visible{outline:3px solid var(--jaune);outline-offset:3px}
-.bouton{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:12px 22px;border-radius:99px;background:var(--jaune);color:var(--encre);font-weight:700;text-decoration:none}
-.bouton::after{content:"→"}
-.lien{font-weight:600;text-underline-offset:4px}
-.wrap{padding-inline:var(--marge)}
-.tete-section{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,56px)}
-.tete-section p:not(.kicker){max-width:34ch;color:var(--gris)}
-
-/* ---------- Navigation ---------- */
-.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px var(--marge);color:#fff;transition:background .35s,box-shadow .35s,color .35s}
-.nav.plein{background:rgba(255,255,255,.94);color:var(--encre);box-shadow:0 1px 0 #0001;backdrop-filter:blur(10px)}
-.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:800 20px/1 var(--titre);text-transform:uppercase}
-.nav-logo img{width:42px;height:42px;border-radius:8px}
-.nav ul{display:flex;gap:clamp(14px,2vw,28px);list-style:none}
-.nav ul a{text-decoration:none;font-weight:600;font-size:15px;opacity:.9}
-.nav ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--jaune)}
-.nav-burger{display:none}
-.progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:var(--jaune);z-index:60}
-
-/* ---------- 1. Héros ---------- */
-.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;color:#fff;background:var(--nuit)}
-.hero-img{position:absolute;inset:0;background:url(img/groupe.webp) center 40%/cover;transform:scale(1.3);transform-origin:50% 45%;will-change:transform}
-.hero-voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,35,90,.55) 0%,rgba(20,35,90,.25) 40%,rgba(20,35,90,.92) 100%)}
-.hero-txt{position:absolute;left:var(--marge);right:var(--marge);bottom:clamp(40px,10svh,110px);will-change:transform,opacity}
-.hero h1{font-size:clamp(64px,13vw,210px);text-transform:none;line-height:.82;letter-spacing:-.01em}
-.hero h1 span{display:block}
-.hero-sous{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;font-size:clamp(16px,1.6vw,20px)}
-.pastille{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid #fff6;border-radius:99px;backdrop-filter:blur(6px)}
-.defile{position:absolute;right:var(--marge);bottom:clamp(40px,10svh,110px);font-size:13px;letter-spacing:.14em;text-transform:uppercase;writing-mode:vertical-rl;opacity:.8}
-
-/* ---------- 2. Manifeste ---------- */
-.manif{position:relative;height:260svh;background:var(--nuit);color:#fff}
-.manif-colle{position:sticky;top:0;height:100svh;display:grid;align-content:center;padding-inline:var(--marge)}
-.manif .kicker{margin-bottom:26px}
-.valeurs{list-style:none;font:800 clamp(34px,10.5vw,170px)/.9 var(--titre);text-transform:uppercase}
-.valeurs li{overflow:hidden}
-.valeurs span{display:block}
-.valeurs li:nth-child(even) span{color:var(--ciel)}
-.manif-note{position:absolute;right:var(--marge);bottom:8svh;max-width:30ch;color:#c9d6f5;opacity:0}
-
-/* ---------- 3. À propos + chiffres ---------- */
-.apropos{padding-block:clamp(90px,12vw,170px);background:var(--papier)}
-.apropos-grille{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,6vw,100px);align-items:start}
-.apropos-txt p{font-size:clamp(19px,1.7vw,24px);line-height:1.5;margin-bottom:1em}
-.apropos-txt p:first-child{font:700 clamp(28px,3vw,44px)/1.15 var(--titre);text-transform:none}
-.chiffres{list-style:none;display:grid;gap:14px}
-.chiffres li{background:#fff;border-radius:var(--r);padding:26px 28px;display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:center;box-shadow:0 10px 30px -18px #14235a55}
-.chiffres b{font:800 clamp(60px,6vw,92px)/.85 var(--titre);color:var(--bleu);grid-row:span 2}
-.chiffres strong{font-weight:700}
-.chiffres small{color:var(--gris);font-size:14px}
-
-/* ---------- 4. Président ---------- */
-.pres{background:var(--grad);color:#fff;padding-block:clamp(80px,10vw,150px)}
-.pres-grille{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:start}
-.pres-photo{position:sticky;top:12svh;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:radial-gradient(90% 70% at 50% 100%,#ffffff3a,transparent),#ffffff14}
-.pres-photo img{position:absolute;inset:auto 0 0;height:96%;width:100%;object-fit:contain;object-position:bottom}
-.pres-photo .esperluette{position:absolute;right:-.06em;top:-.14em;font:800 clamp(160px,22vw,340px)/1 var(--titre);color:var(--jaune);opacity:.95}
-.pres h2{margin:16px 0 28px}
-.pres .kicker{color:var(--jaune)}
-.pres-bio p{font-size:clamp(17px,1.35vw,20px);margin-bottom:1.1em;color:#eaf1ff}
-.pres-bio p:first-child{font-size:clamp(22px,2vw,28px);color:#fff;font-weight:600;line-height:1.35}
-
-/* ---------- 5. Élus (piste horizontale) ---------- */
-.elus{background:var(--papier);padding-top:clamp(90px,10vw,140px)}
-.elus-scene{height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.piste{display:flex;gap:clamp(14px,1.6vw,24px);list-style:none;padding-inline:var(--marge);width:max-content;will-change:transform}
-.elu{flex:0 0 auto;width:clamp(230px,21vw,320px)}
-.elu-btn{position:relative;display:block;width:100%;aspect-ratio:3/4.1;border-radius:var(--r);overflow:hidden;text-align:left;isolation:isolate}
-.elu-fond{position:absolute;inset:0;background:var(--grad);z-index:-2;transition:filter .4s}
-.elu-btn img{position:absolute;left:0;right:0;bottom:0;height:88%;width:100%;object-fit:contain;object-position:bottom;z-index:-1;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.elu-btn::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#0e1733e6);z-index:-1}
-.elu-txt{position:absolute;left:18px;right:18px;bottom:16px;color:#fff;display:grid;gap:2px}
-.elu-txt strong{font:800 clamp(26px,2.2vw,32px)/1 var(--titre)}
-.elu-role{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--jaune);font-weight:700}
-.elu-terr{font-size:14px;opacity:.85}
-.elu-btn:hover img,.elu-btn:focus-visible img{transform:scale(1.05)}
-.elu:first-child .elu-fond{background:linear-gradient(160deg,#1b2a66,#2d4f9e)}
-.elus-aide{padding:22px var(--marge) 0;color:var(--gris);font-size:14px}
-
-/* Fiche élu */
-dialog.fiche{margin:auto;max-width:min(920px,94vw);max-height:90svh;border:0;border-radius:24px;padding:0;color:var(--encre);background:#fff;overflow:hidden}
-dialog.fiche::backdrop{background:#0e1733cc;backdrop-filter:blur(4px)}
-.fiche-in{display:grid;grid-template-columns:300px 1fr;max-height:90svh}
-.fiche-photo{background:var(--grad);display:flex;align-items:flex-end;min-height:320px}
-.fiche-photo img{width:100%;max-height:420px;object-fit:contain;object-position:bottom}
-.fiche-txt{padding:34px 36px;overflow:auto}
-.fiche-txt h3{font-size:44px;margin:8px 0 4px}
-.fiche-txt .terr{color:var(--gris);margin-bottom:16px}
-.fiche-txt .com{background:var(--papier);border-left:4px solid var(--jaune);padding:12px 16px;border-radius:8px;margin-bottom:18px;font-size:15px}
-.fiche-txt p{margin-bottom:.9em}
-.fermer{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;background:#fff;font-size:24px;line-height:44px;box-shadow:0 2px 10px #0002}
-
-/* ---------- 6. Séances ---------- */
-.seances{background:#fff;padding-block:clamp(90px,10vw,150px)}
-.onglets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px}
-.onglets button{min-height:46px;padding:10px 22px;border-radius:99px;background:var(--papier);font-weight:600}
-.onglets button[aria-selected=true]{background:var(--nuit);color:#fff}
-.seance-pan{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,80px)}
-.seance-pan[hidden]{display:none}
-.seance-colle{position:sticky;top:110px}
-.seance-colle img{border-radius:var(--r);aspect-ratio:4/3;object-fit:cover;margin-bottom:22px}
-.seance-colle h3{font-size:clamp(34px,3.4vw,52px);margin:10px 0 12px}
-.seance-colle p{color:var(--gris);margin-bottom:14px}
-.seance-liste{display:grid;gap:18px}
-.interv{background:var(--papier);border-radius:var(--r);padding:26px 28px}
-.interv header{display:flex;gap:16px;align-items:center;margin-bottom:14px}
-.interv header img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top;background:var(--grad);flex:0 0 auto}
-.interv-nom{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bleu)}
-.interv h4{font-size:clamp(22px,1.9vw,28px);margin-top:4px;line-height:1.05}
-.interv p{margin-bottom:.7em}
-.interv blockquote{font:700 clamp(22px,2vw,28px)/1.2 var(--titre);border-left:4px solid var(--jaune);padding:4px 0 4px 16px;margin:10px 0 14px;color:var(--nuit)}
-
-/* ---------- 7. Vidéos ---------- */
-.videos{background:var(--nuit);color:#fff;padding-block:clamp(90px,10vw,150px)}
-.videos .tete-section p:not(.kicker){color:#b9c7ea}
-.videos ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.video{border-radius:var(--r);overflow:hidden;background:#000;aspect-ratio:16/10;position:relative}
-.video-btn{position:absolute;inset:0;display:block;width:100%}
-.video-btn img{width:100%;height:100%;object-fit:cover;opacity:.6;transition:opacity .3s,transform .6s}
-.video-btn:hover img{opacity:.8;transform:scale(1.04)}
-.play{position:absolute;left:50%;top:44%;width:74px;height:74px;margin:-37px;border-radius:50%;background:var(--jaune)}
-.play::after{content:"";position:absolute;left:30px;top:22px;border:15px solid transparent;border-left:24px solid var(--encre);border-right:0}
-.video-leg{position:absolute;left:18px;bottom:14px;text-align:left;font:800 26px/1 var(--titre)}
-.video-leg small{display:block;font:500 13px/1.4 var(--texte);opacity:.8;margin-top:4px}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.recap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);align-items:center;margin-bottom:56px;background:#ffffff0d;border-radius:24px;padding:clamp(18px,2vw,26px)}
-.recap img{border-radius:14px}
-.recap h3{font-size:clamp(30px,3vw,46px);margin:10px 0 14px}
-.recap p{color:#c9d6f5;margin-bottom:18px}
-
-/* ---------- 8. Actualités ---------- */
-.actus{padding-block:clamp(90px,10vw,150px)}
-.actus-grille{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:22px}
-.actu a{text-decoration:none;display:block}
-.actu-img{overflow:hidden;border-radius:var(--r);aspect-ratio:4/3;margin-bottom:16px}
-.actu:first-child .actu-img{aspect-ratio:4/3.6}
-.actu-img img{width:100%;height:115%;object-fit:cover;will-change:transform}
-.actu-date{font-size:13px;font-weight:700;color:var(--ciel);letter-spacing:.08em;text-transform:uppercase}
-.actu h3{margin:6px 0 10px}
-.actu p:last-child{color:var(--gris)}
-.breves{margin-top:60px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.breves ul{display:flex;gap:18px;list-style:none;width:max-content;animation:defile 40s linear infinite}
-.breves:hover ul{animation-play-state:paused}
-.breves a{display:flex;align-items:center;gap:14px;background:#fff;border-radius:99px;padding:8px 22px 8px 8px;text-decoration:none;font-weight:600;white-space:nowrap}
-.breves img{width:54px;height:54px;border-radius:50%;object-fit:cover}
-@keyframes defile{to{transform:translateX(-50%)}}
-
-/* ---------- 9. Contributions (cartes empilées) ---------- */
-.contribs{background:var(--papier);padding-block:clamp(90px,10vw,150px) 40px}
-.contrib{position:sticky;top:calc(96px + var(--i) * 14px);margin-bottom:30px}
-.contrib-in{display:grid;grid-template-columns:minmax(220px,380px) 1fr;gap:clamp(22px,4vw,56px);align-items:center;background:#fff;border-radius:26px;padding:clamp(18px,2vw,28px);box-shadow:0 -10px 40px -20px #14235a40;transform-origin:50% 0}
-.contrib-in img{border-radius:16px;aspect-ratio:1;object-fit:cover;width:100%}
-.contrib h3{font-size:clamp(30px,3.2vw,50px);margin:10px 0 14px}
-.contrib p:not(.kicker){color:var(--gris);margin-bottom:22px;max-width:52ch}
-
-/* ---------- 10. Agenda ---------- */
-.agenda{background:var(--grad);color:#fff;padding-block:clamp(80px,9vw,130px)}
-.agenda ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
-.agenda li{padding:20px clamp(16px,2vw,32px) 10px 0;border-top:2px solid #ffffff66;position:relative}
-.agenda li::before{content:"";position:absolute;left:0;top:-2px;height:2px;width:var(--trait,0%);background:var(--jaune)}
-.agenda b{display:block;font:800 clamp(70px,8vw,130px)/.9 var(--titre)}
-.agenda span{font:700 24px/1.1 var(--titre);text-transform:uppercase;color:var(--jaune)}
-.agenda p{margin-top:6px;font-size:18px}
-
-/* ---------- 11. Lettre + contact ---------- */
-.lettre{padding-block:clamp(80px,9vw,130px)}
-.lettre-carte{display:grid;grid-template-columns:1.2fr 1fr;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 20px 60px -30px #14235a55}
-.lettre-carte img{height:100%;object-fit:cover}
-.lettre-carte div{padding:clamp(26px,4vw,56px)}
-.lettre-carte h2{font-size:clamp(40px,4.4vw,70px);margin:12px 0 16px}
-.lettre-carte p{color:var(--gris);margin-bottom:22px}
-.contact{background:var(--nuit);color:#fff;padding-block:clamp(80px,9vw,130px) 40px}
-.contact-grille{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px)}
-.contact h2 .amp{display:inline}
-.contact a.mail{font:700 clamp(22px,2.4vw,34px)/1.2 var(--titre);color:var(--jaune);word-break:break-all}
-.reseaux{display:flex;gap:12px;margin-top:22px}
-.reseaux a{min-height:46px;display:inline-flex;align-items:center;padding:10px 18px;border:1px solid #ffffff55;border-radius:99px;text-decoration:none;font-weight:600}
-form{display:grid;gap:12px}
-label{font-size:14px;font-weight:600;display:grid;gap:6px}
-input,textarea{font:inherit;padding:14px 16px;border-radius:12px;border:1px solid #ffffff33;background:#ffffff10;color:#fff}
-textarea{min-height:130px;resize:vertical}
-form .bouton{justify-self:start;border:0}
-.pied{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:80px;padding-top:24px;border-top:1px solid #ffffff22;font-size:14px;color:#b9c7ea}
-.pied a{margin-right:18px}
-
-/* ---------- Calque « équivalences Wix » ---------- */
-.wix-toggle{position:fixed;left:16px;bottom:16px;z-index:70;min-height:44px;padding:10px 16px;border-radius:99px;background:#0e1733;color:#fff;font-size:13px;font-weight:600;box-shadow:0 6px 20px #0004;border:1px solid #ffffff30}
-.wix-toggle[aria-pressed=true]{background:var(--jaune);color:var(--encre)}
-.wix-note{display:none}
-body.wix-on [data-wix]{outline:2px dashed #ffd200;outline-offset:-6px}
-body.wix-on .wix-note{display:block;position:absolute;z-index:40;left:var(--marge);top:76px;max-width:min(520px,86vw);background:#fffbe6;color:#3b3200;border:1px solid #e8cf55;border-radius:12px;padding:12px 14px;font:500 13px/1.45 var(--texte);box-shadow:0 8px 24px #0003}
-body.wix-on .wix-note b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
-[data-wix]{position:relative}
-.manif[data-wix] .wix-note,.hero .wix-note{top:90px}
-
-/* ---------- Mobile ---------- */
-@media (max-width:900px){
-  .nav ul{display:none}
-  .nav-burger{display:block}
-  .nav-burger summary{list-style:none;min-height:44px;min-width:44px;display:grid;place-items:center;font-weight:700;cursor:pointer}
-  .nav-burger summary::-webkit-details-marker{display:none}
-  .nav-burger[open] ul{display:grid;position:absolute;right:var(--marge);top:64px;background:#fff;color:var(--encre);padding:18px 22px;border-radius:14px;gap:12px;box-shadow:0 10px 30px #0003}
-  .apropos-grille,.pres-grille,.seance-pan,.contact-grille,.lettre-carte,.recap{grid-template-columns:1fr}
-  .pres-photo{position:relative;top:0;max-width:420px}
-  .seance-colle{position:relative;top:0}
-  .elus-scene{height:auto;overflow:visible;padding-bottom:20px}
-  .piste{width:auto;flex-wrap:wrap;display:grid;grid-template-columns:1fr 1fr}
-  .elu{width:auto}
-  .elu-txt strong{font-size:21px}
-  .elu-txt{left:12px;right:12px;bottom:12px}
-  .elu-role{font-size:9.5px;letter-spacing:.08em}
-  .elu-terr{font-size:12px}
-  .elu-btn{aspect-ratio:3/4.3}
-  .contrib{position:relative;top:0;margin-bottom:18px}
-  .elus-aide{display:none}
-  .videos ul{grid-template-columns:1fr}
-  .actus-grille{grid-template-columns:1fr}
-  .contrib-in{grid-template-columns:1fr}
-  .contrib-in img{max-height:240px;aspect-ratio:16/9}
-  .agenda ol{grid-template-columns:1fr;gap:18px}
-  .fiche-in{grid-template-columns:1fr;overflow:auto}
-  .fiche-photo{min-height:240px}
-  .fiche-photo img{max-height:280px}
-  .defile{display:none}
-  body.wix-on .wix-note{position:relative;top:0;left:0;margin:10px var(--marge)}
-}
-
-/* Sans animation : tout est lisible, rien ne bouge */
-@media (prefers-reduced-motion:reduce){
-  .hero-img{transform:none}
-  .manif{height:auto}
-  .manif-colle{position:relative;height:auto;padding-block:120px}
-  .manif-note{opacity:1;position:relative;right:auto;bottom:auto;margin-top:30px}
-  .elus-scene{height:auto;overflow:auto}
-  .breves ul{animation:none;flex-wrap:wrap;width:auto}
-  .contrib{position:relative;top:0}
-  .agenda li::before{width:100%}
-}
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
@@ -280,37 +23,55 @@ body.wix-on .wix-note b{display:block;font-size:12px;letter-spacing:.1em;text-tr
     <li><a href="#elus">Nos élus</a></li>
     <li><a href="#seances">En séance</a></li>
     <li><a href="#videos">Vidéos</a></li>
+    <li><a href="#photos">Photos</a></li>
     <li><a href="#actualites">Actualités</a></li>
     <li><a href="#contributions">Contributions</a></li>
+    <li><a href="#presse">Presse</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <details class="nav-burger"><summary aria-label="Menu">Menu</summary>
     <ul>
-      <li><a href="#groupe">Le groupe</a></li><li><a href="#elus">Nos élus</a></li><li><a href="#seances">En séance</a></li><li><a href="#videos">Vidéos</a></li><li><a href="#actualites">Actualités</a></li><li><a href="#contributions">Contributions</a></li><li><a href="#contact">Contact</a></li>
+      <li><a href="#groupe">Le groupe</a></li><li><a href="#elus">Nos élus</a></li><li><a href="#seances">En séance</a></li><li><a href="#videos">Vidéos</a></li><li><a href="#photos">Photos</a></li><li><a href="#actualites">Actualités</a></li><li><a href="#contributions">Contributions</a></li><li><a href="#presse">Presse</a></li><li><a href="#contact">Contact</a></li>
     </ul>
   </details>
 </nav>
 
 <main>
-<!-- 1. HÉROS -->
-<section class="hero" id="accueil" aria-labelledby="t-hero" data-wix="Section pleine page. Arrière-plan : photo de l'hémicycle + effet de scroll « Zoom out ». Titre : animation de scroll « Fade out » + « Move up ».">
-  <div class="wix-note"><b>Wix Studio</b>Section 100 % hauteur · arrière-plan image avec effet de scroll « Zoom » · titre avec animation de scroll « Disparaître + monter ».</div>
-  <div class="hero-img" role="img" aria-label="Les élus en séance dans l'hémicycle du Conseil régional Grand Est"></div>
-  <div class="hero-voile" aria-hidden="true"></div>
-  <div class="hero-txt">
-    <h1 id="t-hero"><span>Centristes</span><span><span class="amp">&amp;</span>Territoires</span></h1>
-    <div class="hero-sous">
-      <span class="pastille">Groupe de la Région Grand Est</span>
-      <span>16 élus de terrain au Conseil régional</span>
+<!-- 1. HÉROS VIDÉO -->
+<div class="hero-zone" id="accueil" data-wix="hero">
+  <div class="wix-note"><b>Wix Studio</b>Section pleine hauteur avec « Arrière-plan vidéo » (montage des interventions, muet, en boucle). Section épinglée (sticky) · effet de scroll « Rétrécir » sur le fond · titre en deux lignes avec effet « Déplacer » vers la gauche et vers la droite.</div>
+  <section class="hero" aria-labelledby="t-hero">
+    <div class="hero-cadre">
+      <video autoplay muted loop playsinline poster="video/hero.webp" aria-label="Montage muet d'interventions des élus du groupe en séance plénière"><source src="video/hero.mp4" type="video/mp4"></video>
+      <div class="hero-voile" aria-hidden="true"></div>
     </div>
-  </div>
-  <p class="defile" aria-hidden="true">Défiler ↓</p>
-</section>
+    <div class="hero-txt">
+      <h1 id="t-hero"><span class="l1">Centristes</span><span class="l2"><span class="amp">&amp;</span>Territoires</span></h1>
+      <div class="hero-sous">
+        <span class="pastille"><i aria-hidden="true"></i>Groupe de la Région Grand Est</span>
+        <span>16 élus de terrain au Conseil régional</span>
+      </div>
+    </div>
+    <p class="defile" aria-hidden="true">Défiler</p>
+  </section>
+</div>
 
-<!-- 2. MANIFESTE -->
-<section class="manif" id="groupe" aria-labelledby="t-valeurs" data-wix="Section haute (250 % d'écran) + conteneur « sticky ». 4 textes, chacun avec l'animation de scroll « Reveal » (déclenchements décalés).">
-  <div class="wix-note"><b>Wix Studio</b>Conteneur « Épinglé / sticky » dans une section haute · 4 titres avec animation de scroll « Révéler » décalée.</div>
+<!-- BANDEAU -->
+<div class="ruban" aria-hidden="true" data-wix="ruban">
+  <div class="wix-note"><b>Wix Studio</b>Élément « Texte défilant », vitesse réglable.</div>
+  <div class="ruban-piste"><span>16 élus</span><span>74 séances documentées</span><span>653 interventions filmées</span><span>5 contributions</span><span>16 élus</span><span>74 séances documentées</span><span>653 interventions filmées</span><span>5 contributions</span><span>16 élus</span><span>74 séances documentées</span><span>653 interventions filmées</span><span>5 contributions</span></div>
+</div>
+
+<!-- 2. VALEURS -->
+<section class="manif" id="groupe" aria-labelledby="t-valeurs" data-wix="valeurs">
+  <div class="wix-note"><b>Wix Studio</b>Section haute de 4 écrans + conteneur « sticky ». 4 photos superposées, chacune avec l'effet de scroll « Révéler » (du bas vers le haut) sur sa tranche de scroll. 4 titres : opacité 20 % → 100 % au scroll.</div>
   <div class="manif-colle">
+    <div class="manif-photos" aria-hidden="true">
+      <img src="img/photos/bde24b8587eb.webp" alt="">
+      <img src="img/photos/152f4df9607c.webp" alt="">
+      <img src="img/photos/9ff7170b17da.webp" alt="">
+      <img src="img/photos/ea0c2a521c02.webp" alt="">
+    </div>
     <p class="kicker" id="t-valeurs">Nos valeurs à l'assemblée régionale</p>
     <ul class="valeurs">
       <li><span>Progressistes</span></li>
@@ -319,12 +80,13 @@ body.wix-on .wix-note b{display:block;font-size:12px;letter-spacing:.1em;text-tr
       <li><span>Décentralisateurs</span></li>
     </ul>
     <p class="manif-note">Ces valeurs donnent le cap politique à notre engagement au Conseil régional du Grand Est.</p>
+    <p class="manif-compte" aria-hidden="true">0<span id="val-n">1</span> / 04</p>
   </div>
 </section>
 
 <!-- 3. À PROPOS -->
-<section class="apropos wrap" aria-labelledby="t-apropos" data-wix="Deux colonnes. Textes en animation d'entrée « Fade in ». Cartes chiffres : animation d'entrée « Slide in » décalée.">
-  <div class="wix-note"><b>Wix Studio</b>Grille 2 colonnes · texte riche · 3 conteneurs « carte » avec animation d'entrée « Glisser » décalée.</div>
+<section class="apropos wrap" aria-labelledby="t-apropos" data-wix="apropos">
+  <div class="wix-note"><b>Wix Studio</b>Grille 2 colonnes · texte riche · 3 cartes chiffres avec animation d'entrée « Glisser » décalée. Chiffres saisis à la main.</div>
   <h2 class="sr" id="t-apropos">À propos du groupe</h2>
   <div class="apropos-grille">
     <div class="apropos-txt rev">
@@ -333,16 +95,16 @@ body.wix-on .wix-note b{display:block;font-size:12px;letter-spacing:.1em;text-tr
       <p>Nous restons avant tout des élus de terrain et siégeons au service de l'ensemble de nos concitoyens.</p>
     </div>
     <ul class="chiffres">
-      <li class="rev"><b>16</b><strong>élus au Conseil régional</strong><small>de la Marne à l'Alsace, en passant par la Lorraine</small></li>
-      <li class="rev"><b>5/7</b><strong>amendements adoptés</strong><small>Pacte des ruralités, séance plénière de Verdun, 5 avril 2024</small></li>
-      <li class="rev"><b>5</b><strong>contributions publiées</strong><small>industrie, décentralisation, ruralités, schémas régionaux, bilan de mandat</small></li>
+      <li class="rev"><b><i>16</i></b><strong>élus au Conseil régional</strong><small>de la Marne à l'Alsace, en passant par la Lorraine</small></li>
+      <li class="rev"><b><i>653</i></b><strong>interventions filmées</strong><small>publiées sur le site depuis 2021, sur 74 séances plénières et commissions permanentes</small></li>
+      <li class="rev"><b><i>5/7</i></b><strong>amendements adoptés</strong><small>Pacte des ruralités, séance plénière de Verdun, 5 avril 2024</small></li>
     </ul>
   </div>
 </section>
 
 <!-- 4. PRÉSIDENT -->
-<section class="pres wrap" aria-labelledby="t-pres" data-wix="Deux colonnes. Colonne photo : « sticky » pendant que le texte défile. « & » jaune : effet de scroll « Parallaxe ».">
-  <div class="wix-note"><b>Wix Studio</b>Photo détourée dans un conteneur « sticky » · grand « &amp; » avec effet de scroll « Parallaxe » · texte riche.</div>
+<section class="pres wrap sombre" aria-labelledby="t-pres" data-wix="president">
+  <div class="wix-note"><b>Wix Studio</b>Colonne photo en « sticky » pendant que le texte défile · grand « &amp; » avec effets de scroll « Parallaxe » + « Rotation » · bouton qui ouvre la vidéo dans une fenêtre (lightbox Wix).</div>
   <div class="pres-grille">
     <div class="pres-photo">
       <span class="esperluette" aria-hidden="true">&amp;</span>
@@ -350,26 +112,31 @@ body.wix-on .wix-note b{display:block;font-size:12px;letter-spacing:.1em;text-tr
     </div>
     <div>
       <p class="kicker">Président du groupe</p>
-      <h2 id="t-pres">Christophe Choserot</h2>
-      <div class="pres-bio"><p>Christophe Choserot est Maire de Maxéville, ville de 10 000 habitants en Meurthe-et-Moselle. Il a été réélu maire en 2026.</p><p>Il est Vice-Président de la Métropole du Grand Nancy en charge de la Recherche, de l&#x27;Innovation, de l&#x27;industrialisation, du numérique et de l&#x27;intelligence artificielle et conseiller délégué du Sillon Lorrain en charge de l&#x27;Innovation et de la Recherche.</p><p>Conseiller Régional depuis 2010, Christophe Choserot préside notre groupe régional « Centristes et Territoires ».</p><p>Professeur agrégé à la faculté de médecine de Nancy, il s’est toujours investi dans les champs de l’économie, de l’innovation, de la recherche et de l’enseignement supérieur. Il est par ailleurs président de Grand Nancy Innovation (Agence d&#x27;Innovation du Sud Meurthe-et-Moselle) et d&#x27;Artem Nancy (consortium de Mines Nancy, ICN Business School et l&#x27;Ecole Nationale d&#x27;Art et de Design).</p><p>On peut relever son engagement pour l&#x27;accélération de l&#x27;innovation dans les PME, la mise en place de politique de relance et de ré industrialisation du territoire ou sa participation active à la création de l&#x27;Université de Lorraine.</p><p>En tant que Conseiller Régional Grand Est, il continue de s&#x27;investir sur ces thématiques en siégeant dans les commissions Développement économique et Enseignement supérieur, Recherche et Innovation et fait de sa connaissance du territoire une force pour travailler au service de la démocratie de proximité.</p></div>
-      <a class="bouton" href="https://www.centristes-et-territoires.fr/christophe-choserot">Sa fiche complète</a>
+      <h2 id="t-pres"><span class="masque"><span>Christophe</span></span><span class="masque"><span>Choserot</span></span></h2>
+      <blockquote class="citation rev">« À ceux qui cherchent à diviser, nous devons répondre par la fraternité. »<small>Propos liminaire, séance plénière des 12 et 13 novembre 2026</small></blockquote>
+      <div class="pres-bio rev"><p>Christophe Choserot est Maire de Maxéville, ville de 10 000 habitants en Meurthe-et-Moselle. Il a été réélu maire en 2026.</p><p>Il est Vice-Président de la Métropole du Grand Nancy en charge de la Recherche, de l&#x27;Innovation, de l&#x27;industrialisation, du numérique et de l&#x27;intelligence artificielle et conseiller délégué du Sillon Lorrain en charge de l&#x27;Innovation et de la Recherche.</p><p>Conseiller Régional depuis 2010, Christophe Choserot préside notre groupe régional « Centristes et Territoires ».</p><p>Professeur agrégé à la faculté de médecine de Nancy, il s’est toujours investi dans les champs de l’économie, de l’innovation, de la recherche et de l’enseignement supérieur. Il est par ailleurs président de Grand Nancy Innovation (Agence d&#x27;Innovation du Sud Meurthe-et-Moselle) et d&#x27;Artem Nancy (consortium de Mines Nancy, ICN Business School et l&#x27;Ecole Nationale d&#x27;Art et de Design).</p></div>
+      <div class="pres-actions">
+        <button class="bouton" data-video="614">Voir un extrait en séance</button>
+        <button class="bouton clair" data-filtre-elu="christophe-choserot">Toutes ses interventions</button>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- 5. ÉLUS -->
-<section class="elus" id="elus" aria-labelledby="t-elus" data-wix="Collection CMS « Élus » (16 fiches) reliée à un Répéteur. Desktop : section épinglée + animation de scroll « Pan » (déplacement horizontal). Clic : page dynamique de l'élu.">
-  <div class="wix-note"><b>Wix Studio + CMS</b>Collection « Élus » (fichier wix-cms/elus.csv) → Répéteur · section épinglée + animation de scroll « Panoramique » horizontale · clic → page dynamique « Élus (Élément) ».</div>
-  <div class="wrap tete-section">
-    <div><p class="kicker">16 élus</p><h2 id="t-elus">Vos élus</h2></div>
-    <p>Maires, parlementaires, chefs d'entreprise, agriculteurs : des élus de terrain dans tout le Grand Est. Cliquez sur un portrait pour lire sa fiche.</p>
+<section class="elus" id="elus" aria-labelledby="t-elus" data-wix="elus">
+  <div class="wix-note"><b>Wix Studio + CMS</b>Collection « Élus » (wix-cms/elus.csv) → Répéteur. Section épinglée + effet de scroll « Panoramique » horizontal ; chaque carte entre avec « Inclinaison 3D ». Clic : page dynamique de l'élu (ou lightbox).</div>
+  <div class="wrap tete">
+    <div><p class="kicker">16 élus</p><h2 id="t-elus"><span class="masque"><span>Vos élus</span></span></h2></div>
+    <p>Maires, parlementaires, chefs d'entreprise, agriculteurs : des élus de terrain dans tout le Grand Est. Cliquez sur un portrait pour lire sa fiche et voir ses interventions.</p>
   </div>
   <div class="elus-scene">
     <ul class="piste">
-    <li class="elu" style="--i:0">
+    <li class="elu">
       <button class="elu-btn" data-elu="christophe-choserot" aria-haspopup="dialog">
         <span class="elu-fond" aria-hidden="true"></span>
         <img src="img/elus/christophe-choserot.webp" alt="Portrait de Christophe Choserot" loading="lazy" width="380" height="460">
+        <span class="elu-num" aria-hidden="true">01</span>
         <span class="elu-txt">
           <span class="elu-role">Président du groupe</span>
           <strong>Christophe Choserot</strong>
@@ -377,10 +144,11 @@ body.wix-on .wix-note b{display:block;font-size:12px;letter-spacing:.1em;text-tr
         </span>
       </button>
     </li>
-    <li class="elu" style="--i:1">
+    <li class="elu">
       <button class="elu-btn" data-elu="aina-kuric" aria-haspopup="dialog">
         <span class="elu-fond" aria-hidden="true"></span>
         <img src="img/elus/aina-kuric.webp" alt="Portrait de Aina Kuric" loading="lazy" width="380" height="460">
+        <span class="elu-num" aria-hidden="true">02</span>
         <span class="elu-txt">
           <span class="elu-role">Conseillère régionale</span>
           <strong>Aina Kuric</strong>
@@ -388,10 +156,11 @@ body.wix-on .wix-note b{display:block;font-size:12px;letter-spacing:.1em;text-tr
         </span>
       </button>
     </li>
-    <li class="elu" style="--i:2">
+    <li class="elu">
       <button class="elu-btn" data-elu="anne-laure-moyses" aria-haspopup="dialog">
         <span class="elu-fond" aria-hidden="true"></span>
         <img src="img/elus/anne-laure-moyses.webp" alt="Portrait de Anne-Laure Moyses" loading="lazy" width="380" height="460">
+        <span class="elu-num" aria-hidden="true">03</span>
         <span class="elu-txt">
           <span class="elu-role">Conseillère régionale</span>
           <strong>Anne-Laure Moyses</strong>
@@ -399,10 +168,11 @@ body.wix-on .wix-note b{display:block;font-size:12px;letter-spacing:.1em;text-tr
         </span>
       </button>
     </li>
-    <li class="elu" style="--i:3">
+    <li class="elu">
       <button class="elu-btn" data-elu="armand-marx" aria-haspopup="dialog">
         <span class="elu-fond" aria-hidden="true"></span>
         <img src="img/elus/armand-marx.webp" alt="Portrait de Armand Marx" loading="lazy" width="380" height="460">
+        <span class="elu-num" aria-hidden="true">04</span>
         <span class="elu-txt">
           <span class="elu-role">Conseiller régional</span>
           <strong>Armand Marx</strong>
@@ -410,10 +180,11 @@ body.wix-on .wix-note b{display:block;font-size:12px;letter-spacing:.1em;text-tr
         </span>
       </button>
     </li>
-    <li class="elu" style="--i:4">
+    <li class="elu">
       <button class="elu-btn" data-elu="didier-pettermann" aria-haspopup="dialog">
         <span class="elu-fond" aria-hidden="true"></span>
         <img src="img/elus/didier-pettermann.webp" alt="Portrait de Didier Pettermann" loading="lazy" width="380" height="460">
+        <span class="elu-num" aria-hidden="true">05</span>
         <span class="elu-txt">
           <span class="elu-role">Conseiller régional</span>
           <strong>Didier Pettermann</strong>
@@ -421,10 +192,11 @@ body.wix-on .wix-note b{display:block;font-size:12px;letter-spacing:.1em;text-tr
         </span>
       </button>
     </li>
-    <li class="elu" style="--i:5">
+    <li class="elu">
       <button class="elu-btn" data-elu="georges-schuler" aria-haspopup="dialog">
         <span class="elu-fond" aria-hidden="true"></span>
         <img src="img/elus/georges-schuler.webp" alt="Portrait de Georges Schuler" loading="lazy" width="380" height="460">
+        <span class="elu-num" aria-hidden="true">06</span>
         <span class="elu-txt">
           <span class="elu-role">Conseiller régional</span>
           <strong>Georges Schuler</strong>
@@ -432,10 +204,11 @@ body.wix-on .wix-note b{display:block;font-size:12px;letter-spacing:.1em;text-tr
         </span>
       </button>
     </li>
-    <li class="elu" style="--i:6">
+    <li class="elu">
       <button class="elu-btn" data-elu="isabelle-rauch" aria-haspopup="dialog">
         <span class="elu-fond" aria-hidden="true"></span>
         <img src="img/elus/isabelle-rauch.webp" alt="Portrait de Isabelle Rauch" loading="lazy" width="380" height="460">
+        <span class="elu-num" aria-hidden="true">07</span>
         <span class="elu-txt">
           <span class="elu-role">Conseillère régionale</span>
           <strong>Isabelle Rauch</strong>
@@ -443,10 +216,11 @@ body.wix-on .wix-note b{display:block;font-size:12px;letter-spacing:.1em;text-tr
         </span>
       </button>
     </li>
-    <li class="elu" style="--i:7">
+    <li class="elu">
       <button class="elu-btn" data-elu="jill-koppe-ritzenthaler" aria-haspopup="dialog">
         <span class="elu-fond" aria-hidden="true"></span>
         <img src="img/elus/jill-koppe-ritzenthaler.webp" alt="Portrait de Jill Köppe-Ritzenthaler" loading="lazy" width="380" height="460">
+        <span class="elu-num" aria-hidden="true">08</span>
         <span class="elu-txt">
           <span class="elu-role">Conseillère régionale</span>
           <strong>Jill Köppe-Ritzenthaler</strong>
@@ -454,10 +228,11 @@ body.wix-on .wix-note b{display:block;font-size:12px;letter-spacing:.1em;text-tr
         </span>
       </button>
     </li>
-    <li class="elu" style="--i:8">
+    <li class="elu">
       <button class="elu-btn" data-elu="justin-vogel" aria-haspopup="dialog">
         <span class="elu-fond" aria-hidden="true"></span>
         <img src="img/elus/justin-vogel.webp" alt="Portrait de Justin Vogel" loading="lazy" width="380" height="460">
+        <span class="elu-num" aria-hidden="true">09</span>
         <span class="elu-txt">
           <span class="elu-role">Conseiller régional</span>
           <strong>Justin Vogel</strong>
@@ -465,10 +240,11 @@ body.wix-on .wix-note b{display:block;font-size:12px;letter-spacing:.1em;text-tr
         </span>
       </button>
     </li>
-    <li class="elu" style="--i:9">
+    <li class="elu">
       <button class="elu-btn" data-elu="ludovic-haye" aria-haspopup="dialog">
         <span class="elu-fond" aria-hidden="true"></span>
         <img src="img/elus/ludovic-haye.webp" alt="Portrait de Ludovic Haye" loading="lazy" width="380" height="460">
+        <span class="elu-num" aria-hidden="true">10</span>
         <span class="elu-txt">
           <span class="elu-role">Conseiller régional</span>
           <strong>Ludovic Haye</strong>
@@ -476,10 +252,11 @@ body.wix-on .wix-note b{display:block;font-size:12px;letter-spacing:.1em;text-tr
         </span>
       </button>
     </li>
-    <li class="elu" style="--i:10">
+    <li class="elu">
       <button class="elu-btn" data-elu="marie-paule-gay" aria-haspopup="dialog">
         <span class="elu-fond" aria-hidden="true"></span>
         <img src="img/elus/marie-paule-gay.webp" alt="Portrait de Marie-Paule Gay" loading="lazy" width="380" height="460">
+        <span class="elu-num" aria-hidden="true">11</span>
         <span class="elu-txt">
           <span class="elu-role">Conseillère régionale</span>
           <strong>Marie-Paule Gay</strong>
@@ -487,10 +264,11 @@ body.wix-on .wix-note b{display:block;font-size:12px;letter-spacing:.1em;text-tr
         </span>
       </button>
     </li>
-    <li class="elu" style="--i:11">
+    <li class="elu">
       <button class="elu-btn" data-elu="nawel-rafik-elmrini" aria-haspopup="dialog">
         <span class="elu-fond" aria-hidden="true"></span>
         <img src="img/elus/nawel-rafik-elmrini.webp" alt="Portrait de Nawel Rafik-Elmrini" loading="lazy" width="380" height="460">
+        <span class="elu-num" aria-hidden="true">12</span>
         <span class="elu-txt">
           <span class="elu-role">Conseillère régionale</span>
           <strong>Nawel Rafik-Elmrini</strong>
@@ -498,10 +276,11 @@ body.wix-on .wix-note b{display:block;font-size:12px;letter-spacing:.1em;text-tr
         </span>
       </button>
     </li>
-    <li class="elu" style="--i:12">
+    <li class="elu">
       <button class="elu-btn" data-elu="sylvain-waserman" aria-haspopup="dialog">
         <span class="elu-fond" aria-hidden="true"></span>
         <img src="img/elus/sylvain-waserman.webp" alt="Portrait de Sylvain Waserman" loading="lazy" width="380" height="460">
+        <span class="elu-num" aria-hidden="true">13</span>
         <span class="elu-txt">
           <span class="elu-role">Conseiller régional</span>
           <strong>Sylvain Waserman</strong>
@@ -509,10 +288,11 @@ body.wix-on .wix-note b{display:block;font-size:12px;letter-spacing:.1em;text-tr
         </span>
       </button>
     </li>
-    <li class="elu" style="--i:13">
+    <li class="elu">
       <button class="elu-btn" data-elu="severine-weider-niglis" aria-haspopup="dialog">
         <span class="elu-fond" aria-hidden="true"></span>
         <img src="img/elus/severine-weider-niglis.webp" alt="Portrait de Séverine Weider-Niglis" loading="lazy" width="380" height="460">
+        <span class="elu-num" aria-hidden="true">14</span>
         <span class="elu-txt">
           <span class="elu-role">Conseillère régionale</span>
           <strong>Séverine Weider-Niglis</strong>
@@ -520,10 +300,11 @@ body.wix-on .wix-note b{display:block;font-size:12px;letter-spacing:.1em;text-tr
         </span>
       </button>
     </li>
-    <li class="elu" style="--i:14">
+    <li class="elu">
       <button class="elu-btn" data-elu="vincent-thiebaut" aria-haspopup="dialog">
         <span class="elu-fond" aria-hidden="true"></span>
         <img src="img/elus/vincent-thiebaut.webp" alt="Portrait de Vincent Thiébaut" loading="lazy" width="380" height="460">
+        <span class="elu-num" aria-hidden="true">15</span>
         <span class="elu-txt">
           <span class="elu-role">Conseiller régional</span>
           <strong>Vincent Thiébaut</strong>
@@ -531,10 +312,11 @@ body.wix-on .wix-note b{display:block;font-size:12px;letter-spacing:.1em;text-tr
         </span>
       </button>
     </li>
-    <li class="elu" style="--i:15">
+    <li class="elu">
       <button class="elu-btn" data-elu="yves-muller" aria-haspopup="dialog">
         <span class="elu-fond" aria-hidden="true"></span>
         <img src="img/elus/yves-muller.webp" alt="Portrait de Yves Muller" loading="lazy" width="380" height="460">
+        <span class="elu-num" aria-hidden="true">16</span>
         <span class="elu-txt">
           <span class="elu-role">Conseiller régional</span>
           <strong>Yves Muller</strong>
@@ -543,303 +325,241 @@ body.wix-on .wix-note b{display:block;font-size:12px;letter-spacing:.1em;text-tr
       </button>
     </li>
     </ul>
-    <p class="elus-aide">Continuez à défiler pour faire passer les portraits →</p>
+    <div class="elus-barre" aria-hidden="true"><i></i></div>
   </div>
 </section>
 
-<dialog class="fiche" id="fiche" aria-labelledby="fiche-nom">
-  <button class="fermer" aria-label="Fermer la fiche">×</button>
-  <div class="fiche-in">
-    <div class="fiche-photo"><img alt=""></div>
-    <div class="fiche-txt">
-      <p class="kicker fiche-role"></p>
-      <h3 id="fiche-nom"></h3>
-      <p class="terr"></p>
-      <p class="com"></p>
-      <div class="fiche-bio"></div>
-      <a class="lien fiche-lien" href="#">Voir la page de l'élu</a>
-    </div>
-  </div>
-</dialog>
-
-<!-- 6. SÉANCES / DÉLIBÉRATIONS -->
-<section class="seances wrap" id="seances" aria-labelledby="t-seances" data-wix="Élément « Onglets ». Dans chaque onglet : colonne gauche « sticky », colonne droite = Répéteur relié à la collection CMS « Interventions » (référence vers « Élus »).">
-  <div class="wix-note"><b>Wix Studio + CMS</b>Élément « Onglets » · colonne gauche « sticky » · Répéteur relié à la collection « Interventions » (wix-cms/interventions.csv), filtré par séance · animation d'entrée « Fondu ».</div>
-  <div class="tete-section">
-    <div><p class="kicker">Délibérations</p><h2 id="t-seances">En séance</h2></div>
-    <p>Ce que nos élus ont défendu, séance après séance, au Conseil régional du Grand Est.</p>
+<!-- 6. EN SÉANCE -->
+<section class="seances wrap" id="seances" aria-labelledby="t-seances" data-wix="seances">
+  <div class="wix-note"><b>Wix Studio + CMS</b>Élément « Onglets » (une séance par onglet) · colonne gauche « sticky » · Répéteur relié à la collection « Interventions », filtré par séance · bouton « Voir la vidéo » relié au champ vidéo.</div>
+  <div class="tete">
+    <div><p class="kicker">Délibérations</p><h2 id="t-seances"><span class="masque"><span>En séance</span></span></h2></div>
+    <p>Ce que nos élus ont défendu lors des deux dernières séances, avec la vidéo de chaque intervention.</p>
   </div>
   <div class="onglets" role="tablist" aria-label="Choisir une séance"><button role="tab" id="tab0" aria-controls="pan0" aria-selected="true" tabindex="0">Séance plénière · 12-13 nov. 2026</button><button role="tab" id="tab1" aria-controls="pan1" aria-selected="false" tabindex="-1">Commission permanente · 13 nov. 2026</button></div>
   
     <div class="seance-pan" role="tabpanel" id="pan0" aria-labelledby="tab0" >
-      <aside class="seance-col">
-        <div class="seance-colle">
-          <img src="img/seance-pleniere.webp" alt="Séance plénière au Conseil régional Grand Est" loading="lazy">
-          <p class="kicker">Séance plénière</p>
-          <h3>Séance plénière des 12 et 13 novembre 2026</h3>
-          <p>13 interventions de nos élus.</p>
-          <a class="lien" href="https://www.centristes-et-territoires.fr/séance-plénière-12-13-11-26">Voir la page de la séance</a>
-        </div>
-      </aside>
+      <aside class="seance-col"><div class="seance-colle">
+        <img src="img/seance-pleniere.webp" alt="Séance plénière au Conseil régional Grand Est" loading="lazy">
+        <p class="kicker">Séance plénière</p>
+        <h3>Séance plénière des 12 et 13 novembre 2026</h3>
+        <p>13 interventions de nos élus, 14 vidéos.</p>
+        <button class="bouton" data-filtre-seance="65">Toutes les vidéos de la séance</button>
+      </div></aside>
       <div class="seance-liste">
         <article class="interv">
           <header><img src="img/elus/aina-kuric.webp" alt="" loading="lazy" width="64" height="64"><div><span class="interv-nom">Aina Kuric</span><h4>Sur la décision modificative n°2 du budget 2026</h4></div></header>
-          <p>Aina Kuric a alerté sur le recul de l&#x27;État dans le financement de l&#x27;apprentissage, une voie essentielle pour les jeunes comme pour nos entreprises.</p><blockquote>« Si nous regrettons le désengagement de l&#x27;Etat, nous considérons que ce dernier ne doit pas justifier le retrait par la Région des politiques d&#x27;apprentissage. »</blockquote><p>Elle demande aussi que les aides d&#x27;urgence agricoles et viticoles soient réellement accessibles, et davantage de cohérence dans les choix budgétaires, notamment sur les transports.</p>
+          <p>Aina Kuric a alerté sur le recul de l&#x27;État dans le financement de l&#x27;apprentissage, une voie essentielle pour les jeunes comme pour nos entreprises.</p><blockquote>« Si nous regrettons le désengagement de l&#x27;Etat, nous considérons que ce dernier ne doit pas justifier le retrait par la Région des politiques d&#x27;apprentissage. »</blockquote><p>Elle demande aussi que les aides d&#x27;urgence agricoles et viticoles soient réellement accessibles, et davantage de cohérence dans les choix budgétaires, notamment sur les transports.</p><button class="voir" data-video="540">Voir la vidéo</button>
         </article>
         <article class="interv">
           <header><img src="img/elus/armand-marx.webp" alt="" loading="lazy" width="64" height="64"><div><span class="interv-nom">Armand Marx</span><h4>Sur les tarifs Fluo 2027</h4></div></header>
-          <p>+5 % sur les abonnements TER, +3 % sur les billets occasionnels.</p><p>Armand Marx a alerté sur le poids de ces hausses pour le pouvoir d&#x27;achat des usagers. Comment inciter les habitants à prendre le train tout en augmentant les tarifs ?</p><p>Pour notre groupe, les transports doivent rester accessibles, fiables et attractifs. Nous avons annoncé notre abstention sur ce rapport.</p>
+          <p>+5 % sur les abonnements TER, +3 % sur les billets occasionnels.</p><p>Armand Marx a alerté sur le poids de ces hausses pour le pouvoir d&#x27;achat des usagers. Comment inciter les habitants à prendre le train tout en augmentant les tarifs ?</p><p>Pour notre groupe, les transports doivent rester accessibles, fiables et attractifs. Nous avons annoncé notre abstention sur ce rapport.</p><button class="voir" data-video="542">Voir la vidéo</button>
         </article>
         <article class="interv">
           <header><img src="img/elus/yves-muller.webp" alt="" loading="lazy" width="64" height="64"><div><span class="interv-nom">Yves Muller</span><h4>Sur le rapport développement durable de la Région</h4></div></header>
-          <blockquote>« On n&#x27;améliore que ce que l&#x27;on mesure ! »</blockquote><p>Les chiffres présentés : -27 % de consommation d&#x27;énergie sur le patrimoine régional depuis 2025, 57 % de réalisation de la stratégie régionale pour la biodiversité, et une part de bio encore trop faible dans les cantines des lycées.</p><p>Yves Muller demande un suivi plus régulier des résultats, avec un tableau de bord dynamique et des bilans trimestriels en commission, en particulier sur la gestion de l&#x27;eau.</p>
+          <blockquote>« On n&#x27;améliore que ce que l&#x27;on mesure ! »</blockquote><p>Les chiffres présentés : -27 % de consommation d&#x27;énergie sur le patrimoine régional depuis 2025, 57 % de réalisation de la stratégie régionale pour la biodiversité, et une part de bio encore trop faible dans les cantines des lycées.</p><p>Yves Muller demande un suivi plus régulier des résultats, avec un tableau de bord dynamique et des bilans trimestriels en commission, en particulier sur la gestion de l&#x27;eau.</p><button class="voir" data-video="544">Voir la vidéo</button>
         </article>
         <article class="interv">
           <header><img src="img/elus/didier-pettermann.webp" alt="" loading="lazy" width="64" height="64"><div><span class="interv-nom">Didier Pettermann</span><h4>Sur l&#x27;adaptation du réseau Fluo aux fortes chaleurs</h4></div></header>
-          <p>Le réseau a plutôt bien tenu pendant l&#x27;été 2026, mais des progrès restent à faire : moderniser les équipements, mieux protéger voyageurs et agents pendant les fortes chaleurs, améliorer l&#x27;information en temps réel et garantir un service fiable dans tous les territoires.</p><p>Notre groupe soutient ce rapport et reste attentif à la qualité du service et à l&#x27;égalité entre territoires.</p>
+          <p>Le réseau a plutôt bien tenu pendant l&#x27;été 2026, mais des progrès restent à faire : moderniser les équipements, mieux protéger voyageurs et agents pendant les fortes chaleurs, améliorer l&#x27;information en temps réel et garantir un service fiable dans tous les territoires.</p><p>Notre groupe soutient ce rapport et reste attentif à la qualité du service et à l&#x27;égalité entre territoires.</p><button class="voir" data-video="546">Voir la vidéo</button>
         </article>
         <article class="interv">
           <header><img src="img/elus/anne-laure-moyses.webp" alt="" loading="lazy" width="64" height="64"><div><span class="interv-nom">Anne-Laure Moyses</span><h4>Sur l&#x27;adaptation de l&#x27;agriculture et de la viticulture</h4></div></header>
-          <p>830 000 € d&#x27;aides régionales ont été mobilisés par le dispositif AXEO entre 2024 et 2026.</p><p>Anne-Laure Moyses a salué une avancée portée par notre groupe : l&#x27;ouverture des aides aux grandes cultures. Nous restons vigilants sur la ressource en eau, les financements et l&#x27;accompagnement de nos vignobles face au changement climatique.</p><p>Notre groupe soutient ce plan.</p>
+          <p>830 000 € d&#x27;aides régionales ont été mobilisés par le dispositif AXEO entre 2024 et 2026.</p><p>Anne-Laure Moyses a salué une avancée portée par notre groupe : l&#x27;ouverture des aides aux grandes cultures. Nous restons vigilants sur la ressource en eau, les financements et l&#x27;accompagnement de nos vignobles face au changement climatique.</p><p>Notre groupe soutient ce plan.</p><button class="voir" data-video="548">Voir la vidéo</button>
         </article>
         <article class="interv">
           <header><img src="img/elus/georges-schuler.webp" alt="" loading="lazy" width="64" height="64"><div><span class="interv-nom">Georges Schuler</span><h4>Sur la Team Avenir</h4></div></header>
-          <blockquote>« Quand la Région soutient, elle se doit aussi de suivre ! »</blockquote><p>La Team Avenir doit accompagner les jeunes sportifs de haut niveau du Grand Est. Georges Schuler attend un budget dédié, plus de transparence sur les aides aux clubs et un bilan du dispositif Perform&#x27;Est.</p><p>Notre groupe soutient ce rapport, avec une vigilance sur les moyens et les résultats.</p>
+          <blockquote>« Quand la Région soutient, elle se doit aussi de suivre ! »</blockquote><p>La Team Avenir doit accompagner les jeunes sportifs de haut niveau du Grand Est. Georges Schuler attend un budget dédié, plus de transparence sur les aides aux clubs et un bilan du dispositif Perform&#x27;Est.</p><p>Notre groupe soutient ce rapport, avec une vigilance sur les moyens et les résultats.</p><button class="voir" data-video="550">Voir la vidéo</button>
         </article>
         <article class="interv">
           <header><img src="img/elus/christophe-choserot.webp" alt="" loading="lazy" width="64" height="64"><div><span class="interv-nom">Christophe Choserot</span><h4>Président de groupe</h4></div></header>
-          <blockquote>« À ceux qui cherchent à diviser, nous devons répondre par la fraternité. »</blockquote><p>En ouverture de séance, Christophe Choserot a rendu hommage aux victimes de l&#x27;attentat de Trappes et de La Verrière. Il a appelé à faire front commun contre le racisme, l&#x27;antisémitisme et toutes les formes de discrimination.</p><p>Dans une période instable, les collectivités ont un rôle essentiel à jouer. Il demande à la Région de fixer un cap clair pour 2027 autour de trois priorités : le savoir, la jeunesse, l&#x27;économie et l&#x27;industrie.</p>
+          <blockquote>« À ceux qui cherchent à diviser, nous devons répondre par la fraternité. »</blockquote><p>En ouverture de séance, Christophe Choserot a rendu hommage aux victimes de l&#x27;attentat de Trappes et de La Verrière. Il a appelé à faire front commun contre le racisme, l&#x27;antisémitisme et toutes les formes de discrimination.</p><p>Dans une période instable, les collectivités ont un rôle essentiel à jouer. Il demande à la Région de fixer un cap clair pour 2027 autour de trois priorités : le savoir, la jeunesse, l&#x27;économie et l&#x27;industrie.</p><button class="voir" data-video="539">Voir la vidéo</button>
         </article>
         <article class="interv">
           <header><img src="img/elus/justin-vogel.webp" alt="" loading="lazy" width="64" height="64"><div><span class="interv-nom">Justin Vogel</span><h4>Sur les orientations budgétaires 2027</h4></div></header>
-          <p>Une trajectoire responsable, mais un cap politique à préciser.</p><p>Face à la dégradation des finances publiques nationales, Justin Vogel a rappelé qu&#x27;il faut tenir les dépenses de fonctionnement tout en préservant l&#x27;investissement. Il salue les orientations proposées et un calendrier qui donne de la visibilité aux acteurs des territoires. Il demande en revanche de clarifier les priorités pour 2027 : quels investissements préserver, quelles politiques ajuster ?</p><blockquote>« Nous resterons dans une démarche d&#x27;exigence, mais aussi de responsabilité et de confiance. »</blockquote>
+          <p>Une trajectoire responsable, mais un cap politique à préciser.</p><p>Face à la dégradation des finances publiques nationales, Justin Vogel a rappelé qu&#x27;il faut tenir les dépenses de fonctionnement tout en préservant l&#x27;investissement. Il salue les orientations proposées et un calendrier qui donne de la visibilité aux acteurs des territoires. Il demande en revanche de clarifier les priorités pour 2027 : quels investissements préserver, quelles politiques ajuster ?</p><blockquote>« Nous resterons dans une démarche d&#x27;exigence, mais aussi de responsabilité et de confiance. »</blockquote><button class="voir" data-video="541">Voir la vidéo</button>
         </article>
         <article class="interv">
           <header><img src="img/elus/sylvain-waserman.webp" alt="" loading="lazy" width="64" height="64"><div><span class="interv-nom">Sylvain Waserman</span><h4>Sur les SERM Lorraine-Luxembourg et Mulhouse-Bâle</h4></div></header>
-          <p>Lorraine-Luxembourg : 15 lignes de cars express et 645 km de réseau express vélo. Mulhouse-Bâle : des liaisons ferroviaires renforcées et plus de 550 km de réseau express vélo.</p><p>Sylvain Waserman insiste sur l&#x27;enjeu commun : mieux coordonner les transports, clarifier les financements et faciliter les trajets quotidiens des frontaliers.</p><p>Notre groupe soutient les deux projets, avec une vigilance sur leur financement et leur mise en œuvre.</p>
+          <p>Lorraine-Luxembourg : 15 lignes de cars express et 645 km de réseau express vélo. Mulhouse-Bâle : des liaisons ferroviaires renforcées et plus de 550 km de réseau express vélo.</p><p>Sylvain Waserman insiste sur l&#x27;enjeu commun : mieux coordonner les transports, clarifier les financements et faciliter les trajets quotidiens des frontaliers.</p><p>Notre groupe soutient les deux projets, avec une vigilance sur leur financement et leur mise en œuvre.</p><button class="voir" data-video="543">Voir la vidéo</button>
         </article>
         <article class="interv">
           <header><img src="img/elus/severine-weider-niglis.webp" alt="" loading="lazy" width="64" height="64"><div><span class="interv-nom">Séverine Weider-Niglis</span><h4>Sur l&#x27;égalité femmes-hommes</h4></div></header>
-          <blockquote>« L&#x27;égalité n&#x27;est pas une option, c&#x27;est une exigence démocratique. »</blockquote><p>Emploi, salaires, accès aux responsabilités : les inégalités persistent. 56 signalements de violences, harcèlement, discriminations et agissements sexistes ont été recensés au sein de la Région.</p><p>Séverine Weider-Niglis demande de protéger les victimes et de soutenir les associations de terrain. Elle a aussi dénoncé les votes du Rassemblement national sur l&#x27;égalité professionnelle et l&#x27;IVG.</p>
+          <blockquote>« L&#x27;égalité n&#x27;est pas une option, c&#x27;est une exigence démocratique. »</blockquote><p>Emploi, salaires, accès aux responsabilités : les inégalités persistent. 56 signalements de violences, harcèlement, discriminations et agissements sexistes ont été recensés au sein de la Région.</p><p>Séverine Weider-Niglis demande de protéger les victimes et de soutenir les associations de terrain. Elle a aussi dénoncé les votes du Rassemblement national sur l&#x27;égalité professionnelle et l&#x27;IVG.</p><button class="voir" data-video="545">Voir la vidéo</button>
         </article>
         <article class="interv">
           <header><img src="img/elus/nawel-rafik-elmrini.webp" alt="" loading="lazy" width="64" height="64"><div><span class="interv-nom">Nawel Rafik-Elmrini</span><h4>Sur la feuille de route régionale pour préserver et stocker l&#x27;eau</h4></div></header>
-          <p>Plus de 600 000 habitants ont connu des réseaux d&#x27;eau sous tension pendant l&#x27;été 2026.</p><p>5 millions d&#x27;euros sur trois ans sont annoncés, mais les moyens et le calendrier restent flous. Nos priorités : économiser l&#x27;eau, mieux la retenir dans les sols et la gérer en commun, y compris avec nos voisins européens.</p><p>Notre groupe soutient ce rapport et demande des actions concrètes, des financements adaptés et des territoires prioritaires clairement identifiés.</p>
+          <p>Plus de 600 000 habitants ont connu des réseaux d&#x27;eau sous tension pendant l&#x27;été 2026.</p><p>5 millions d&#x27;euros sur trois ans sont annoncés, mais les moyens et le calendrier restent flous. Nos priorités : économiser l&#x27;eau, mieux la retenir dans les sols et la gérer en commun, y compris avec nos voisins européens.</p><p>Notre groupe soutient ce rapport et demande des actions concrètes, des financements adaptés et des territoires prioritaires clairement identifiés.</p><button class="voir" data-video="547">Voir la vidéo</button>
         </article>
         <article class="interv">
           <header><img src="img/elus/marie-paule-gay.webp" alt="" loading="lazy" width="64" height="64"><div><span class="interv-nom">Marie-Paule Gay</span><h4>Sur les cours d&#x27;école végétalisées et « La forêt fait école »</h4></div></header>
-          <p>Végétaliser les cours d&#x27;école pour protéger les enfants des fortes chaleurs. Développer « La forêt fait école » pour que les élèves apprennent au contact de la nature.</p><p>Notre groupe soutient ces deux projets. Marie-Paule Gay demande aussi un meilleur accompagnement des petites communes dans leurs démarches.</p>
+          <p>Végétaliser les cours d&#x27;école pour protéger les enfants des fortes chaleurs. Développer « La forêt fait école » pour que les élèves apprennent au contact de la nature.</p><p>Notre groupe soutient ces deux projets. Marie-Paule Gay demande aussi un meilleur accompagnement des petites communes dans leurs démarches.</p><button class="voir" data-video="549">Voir la vidéo</button>
         </article>
         <article class="interv">
           <header><img src="img/elus/jill-koppe-ritzenthaler.webp" alt="" loading="lazy" width="64" height="64"><div><span class="interv-nom">Jill Köppe-Ritzenthaler</span><h4>Sur l&#x27;équipement informatique des lycéens</h4></div></header>
-          <blockquote>« Le numérique doit soutenir l&#x27;enseignement sans le remplacer. »</blockquote><p>310 millions d&#x27;euros mobilisés depuis 2019, mais des questions restent ouvertes sur les usages pédagogiques. Jill Köppe-Ritzenthaler demande de trouver le bon équilibre entre écrans et enseignement, de mieux encadrer les applications accessibles aux élèves et d&#x27;évaluer l&#x27;effet réel du numérique sur les apprentissages.</p>
+          <blockquote>« Le numérique doit soutenir l&#x27;enseignement sans le remplacer. »</blockquote><p>310 millions d&#x27;euros mobilisés depuis 2019, mais des questions restent ouvertes sur les usages pédagogiques. Jill Köppe-Ritzenthaler demande de trouver le bon équilibre entre écrans et enseignement, de mieux encadrer les applications accessibles aux élèves et d&#x27;évaluer l&#x27;effet réel du numérique sur les apprentissages.</p><button class="voir" data-video="551">Voir la vidéo</button>
         </article></div>
     </div>
     <div class="seance-pan" role="tabpanel" id="pan1" aria-labelledby="tab1" hidden>
-      <aside class="seance-col">
-        <div class="seance-colle">
-          <img src="img/commission-permanente.webp" alt="Commission permanente au Conseil régional Grand Est" loading="lazy">
-          <p class="kicker">Commission permanente</p>
-          <h3>Commission permanente du 13 novembre 2026</h3>
-          <p>6 interventions de nos élus.</p>
-          <a class="lien" href="https://www.centristes-et-territoires.fr/commission-permanente-13-11-26">Voir la page de la séance</a>
-        </div>
-      </aside>
+      <aside class="seance-col"><div class="seance-colle">
+        <img src="img/commission-permanente.webp" alt="Commission permanente au Conseil régional Grand Est" loading="lazy">
+        <p class="kicker">Commission permanente</p>
+        <h3>Commission permanente du 13 novembre 2026</h3>
+        <p>6 interventions de nos élus, 6 vidéos.</p>
+        <button class="bouton" data-filtre-seance="4">Toutes les vidéos de la séance</button>
+      </div></aside>
       <div class="seance-liste">
         <article class="interv">
           <header><img src="img/elus/christophe-choserot.webp" alt="" loading="lazy" width="64" height="64"><div><span class="interv-nom">Christophe Choserot</span><h4>Sur la politique régionale des lycées</h4></div></header>
-          <p>Face aux critiques du RN sur les lycées, Christophe Choserot a remis les choses au clair. Avant de donner des leçons, il faut assumer son propre bilan à la tête des lycées de l&#x27;ancienne Région Lorraine. Les commissions sont faites pour travailler sur le fond, pas pour remplacer le débat par des commentaires recueillis sur une plateforme.</p><p>Et un fait : le Grand Est figure parmi les régions qui investissent le plus par lycéen.</p>
+          <p>Face aux critiques du RN sur les lycées, Christophe Choserot a remis les choses au clair. Avant de donner des leçons, il faut assumer son propre bilan à la tête des lycées de l&#x27;ancienne Région Lorraine. Les commissions sont faites pour travailler sur le fond, pas pour remplacer le débat par des commentaires recueillis sur une plateforme.</p><p>Et un fait : le Grand Est figure parmi les régions qui investissent le plus par lycéen.</p><button class="voir" data-video="24">Voir la vidéo</button>
         </article>
         <article class="interv">
           <header><img src="img/elus/christophe-choserot.webp" alt="" loading="lazy" width="64" height="64"><div><span class="interv-nom">Christophe Choserot</span><h4>Sur l&#x27;aide à l&#x27;hôtel de ville de Limoges</h4></div></header>
-          <p>Le 17 octobre, l&#x27;hôtel de ville de Limoges a brûlé. La Région Grand Est a voulu apporter sa solidarité aux habitants. Au-delà de la somme engagée, c&#x27;est le symbole qui compte.</p><p>Cette délibération aurait dû être adoptée à l&#x27;unanimité. Les groupes de gauche ont voté contre, et Christophe Choserot a tenté en vain de les faire changer d&#x27;avis.</p>
+          <p>Le 17 octobre, l&#x27;hôtel de ville de Limoges a brûlé. La Région Grand Est a voulu apporter sa solidarité aux habitants. Au-delà de la somme engagée, c&#x27;est le symbole qui compte.</p><p>Cette délibération aurait dû être adoptée à l&#x27;unanimité. Les groupes de gauche ont voté contre, et Christophe Choserot a tenté en vain de les faire changer d&#x27;avis.</p><button class="voir" data-video="26">Voir la vidéo</button>
         </article>
         <article class="interv">
           <header><img src="img/elus/christophe-choserot.webp" alt="" loading="lazy" width="64" height="64"><div><span class="interv-nom">Christophe Choserot</span><h4>Sur la refonte des agences de développement économique</h4></div></header>
-          <p>La Région propose de refondre ses agences de développement économique.</p><p>Christophe Choserot livre son analyse sur la méthode retenue et sur l&#x27;organisation proposée.</p>
+          <p>La Région propose de refondre ses agences de développement économique.</p><p>Christophe Choserot livre son analyse sur la méthode retenue et sur l&#x27;organisation proposée.</p><button class="voir" data-video="28">Voir la vidéo</button>
         </article>
         <article class="interv">
           <header><img src="img/elus/yves-muller.webp" alt="" loading="lazy" width="64" height="64"><div><span class="interv-nom">Yves Muller</span><h4>Sur l&#x27;aide à la rénovation de l&#x27;hôtel de ville de Limoges</h4></div></header>
-          <p>La gauche s&#x27;opposait à une aide régionale de 50 000 € pour la mairie de Limoges, dégradée lors des manifestations du 17 octobre. Yves Muller a rappelé que la solidarité ne s&#x27;arrête pas aux frontières du Grand Est : 10 €, 100 € ou 50 000 €, chaque contribution compte.</p><p>La Fondation du patrimoine a déjà réuni près de 1,66 million d&#x27;euros, sur un objectif de 2 millions. Notre groupe a voté pour.</p>
+          <p>La gauche s&#x27;opposait à une aide régionale de 50 000 € pour la mairie de Limoges, dégradée lors des manifestations du 17 octobre. Yves Muller a rappelé que la solidarité ne s&#x27;arrête pas aux frontières du Grand Est : 10 €, 100 € ou 50 000 €, chaque contribution compte.</p><p>La Fondation du patrimoine a déjà réuni près de 1,66 million d&#x27;euros, sur un objectif de 2 millions. Notre groupe a voté pour.</p><button class="voir" data-video="25">Voir la vidéo</button>
         </article>
         <article class="interv">
           <header><img src="img/elus/jill-koppe-ritzenthaler.webp" alt="" loading="lazy" width="64" height="64"><div><span class="interv-nom">Jill Köppe-Ritzenthaler</span><h4>Sur les aides régionales au vélo</h4></div></header>
-          <p>La Région a suspendu son dispositif de soutien au vélo du quotidien. Jill Köppe-Ritzenthaler a questionné ce choix.</p><p>Après avoir encouragé les collectivités à développer les mobilités durables, la Région retire les aides qui les accompagnent. Pourtant, avec la hausse du coût des transports, le vélo reste une alternative essentielle au quotidien.</p><p>Elle attend des explications : s&#x27;agit-il de contraintes budgétaires, et que deviennent les dossiers en cours ?</p>
+          <p>La Région a suspendu son dispositif de soutien au vélo du quotidien. Jill Köppe-Ritzenthaler a questionné ce choix.</p><p>Après avoir encouragé les collectivités à développer les mobilités durables, la Région retire les aides qui les accompagnent. Pourtant, avec la hausse du coût des transports, le vélo reste une alternative essentielle au quotidien.</p><p>Elle attend des explications : s&#x27;agit-il de contraintes budgétaires, et que deviennent les dossiers en cours ?</p><button class="voir" data-video="27">Voir la vidéo</button>
         </article>
         <article class="interv">
           <header><img src="img/elus/severine-weider-niglis.webp" alt="" loading="lazy" width="64" height="64"><div><span class="interv-nom">Séverine Weider-Niglis</span><h4>Sur le soutien régional aux associations</h4></div></header>
-          <p>Les critères d&#x27;attribution des subventions régionales aux associations changent sans cesse : jusqu&#x27;à trois révisions en trois ans, avec des critères toujours plus restrictifs. Séverine Weider-Niglis appelle à davantage de stabilité.</p><p>Les dossiers sont de plus en plus complexes, les bénévoles se découragent et les associations peinent à anticiper leurs projets. Elles ont besoin de visibilité pour continuer à faire vivre nos territoires.</p><p>Sur ce rapport, notre groupe s&#x27;est abstenu.</p>
+          <p>Les critères d&#x27;attribution des subventions régionales aux associations changent sans cesse : jusqu&#x27;à trois révisions en trois ans, avec des critères toujours plus restrictifs. Séverine Weider-Niglis appelle à davantage de stabilité.</p><p>Les dossiers sont de plus en plus complexes, les bénévoles se découragent et les associations peinent à anticiper leurs projets. Elles ont besoin de visibilité pour continuer à faire vivre nos territoires.</p><p>Sur ce rapport, notre groupe s&#x27;est abstenu.</p><button class="voir" data-video="29">Voir la vidéo</button>
         </article></div>
     </div>
 </section>
 
-<!-- 7. VIDÉOS -->
-<section class="videos wrap" id="videos" aria-labelledby="t-videos" data-wix="Élément « Lecteur vidéo » de Wix : il accepte directement les liens Facebook / YouTube déjà utilisés sur le site actuel.">
-  <div class="wix-note"><b>Wix Studio</b>Élément « Lecteur vidéo » (lien Facebook ou YouTube collé tel quel) · ou galerie « Wix Video » · animation d'entrée « Zoom ».</div>
-  <div class="tete-section">
-    <div><p class="kicker">En vidéo</p><h2 id="t-videos">Nos élus prennent la parole</h2></div>
-    <p>Les interventions filmées en séance, publiées sur la page Facebook du groupe.</p>
+<!-- 7. VIDÉOTHÈQUE -->
+<section class="videos wrap sombre" id="videos" aria-labelledby="t-videos" data-wix="videos">
+  <div class="wix-note"><b>Wix Studio + CMS</b>Collection « Vidéos » (wix-cms/videos.csv, 653 lignes) → Répéteur avec filtres (année, type, élu) et bouton « Charger plus ». Lecture dans l'élément « Lecteur vidéo » de Wix, qui accepte les fichiers déjà en ligne dans le Gestionnaire de médias et les liens Facebook. Entrée de section : effet de scroll « Agrandir ».</div>
+  <div class="tete">
+    <div><p class="kicker">Vidéothèque</p><h2 id="t-videos"><span class="masque"><span>Nos élus</span></span><span class="masque"><span>prennent la parole</span></span></h2></div>
+    <p>653 interventions filmées en séance depuis 2021, classées par année, par type de séance et par élu.</p>
   </div>
-  <div class="recap rev">
-    <img src="img/actu-pleniere-nov26.webp" alt="Le récap de Christophe Choserot, séance plénière des 12 et 13 novembre 2026" loading="lazy">
-    <div>
-      <p class="kicker">Le récap du président</p>
-      <h3>Séance plénière des 12 et 13 novembre 2026</h3>
-      <p>Orientations budgétaires 2027, apprentissage, tarifs Fluo, eau, agriculture, numérique dans les lycées : Christophe Choserot revient en vidéo sur les principaux sujets et sur les positions défendues par le groupe.</p>
-      <a class="bouton" href="https://www.centristes-et-territoires.fr/s%C3%A9ance-pl%C3%A9ni%C3%A8re-12-13-11-26">Voir la vidéo</a>
-    </div>
-  </div>
-  <ul>
-    <li class="video">
-      <button class="video-btn" data-src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FCentristesetTerritoires%2Fvideos%2F1676076107635788&amp;show_text=false&amp;width=560" aria-label="Lire la vidéo 1 (Facebook)">
-        <img src="img/commission-permanente.webp" alt="" loading="lazy">
-        <span class="play" aria-hidden="true"></span>
-        <span class="video-leg">Intervention 1<small>Commission permanente · 13 nov. 2026</small></span>
-      </button>
-    </li>
-    <li class="video">
-      <button class="video-btn" data-src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FCentristesetTerritoires%2Fvideos%2F1851096002712716&amp;show_text=false&amp;width=560" aria-label="Lire la vidéo 2 (Facebook)">
-        <img src="img/commission-permanente.webp" alt="" loading="lazy">
-        <span class="play" aria-hidden="true"></span>
-        <span class="video-leg">Intervention 2<small>Commission permanente · 13 nov. 2026</small></span>
-      </button>
-    </li>
-    <li class="video">
-      <button class="video-btn" data-src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fchristophe.choserot%2Fvideos%2F1520018133281388&amp;show_text=false&amp;width=560" aria-label="Lire la vidéo 3 (Facebook)">
-        <img src="img/commission-permanente.webp" alt="" loading="lazy">
-        <span class="play" aria-hidden="true"></span>
-        <span class="video-leg">Intervention 3<small>Commission permanente · 13 nov. 2026</small></span>
-      </button>
-    </li>
-    <li class="video">
-      <button class="video-btn" data-src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FCentristesetTerritoires%2Fvideos%2F1137709042524776&amp;show_text=false&amp;width=560" aria-label="Lire la vidéo 4 (Facebook)">
-        <img src="img/commission-permanente.webp" alt="" loading="lazy">
-        <span class="play" aria-hidden="true"></span>
-        <span class="video-leg">Intervention 4<small>Commission permanente · 13 nov. 2026</small></span>
-      </button>
-    </li>
-    <li class="video">
-      <button class="video-btn" data-src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fchristophe.choserot%2Fvideos%2F2889527614738912&amp;show_text=false&amp;width=560" aria-label="Lire la vidéo 5 (Facebook)">
-        <img src="img/commission-permanente.webp" alt="" loading="lazy">
-        <span class="play" aria-hidden="true"></span>
-        <span class="video-leg">Intervention 5<small>Commission permanente · 13 nov. 2026</small></span>
-      </button>
-    </li>
-    <li class="video">
-      <button class="video-btn" data-src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FCentristesetTerritoires%2Fvideos%2F2188510685374738&amp;show_text=false&amp;width=560" aria-label="Lire la vidéo 6 (Facebook)">
-        <img src="img/commission-permanente.webp" alt="" loading="lazy">
-        <span class="play" aria-hidden="true"></span>
-        <span class="video-leg">Intervention 6<small>Commission permanente · 13 nov. 2026</small></span>
-      </button>
-    </li>
+  <p class="kicker" style="margin-bottom:16px">Séance plénière du 25 juin 2026 · 8 extraits à lire ici</p>
+  <ul class="extraits">
+    <li class="extrait"><button data-video="614" aria-label="Lire l'extrait : Christophe Choserot, Président de groupe">
+      <img src="video/extrait-614.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+      <span class="extrait-leg"><small>Christophe Choserot</small>Président de groupe</span></button></li>
+    <li class="extrait"><button data-video="615" aria-label="Lire l'extrait : Yves Muller, Sur le Compte Financier Unique">
+      <img src="video/extrait-615.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+      <span class="extrait-leg"><small>Yves Muller</small>Sur le Compte Financier Unique</span></button></li>
+    <li class="extrait"><button data-video="617" aria-label="Lire l'extrait : Sylvain Waserman, Sur les fonds européens, la politique de cohésion et FEADER">
+      <img src="video/extrait-617.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+      <span class="extrait-leg"><small>Sylvain Waserman</small>Sur les fonds européens, la politique de cohésion et FEADER</span></button></li>
+    <li class="extrait"><button data-video="618" aria-label="Lire l'extrait : Marie-Paule Gay, Sur l’organisation de la 49ème Compétition des Métiers">
+      <img src="video/extrait-618.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+      <span class="extrait-leg"><small>Marie-Paule Gay</small>Sur l’organisation de la 49ème Compétition des Métiers</span></button></li>
+    <li class="extrait"><button data-video="622" aria-label="Lire l'extrait : Anne-Laure Moyses, Sur la stratégie de l’évolution de la carte des formations professionnelles de l’enseignement agricole">
+      <img src="video/extrait-622.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+      <span class="extrait-leg"><small>Anne-Laure Moyses</small>Sur la stratégie de l’évolution de la carte des formations professionnelles de l’enseignement agricole</span></button></li>
+    <li class="extrait"><button data-video="623" aria-label="Lire l'extrait : Vincent Thiébaut, Sur la feuille de route régionale Handicap 2026-2028">
+      <img src="video/extrait-623.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+      <span class="extrait-leg"><small>Vincent Thiébaut</small>Sur la feuille de route régionale Handicap 2026-2028</span></button></li>
+    <li class="extrait"><button data-video="624" aria-label="Lire l'extrait : Aina Kuric, Sur les actions en faveur de l’égalité entre les femmes et les hommes">
+      <img src="video/extrait-624.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+      <span class="extrait-leg"><small>Aina Kuric</small>Sur les actions en faveur de l’égalité entre les femmes et les hommes</span></button></li>
+    <li class="extrait"><button data-video="625" aria-label="Lire l'extrait : Séverine Weider-Niglis, Sur le plan d‘actions régional Une seule santé en Grand Est">
+      <img src="video/extrait-625.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+      <span class="extrait-leg"><small>Séverine Weider-Niglis</small>Sur le plan d‘actions régional Une seule santé en Grand Est</span></button></li>
   </ul>
+  <div class="filtres" role="group" aria-label="Filtrer les vidéos">
+    <button class="puce" data-an="" aria-pressed="true">Toutes</button><button class="puce" data-an="2026" aria-pressed="false">2026</button><button class="puce" data-an="2025" aria-pressed="false">2025</button><button class="puce" data-an="2024" aria-pressed="false">2024</button><button class="puce" data-an="2023" aria-pressed="false">2023</button><button class="puce" data-an="2022" aria-pressed="false">2022</button><button class="puce" data-an="2021" aria-pressed="false">2021</button>
+    <select id="f-type" aria-label="Type de séance"><option value="">Plénières et commissions</option><option value="P">Séances plénières</option><option value="C">Commissions permanentes</option></select>
+    <select id="f-elu" aria-label="Élu"><option value="">Tous les élus</option><option value="christophe-choserot">Christophe Choserot (188)</option><option value="aina-kuric">Aina Kuric (51)</option><option value="anne-laure-moyses">Anne-Laure Moyses (6)</option><option value="armand-marx">Armand Marx (13)</option><option value="didier-pettermann">Didier Pettermann (83)</option><option value="georges-schuler">Georges Schuler (9)</option><option value="isabelle-rauch">Isabelle Rauch (5)</option><option value="jill-koppe-ritzenthaler">Jill Köppe-Ritzenthaler (29)</option><option value="justin-vogel">Justin Vogel (11)</option><option value="ludovic-haye">Ludovic Haye (17)</option><option value="marie-paule-gay">Marie-Paule Gay (25)</option><option value="nawel-rafik-elmrini">Nawel Rafik-Elmrini (16)</option><option value="sylvain-waserman">Sylvain Waserman (14)</option><option value="severine-weider-niglis">Séverine Weider-Niglis (65)</option><option value="vincent-thiebaut">Vincent Thiébaut (14)</option><option value="yves-muller">Yves Muller (42)</option></select>
+    <output id="f-nb" aria-live="polite"></output>
+  </div>
+  <ul class="grille" id="grille"></ul>
+  <div class="plus"><button class="bouton" id="plus">Afficher plus de vidéos</button></div>
 </section>
 
-<!-- 8. ACTUALITÉS -->
-<section class="actus wrap" id="actualites" aria-labelledby="t-actus" data-wix="Application Wix Blog (déjà en place) : widget « Posts récents ». Images : effet de scroll « Parallaxe ». Bandeau défilant : élément « Texte défilant » ou galerie en défilement.">
-  <div class="wix-note"><b>Wix Studio + Blog</b>Widget « Articles récents » de l'application Blog déjà utilisée · images avec effet de scroll « Parallaxe » · bandeau = galerie défilante automatique.</div>
-  <div class="tete-section">
-    <div><p class="kicker">Actualités</p><h2 id="t-actus">Dans nos territoires</h2></div>
+<!-- 8. GALERIE -->
+<section class="galerie sombre" id="photos" aria-labelledby="t-photos" data-wix="galerie">
+  <div class="wix-note"><b>Wix Studio</b>Deux galeries « Bande » (Pro Gallery) avec effet de scroll « Panoramique » en sens opposé · clic : mode plein écran natif de la galerie. Les 58 photos viennent du Gestionnaire de médias actuel.</div>
+  <div class="wrap tete">
+    <div><p class="kicker">En images</p><h2 id="t-photos"><span class="masque"><span>Sur le terrain,</span></span><span class="masque"><span>dans l'hémicycle</span></span></h2></div>
+    <p>58 photos du groupe publiées sur le site depuis 2021. Cliquez pour agrandir.</p>
+  </div>
+  <ul class="rang r1"><li><button data-photo="img/photos/6d8fd47888df.webp" aria-label="Agrandir la photo"><img src="img/photos/6d8fd47888df.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/85fc2a6acd6e.webp" aria-label="Agrandir la photo"><img src="img/photos/85fc2a6acd6e.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/d02c00c4675d.webp" aria-label="Agrandir la photo"><img src="img/photos/d02c00c4675d.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/ac5946597e2b.webp" aria-label="Agrandir la photo"><img src="img/photos/ac5946597e2b.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/22808295cfb6.webp" aria-label="Agrandir la photo"><img src="img/photos/22808295cfb6.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/e854524ae6c6.webp" aria-label="Agrandir la photo"><img src="img/photos/e854524ae6c6.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/0fe57d1fcb38.webp" aria-label="Agrandir la photo"><img src="img/photos/0fe57d1fcb38.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="700" height="467"></button></li><li><button data-photo="img/photos/4588adae57a3.webp" aria-label="Agrandir la photo"><img src="img/photos/4588adae57a3.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/4bf1b43d43f7.webp" aria-label="Agrandir la photo"><img src="img/photos/4bf1b43d43f7.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="732"></button></li><li><button data-photo="img/photos/c1ec40392d04.webp" aria-label="Agrandir la photo"><img src="img/photos/c1ec40392d04.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/6ffbadd3915c.webp" aria-label="Agrandir la photo"><img src="img/photos/6ffbadd3915c.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="620"></button></li><li><button data-photo="img/photos/ea0eda970400.webp" aria-label="Agrandir la photo"><img src="img/photos/ea0eda970400.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="963" height="742"></button></li><li><button data-photo="img/photos/1003dabf2521.webp" aria-label="Agrandir la photo"><img src="img/photos/1003dabf2521.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/2bd2b0b1b503.webp" aria-label="Agrandir la photo"><img src="img/photos/2bd2b0b1b503.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/215df26b8248.webp" aria-label="Agrandir la photo"><img src="img/photos/215df26b8248.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1075" height="587"></button></li><li><button data-photo="img/photos/ebfe9475a8fc.webp" aria-label="Agrandir la photo"><img src="img/photos/ebfe9475a8fc.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/a20008f64d58.webp" aria-label="Agrandir la photo"><img src="img/photos/a20008f64d58.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="733"></button></li><li><button data-photo="img/photos/990f7503241a.webp" aria-label="Agrandir la photo"><img src="img/photos/990f7503241a.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="733"></button></li><li><button data-photo="img/photos/c540c4352519.webp" aria-label="Agrandir la photo"><img src="img/photos/c540c4352519.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="733"></button></li><li><button data-photo="img/photos/6dab42041f82.webp" aria-label="Agrandir la photo"><img src="img/photos/6dab42041f82.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="733"></button></li><li><button data-photo="img/photos/460e11e0693c.webp" aria-label="Agrandir la photo"><img src="img/photos/460e11e0693c.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/ea0c2a521c02.webp" aria-label="Agrandir la photo"><img src="img/photos/ea0c2a521c02.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="978" height="756"></button></li><li><button data-photo="img/photos/0598507b8adc.webp" aria-label="Agrandir la photo"><img src="img/photos/0598507b8adc.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/ea309606c6c8.webp" aria-label="Agrandir la photo"><img src="img/photos/ea309606c6c8.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="978" height="756"></button></li><li><button data-photo="img/photos/715c98135e6d.webp" aria-label="Agrandir la photo"><img src="img/photos/715c98135e6d.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/43d47eb896bf.webp" aria-label="Agrandir la photo"><img src="img/photos/43d47eb896bf.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/2d29a5a87303.webp" aria-label="Agrandir la photo"><img src="img/photos/2d29a5a87303.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/ca605c598e16.webp" aria-label="Agrandir la photo"><img src="img/photos/ca605c598e16.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="770"></button></li><li><button data-photo="img/photos/4347cfc97790.webp" aria-label="Agrandir la photo"><img src="img/photos/4347cfc97790.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/6d8fd47888df.webp" aria-label="Agrandir la photo"><img src="img/photos/6d8fd47888df.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/85fc2a6acd6e.webp" aria-label="Agrandir la photo"><img src="img/photos/85fc2a6acd6e.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/d02c00c4675d.webp" aria-label="Agrandir la photo"><img src="img/photos/d02c00c4675d.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/ac5946597e2b.webp" aria-label="Agrandir la photo"><img src="img/photos/ac5946597e2b.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/22808295cfb6.webp" aria-label="Agrandir la photo"><img src="img/photos/22808295cfb6.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/e854524ae6c6.webp" aria-label="Agrandir la photo"><img src="img/photos/e854524ae6c6.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/0fe57d1fcb38.webp" aria-label="Agrandir la photo"><img src="img/photos/0fe57d1fcb38.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="700" height="467"></button></li><li><button data-photo="img/photos/4588adae57a3.webp" aria-label="Agrandir la photo"><img src="img/photos/4588adae57a3.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/4bf1b43d43f7.webp" aria-label="Agrandir la photo"><img src="img/photos/4bf1b43d43f7.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="732"></button></li><li><button data-photo="img/photos/c1ec40392d04.webp" aria-label="Agrandir la photo"><img src="img/photos/c1ec40392d04.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/6ffbadd3915c.webp" aria-label="Agrandir la photo"><img src="img/photos/6ffbadd3915c.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="620"></button></li><li><button data-photo="img/photos/ea0eda970400.webp" aria-label="Agrandir la photo"><img src="img/photos/ea0eda970400.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="963" height="742"></button></li><li><button data-photo="img/photos/1003dabf2521.webp" aria-label="Agrandir la photo"><img src="img/photos/1003dabf2521.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/2bd2b0b1b503.webp" aria-label="Agrandir la photo"><img src="img/photos/2bd2b0b1b503.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/215df26b8248.webp" aria-label="Agrandir la photo"><img src="img/photos/215df26b8248.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1075" height="587"></button></li><li><button data-photo="img/photos/ebfe9475a8fc.webp" aria-label="Agrandir la photo"><img src="img/photos/ebfe9475a8fc.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/a20008f64d58.webp" aria-label="Agrandir la photo"><img src="img/photos/a20008f64d58.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="733"></button></li><li><button data-photo="img/photos/990f7503241a.webp" aria-label="Agrandir la photo"><img src="img/photos/990f7503241a.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="733"></button></li><li><button data-photo="img/photos/c540c4352519.webp" aria-label="Agrandir la photo"><img src="img/photos/c540c4352519.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="733"></button></li><li><button data-photo="img/photos/6dab42041f82.webp" aria-label="Agrandir la photo"><img src="img/photos/6dab42041f82.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="733"></button></li><li><button data-photo="img/photos/460e11e0693c.webp" aria-label="Agrandir la photo"><img src="img/photos/460e11e0693c.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/ea0c2a521c02.webp" aria-label="Agrandir la photo"><img src="img/photos/ea0c2a521c02.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="978" height="756"></button></li><li><button data-photo="img/photos/0598507b8adc.webp" aria-label="Agrandir la photo"><img src="img/photos/0598507b8adc.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/ea309606c6c8.webp" aria-label="Agrandir la photo"><img src="img/photos/ea309606c6c8.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="978" height="756"></button></li><li><button data-photo="img/photos/715c98135e6d.webp" aria-label="Agrandir la photo"><img src="img/photos/715c98135e6d.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/43d47eb896bf.webp" aria-label="Agrandir la photo"><img src="img/photos/43d47eb896bf.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/2d29a5a87303.webp" aria-label="Agrandir la photo"><img src="img/photos/2d29a5a87303.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/ca605c598e16.webp" aria-label="Agrandir la photo"><img src="img/photos/ca605c598e16.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="770"></button></li><li><button data-photo="img/photos/4347cfc97790.webp" aria-label="Agrandir la photo"><img src="img/photos/4347cfc97790.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li></ul>
+  <ul class="rang r2"><li><button data-photo="img/photos/4f542a320f8a.webp" aria-label="Agrandir la photo"><img src="img/photos/4f542a320f8a.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="528"></button></li><li><button data-photo="img/photos/f872cf5fc3f5.webp" aria-label="Agrandir la photo"><img src="img/photos/f872cf5fc3f5.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="816"></button></li><li><button data-photo="img/photos/41e297053f78.webp" aria-label="Agrandir la photo"><img src="img/photos/41e297053f78.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/68bb89ddf7d4.webp" aria-label="Agrandir la photo"><img src="img/photos/68bb89ddf7d4.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/0a246e590bb0.webp" aria-label="Agrandir la photo"><img src="img/photos/0a246e590bb0.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/90f1e3cb53fc.webp" aria-label="Agrandir la photo"><img src="img/photos/90f1e3cb53fc.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/ba6127af3507.webp" aria-label="Agrandir la photo"><img src="img/photos/ba6127af3507.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/9ff7170b17da.webp" aria-label="Agrandir la photo"><img src="img/photos/9ff7170b17da.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/7636dca5f6f5.webp" aria-label="Agrandir la photo"><img src="img/photos/7636dca5f6f5.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/6fe7f9af661d.webp" aria-label="Agrandir la photo"><img src="img/photos/6fe7f9af661d.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="960" height="720"></button></li><li><button data-photo="img/photos/56c14fd85d2a.webp" aria-label="Agrandir la photo"><img src="img/photos/56c14fd85d2a.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/9ca4514aae2b.webp" aria-label="Agrandir la photo"><img src="img/photos/9ca4514aae2b.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/8a5294bc436c.webp" aria-label="Agrandir la photo"><img src="img/photos/8a5294bc436c.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/4c4ec4ddaa1b.webp" aria-label="Agrandir la photo"><img src="img/photos/4c4ec4ddaa1b.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/e5e7bed64f65.webp" aria-label="Agrandir la photo"><img src="img/photos/e5e7bed64f65.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="960" height="720"></button></li><li><button data-photo="img/photos/0c77746f36d6.webp" aria-label="Agrandir la photo"><img src="img/photos/0c77746f36d6.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/195a6cc3d0df.webp" aria-label="Agrandir la photo"><img src="img/photos/195a6cc3d0df.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="523"></button></li><li><button data-photo="img/photos/33a8085bcf9c.webp" aria-label="Agrandir la photo"><img src="img/photos/33a8085bcf9c.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/acaa1123afee.webp" aria-label="Agrandir la photo"><img src="img/photos/acaa1123afee.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/41757fed9ee3.webp" aria-label="Agrandir la photo"><img src="img/photos/41757fed9ee3.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/509424b10b6d.webp" aria-label="Agrandir la photo"><img src="img/photos/509424b10b6d.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/152f4df9607c.webp" aria-label="Agrandir la photo"><img src="img/photos/152f4df9607c.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/40349ddbe320.webp" aria-label="Agrandir la photo"><img src="img/photos/40349ddbe320.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/71c135844cbe.webp" aria-label="Agrandir la photo"><img src="img/photos/71c135844cbe.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="800"></button></li><li><button data-photo="img/photos/bde24b8587eb.webp" aria-label="Agrandir la photo"><img src="img/photos/bde24b8587eb.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1027" height="648"></button></li><li><button data-photo="img/photos/1c01e1d3e9f3.webp" aria-label="Agrandir la photo"><img src="img/photos/1c01e1d3e9f3.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1027" height="648"></button></li><li><button data-photo="img/photos/937ae3a84ccf.webp" aria-label="Agrandir la photo"><img src="img/photos/937ae3a84ccf.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/2a78493191aa.webp" aria-label="Agrandir la photo"><img src="img/photos/2a78493191aa.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/67cdf4905648.webp" aria-label="Agrandir la photo"><img src="img/photos/67cdf4905648.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/4f542a320f8a.webp" aria-label="Agrandir la photo"><img src="img/photos/4f542a320f8a.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="528"></button></li><li><button data-photo="img/photos/f872cf5fc3f5.webp" aria-label="Agrandir la photo"><img src="img/photos/f872cf5fc3f5.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="816"></button></li><li><button data-photo="img/photos/41e297053f78.webp" aria-label="Agrandir la photo"><img src="img/photos/41e297053f78.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/68bb89ddf7d4.webp" aria-label="Agrandir la photo"><img src="img/photos/68bb89ddf7d4.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/0a246e590bb0.webp" aria-label="Agrandir la photo"><img src="img/photos/0a246e590bb0.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/90f1e3cb53fc.webp" aria-label="Agrandir la photo"><img src="img/photos/90f1e3cb53fc.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/ba6127af3507.webp" aria-label="Agrandir la photo"><img src="img/photos/ba6127af3507.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/9ff7170b17da.webp" aria-label="Agrandir la photo"><img src="img/photos/9ff7170b17da.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/7636dca5f6f5.webp" aria-label="Agrandir la photo"><img src="img/photos/7636dca5f6f5.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/6fe7f9af661d.webp" aria-label="Agrandir la photo"><img src="img/photos/6fe7f9af661d.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="960" height="720"></button></li><li><button data-photo="img/photos/56c14fd85d2a.webp" aria-label="Agrandir la photo"><img src="img/photos/56c14fd85d2a.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/9ca4514aae2b.webp" aria-label="Agrandir la photo"><img src="img/photos/9ca4514aae2b.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/8a5294bc436c.webp" aria-label="Agrandir la photo"><img src="img/photos/8a5294bc436c.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/4c4ec4ddaa1b.webp" aria-label="Agrandir la photo"><img src="img/photos/4c4ec4ddaa1b.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/e5e7bed64f65.webp" aria-label="Agrandir la photo"><img src="img/photos/e5e7bed64f65.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="960" height="720"></button></li><li><button data-photo="img/photos/0c77746f36d6.webp" aria-label="Agrandir la photo"><img src="img/photos/0c77746f36d6.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/195a6cc3d0df.webp" aria-label="Agrandir la photo"><img src="img/photos/195a6cc3d0df.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="523"></button></li><li><button data-photo="img/photos/33a8085bcf9c.webp" aria-label="Agrandir la photo"><img src="img/photos/33a8085bcf9c.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/acaa1123afee.webp" aria-label="Agrandir la photo"><img src="img/photos/acaa1123afee.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/41757fed9ee3.webp" aria-label="Agrandir la photo"><img src="img/photos/41757fed9ee3.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/509424b10b6d.webp" aria-label="Agrandir la photo"><img src="img/photos/509424b10b6d.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/152f4df9607c.webp" aria-label="Agrandir la photo"><img src="img/photos/152f4df9607c.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/40349ddbe320.webp" aria-label="Agrandir la photo"><img src="img/photos/40349ddbe320.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/71c135844cbe.webp" aria-label="Agrandir la photo"><img src="img/photos/71c135844cbe.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="800"></button></li><li><button data-photo="img/photos/bde24b8587eb.webp" aria-label="Agrandir la photo"><img src="img/photos/bde24b8587eb.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1027" height="648"></button></li><li><button data-photo="img/photos/1c01e1d3e9f3.webp" aria-label="Agrandir la photo"><img src="img/photos/1c01e1d3e9f3.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1027" height="648"></button></li><li><button data-photo="img/photos/937ae3a84ccf.webp" aria-label="Agrandir la photo"><img src="img/photos/937ae3a84ccf.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/2a78493191aa.webp" aria-label="Agrandir la photo"><img src="img/photos/2a78493191aa.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li><li><button data-photo="img/photos/67cdf4905648.webp" aria-label="Agrandir la photo"><img src="img/photos/67cdf4905648.webp" alt="Photo de séance du groupe Centristes et Territoires" loading="lazy" width="1100" height="825"></button></li></ul>
+  <p class="sous-titre" style="color:#b9c7ea">Amendements, vœux et prises de position</p>
+  <ul class="visuels" tabindex="0" aria-label="Visuels du groupe, défilement horizontal"><li><button data-photo="img/photos/be0daf574792.webp" aria-label="Agrandir le visuel"><img src="img/photos/be0daf574792.webp" alt="Visuel du groupe : amendement ou prise de position" loading="lazy"></button></li><li><button data-photo="img/photos/2c5474b0d433.webp" aria-label="Agrandir le visuel"><img src="img/photos/2c5474b0d433.webp" alt="Visuel du groupe : amendement ou prise de position" loading="lazy"></button></li><li><button data-photo="img/photos/702452317a9a.webp" aria-label="Agrandir le visuel"><img src="img/photos/702452317a9a.webp" alt="Visuel du groupe : amendement ou prise de position" loading="lazy"></button></li><li><button data-photo="img/photos/11e31622707b.webp" aria-label="Agrandir le visuel"><img src="img/photos/11e31622707b.webp" alt="Visuel du groupe : amendement ou prise de position" loading="lazy"></button></li><li><button data-photo="img/photos/f9d9e15c3f85.webp" aria-label="Agrandir le visuel"><img src="img/photos/f9d9e15c3f85.webp" alt="Visuel du groupe : amendement ou prise de position" loading="lazy"></button></li><li><button data-photo="img/photos/7cf6f5c88dbe.webp" aria-label="Agrandir le visuel"><img src="img/photos/7cf6f5c88dbe.webp" alt="Visuel du groupe : amendement ou prise de position" loading="lazy"></button></li><li><button data-photo="img/photos/4f2bbe110114.webp" aria-label="Agrandir le visuel"><img src="img/photos/4f2bbe110114.webp" alt="Visuel du groupe : amendement ou prise de position" loading="lazy"></button></li><li><button data-photo="img/photos/8f9e5dfaedf3.webp" aria-label="Agrandir le visuel"><img src="img/photos/8f9e5dfaedf3.webp" alt="Visuel du groupe : amendement ou prise de position" loading="lazy"></button></li><li><button data-photo="img/photos/c8df41474297.webp" aria-label="Agrandir le visuel"><img src="img/photos/c8df41474297.webp" alt="Visuel du groupe : amendement ou prise de position" loading="lazy"></button></li><li><button data-photo="img/photos/00a97309a6a9.webp" aria-label="Agrandir le visuel"><img src="img/photos/00a97309a6a9.webp" alt="Visuel du groupe : amendement ou prise de position" loading="lazy"></button></li><li><button data-photo="img/photos/0716d9a6cf04.webp" aria-label="Agrandir le visuel"><img src="img/photos/0716d9a6cf04.webp" alt="Visuel du groupe : amendement ou prise de position" loading="lazy"></button></li><li><button data-photo="img/photos/38e6317ba1c9.webp" aria-label="Agrandir le visuel"><img src="img/photos/38e6317ba1c9.webp" alt="Visuel du groupe : amendement ou prise de position" loading="lazy"></button></li><li><button data-photo="img/photos/6d2ce6c5da01.webp" aria-label="Agrandir le visuel"><img src="img/photos/6d2ce6c5da01.webp" alt="Visuel du groupe : amendement ou prise de position" loading="lazy"></button></li><li><button data-photo="img/photos/b5873173f67c.webp" aria-label="Agrandir le visuel"><img src="img/photos/b5873173f67c.webp" alt="Visuel du groupe : amendement ou prise de position" loading="lazy"></button></li><li><button data-photo="img/photos/6795934d3986.webp" aria-label="Agrandir le visuel"><img src="img/photos/6795934d3986.webp" alt="Visuel du groupe : amendement ou prise de position" loading="lazy"></button></li><li><button data-photo="img/photos/996837bf8f25.webp" aria-label="Agrandir le visuel"><img src="img/photos/996837bf8f25.webp" alt="Visuel du groupe : amendement ou prise de position" loading="lazy"></button></li><li><button data-photo="img/photos/98947776bca6.webp" aria-label="Agrandir le visuel"><img src="img/photos/98947776bca6.webp" alt="Visuel du groupe : amendement ou prise de position" loading="lazy"></button></li><li><button data-photo="img/photos/e1bdf478f051.webp" aria-label="Agrandir le visuel"><img src="img/photos/e1bdf478f051.webp" alt="Visuel du groupe : amendement ou prise de position" loading="lazy"></button></li><li><button data-photo="img/photos/1e430ad48b34.webp" aria-label="Agrandir le visuel"><img src="img/photos/1e430ad48b34.webp" alt="Visuel du groupe : amendement ou prise de position" loading="lazy"></button></li></ul>
+</section>
+
+<!-- 9. ACTUALITÉS -->
+<section class="actus wrap" id="actualites" aria-labelledby="t-actus" data-wix="actus">
+  <div class="wix-note"><b>Wix Studio + Blog</b>Widget « Articles récents » de l'application Blog déjà en place (3 à la une + liste en défilement horizontal) · images avec effet de scroll « Parallaxe ».</div>
+  <div class="tete">
+    <div><p class="kicker">Actualités</p><h2 id="t-actus"><span class="masque"><span>Dans nos territoires</span></span></h2></div>
     <a class="lien" href="https://www.centristes-et-territoires.fr/informations">Toutes les actualités →</a>
   </div>
   <div class="actus-grille">
-  <article class="actu">
-    <a href="https://www.centristes-et-territoires.fr/post/soleil-industriel-grand-est">
+  <article class="actu"><a href="https://www.centristes-et-territoires.fr/post/soleil-industriel-grand-est">
       <div class="actu-img"><img src="img/actu-industrie.webp" alt="" loading="lazy"></div>
-      <p class="actu-date">24 nov. 2026</p>
-      <h3>Grand Est : le soleil industriel se lève à l&#x27;Est</h3>
-      <p>Choose France a mis en avant 22 projets dans le Grand Est, pour 524 millions d&#x27;euros. Le groupe s&#x27;en réjouit et rappelle que ces annonces engagent aussi la Région.</p>
-    </a>
-  </article>
-  <article class="actu">
-    <a href="https://www.centristes-et-territoires.fr/post/séance-plénière-des-12-et-13-novembre-2026">
+      <p class="actu-date">24 nov. 2026</p><h3>Grand Est : le soleil industriel se lève à l&#x27;Est</h3><p>Choose France a mis en avant 22 projets dans le Grand Est, pour 524 millions d&#x27;euros. Le groupe s&#x27;en réjouit et rappelle que ces annonces engagent aussi la Région.</p></a></article>
+  <article class="actu"><a href="https://www.centristes-et-territoires.fr/post/séance-plénière-des-12-et-13-novembre-2026">
       <div class="actu-img"><img src="img/actu-pleniere-nov26.webp" alt="" loading="lazy"></div>
-      <p class="actu-date">18 nov. 2026</p>
-      <h3>Séance plénière des 12 et 13 novembre 2026</h3>
-      <p>Orientations budgétaires 2027, apprentissage, tarifs Fluo, eau, agriculture, numérique dans les lycées : Christophe Choserot revient en vidéo sur la séance.</p>
-    </a>
-  </article>
-  <article class="actu">
-    <a href="https://www.centristes-et-territoires.fr/post/le-mur-antibruit-de-maxéville-enfin-inauguré">
+      <p class="actu-date">18 nov. 2026</p><h3>Séance plénière des 12 et 13 novembre 2026</h3><p>Orientations budgétaires 2027, apprentissage, tarifs Fluo, eau, agriculture, numérique dans les lycées : Christophe Choserot revient en vidéo sur la séance.</p></a></article>
+  <article class="actu"><a href="https://www.centristes-et-territoires.fr/post/le-mur-antibruit-de-maxéville-enfin-inauguré">
       <div class="actu-img"><img src="img/actu-maxeville.webp" alt="" loading="lazy"></div>
-      <p class="actu-date">4 nov. 2026</p>
-      <h3>Le mur antibruit de Maxéville enfin inauguré</h3>
-      <p>Attendu depuis 50 ans, le mur antibruit a été inauguré le 22 octobre, après 12 années de mobilisation.</p>
-    </a>
-  </article>
+      <p class="actu-date">4 nov. 2026</p><h3>Le mur antibruit de Maxéville enfin inauguré</h3><p>Attendu depuis 50 ans, le mur antibruit a été inauguré le 22 octobre, après 12 années de mobilisation.</p></a></article>
   </div>
-  <div class="breves" aria-label="Autres actualités"><ul><li><a href="https://www.centristes-et-territoires.fr/informations"><img src="img/actu-thiebaut.webp" alt="" loading="lazy"><span>Vincent Thiébaut invité de « Dimanche en politique »</span></a></li><li><a href="https://www.centristes-et-territoires.fr/informations"><img src="img/actu-haye.webp" alt="" loading="lazy"><span>Ludovic Haye élu vice-président de l&#x27;OPECST</span></a></li><li><a href="https://www.centristes-et-territoires.fr/informations"><img src="img/actu-gay.webp" alt="" loading="lazy"><span>Marie-Paule Gay élue vice-présidente des maires ruraux de France</span></a></li><li><a href="https://www.centristes-et-territoires.fr/informations"><img src="img/actu-moyses.webp" alt="" loading="lazy"><span>Bienvenue à Anne-Laure Moyses dans notre groupe !</span></a></li><li><a href="https://www.centristes-et-territoires.fr/informations"><img src="img/actu-thiebaut.webp" alt="" loading="lazy"><span>Vincent Thiébaut invité de « Dimanche en politique »</span></a></li><li><a href="https://www.centristes-et-territoires.fr/informations"><img src="img/actu-haye.webp" alt="" loading="lazy"><span>Ludovic Haye élu vice-président de l&#x27;OPECST</span></a></li><li><a href="https://www.centristes-et-territoires.fr/informations"><img src="img/actu-gay.webp" alt="" loading="lazy"><span>Marie-Paule Gay élue vice-présidente des maires ruraux de France</span></a></li><li><a href="https://www.centristes-et-territoires.fr/informations"><img src="img/actu-moyses.webp" alt="" loading="lazy"><span>Bienvenue à Anne-Laure Moyses dans notre groupe !</span></a></li></ul></div>
+  <ul class="autres" tabindex="0" aria-label="Autres actualités, défilement horizontal"><li><a href="https://www.centristes-et-territoires.fr/informations"><img src="img/actus/d6ded8d564c4.webp" alt="" loading="lazy"><span>Vincent Thiébaut invité de « Dimanche en politique »</span></a></li><li><a href="https://www.centristes-et-territoires.fr/informations"><img src="img/actus/c9b1ccdde3b1.webp" alt="" loading="lazy"><span>Ludovic Haye élu vice-président de l&#x27;OPECST</span></a></li><li><a href="https://www.centristes-et-territoires.fr/informations"><img src="img/actus/a20410ca0db9.webp" alt="" loading="lazy"><span>Marie-Paule Gay élue vice-présidente des maires ruraux de France</span></a></li><li><a href="https://www.centristes-et-territoires.fr/informations"><img src="img/actus/0598507b8adc.webp" alt="" loading="lazy"><span>Commission permanente du 16 octobre 2026</span></a></li><li><a href="https://www.centristes-et-territoires.fr/informations"><img src="img/actus/aa66578d0655.webp" alt="" loading="lazy"><span>Séance plénière du 15 octobre 2026</span></a></li><li><a href="https://www.centristes-et-territoires.fr/informations"><img src="img/actus/f72053424e47.webp" alt="" loading="lazy"><span>Ludovic Haye réélu sénateur du Haut-Rhin</span></a></li><li><a href="https://www.centristes-et-territoires.fr/informations"><img src="img/actus/0598507b8adc.webp" alt="" loading="lazy"><span>Commission permanente du 25 septembre 2026</span></a></li><li><a href="https://www.centristes-et-territoires.fr/informations"><img src="img/actus/a6cbdbcdac8b.webp" alt="" loading="lazy"><span>Retour sur notre mandat pour la force de nos territoires !</span></a></li><li><a href="https://www.centristes-et-territoires.fr/informations"><img src="img/actus/2bd2b0b1b503.webp" alt="" loading="lazy"><span>Commission permanente du 26 juin 2026</span></a></li><li><a href="https://www.centristes-et-territoires.fr/informations"><img src="img/actus/aa66578d0655.webp" alt="" loading="lazy"><span>Séance plénière du 25 juin 2026</span></a></li><li><a href="https://www.centristes-et-territoires.fr/informations"><img src="img/actus/099ee1c78114.webp" alt="" loading="lazy"><span>Renouveau Industriel du Grand Est : « Résister avant d’accélérer »</span></a></li><li><a href="https://www.centristes-et-territoires.fr/informations"><img src="img/actus/1e72d1a685c3.webp" alt="" loading="lazy"><span>Bienvenue à Anne-Laure Moyses dans notre groupe!</span></a></li><li><a href="https://www.centristes-et-territoires.fr/informations"><img src="img/actus/ea0c2a521c02.webp" alt="" loading="lazy"><span>Séance plénière du 10 avril 2026</span></a></li><li><a href="https://www.centristes-et-territoires.fr/informations"><img src="img/actus/a07979e6f943.webp" alt="" loading="lazy"><span>De belles victoires dans nos territoires</span></a></li><li><a href="https://www.centristes-et-territoires.fr/informations"><img src="img/actus/30901b6a4d30.webp" alt="" loading="lazy"><span>Félicitations à nos Maires réélus!</span></a></li><li><a href="https://www.centristes-et-territoires.fr/informations"><img src="img/actus/470f19be3273.webp" alt="" loading="lazy"><span>Commission permanente du 30 janvier 2026</span></a></li><li><a href="https://www.centristes-et-territoires.fr/informations"><img src="img/actus/67cdf4905648.webp" alt="" loading="lazy"><span>Séance plénière consacrée à la décentralisation</span></a></li></ul>
 </section>
 
-<!-- 9. CONTRIBUTIONS -->
-<section class="contribs wrap" id="contributions" aria-labelledby="t-contrib" data-wix="Chaque carte est un conteneur « sticky » (décalage haut croissant) : elles s'empilent au scroll. Bouton relié au PDF (Gestionnaire de médias).">
-  <div class="wix-note"><b>Wix Studio</b>5 conteneurs « sticky » avec un décalage haut croissant (96, 110, 124 px…) → effet de cartes empilées · bouton lié au PDF.</div>
-  <div class="tete-section">
-    <div><p class="kicker">Nos contributions</p><h2 id="t-contrib">Des propositions écrites</h2></div>
+<!-- 10. CONTRIBUTIONS -->
+<section class="contribs wrap" id="contributions" aria-labelledby="t-contrib" data-wix="contributions">
+  <div class="wix-note"><b>Wix Studio</b>5 conteneurs « sticky » avec un décalage haut croissant (96, 110, 124 px…) : les cartes s'empilent au scroll. Carte recouverte : effet « Rétrécir ». Bouton relié au PDF.</div>
+  <div class="tete">
+    <div><p class="kicker">Nos contributions</p><h2 id="t-contrib"><span class="masque"><span>Des propositions</span></span><span class="masque"><span>écrites</span></span></h2></div>
     <p>Les documents remis au Président de Région et défendus en séance plénière.</p>
   </div>
   
-  <article class="contrib" style="--i:0">
-    <div class="contrib-in">
+  <article class="contrib" style="--i:0"><div class="contrib-in">
       <img src="img/contrib-bilan.webp" alt="" loading="lazy">
-      <div>
-        <p class="kicker">Contribution 01</p>
-        <h3>Retour sur notre mandat pour la force de nos territoires</h3>
-        <p>Les propositions portées, les réalités des territoires défendues et les projets accompagnés au Conseil régional : notre bilan de mandat.</p>
-        <a class="bouton" href="https://www.centristes-et-territoires.fr/_files/ugd/6c8337_62e4d1ca2b23452cb04484bdf0172593.pdf">Découvrir la contribution</a>
-      </div>
-    </div>
-  </article>
-  <article class="contrib" style="--i:1">
-    <div class="contrib-in">
+      <div><p class="kicker">Contribution 01</p><h3>Retour sur notre mandat pour la force de nos territoires</h3><p>Les propositions portées, les réalités des territoires défendues et les projets accompagnés au Conseil régional : notre bilan de mandat.</p>
+        <a class="bouton" href="https://www.centristes-et-territoires.fr/_files/ugd/6c8337_62e4d1ca2b23452cb04484bdf0172593.pdf">Découvrir la contribution</a></div></div></article>
+  <article class="contrib" style="--i:1"><div class="contrib-in">
       <img src="img/contrib-industrie.webp" alt="" loading="lazy">
-      <div>
-        <p class="kicker">Contribution 02</p>
-        <h3>Renouveau industriel du Grand Est : « Résister avant d&#x27;accélérer »</h3>
-        <p>Contribution remise au Président de Région et présentée en séance plénière le 11 juin 2026, dans le débat sur le Pacte pour l&#x27;industrie.</p>
-        <a class="bouton" href="https://www.centristes-et-territoires.fr/_files/ugd/6c8337_85449b8a8f7b409991acf17200e0855d.pdf">Découvrir la contribution</a>
-      </div>
-    </div>
-  </article>
-  <article class="contrib" style="--i:2">
-    <div class="contrib-in">
+      <div><p class="kicker">Contribution 02</p><h3>Renouveau industriel du Grand Est : « Résister avant d&#x27;accélérer »</h3><p>Contribution remise au Président de Région et présentée en séance plénière le 11 juin 2026, dans le débat sur le Pacte pour l&#x27;industrie.</p>
+        <a class="bouton" href="https://www.centristes-et-territoires.fr/_files/ugd/6c8337_85449b8a8f7b409991acf17200e0855d.pdf">Découvrir la contribution</a></div></div></article>
+  <article class="contrib" style="--i:2"><div class="contrib-in">
       <img src="img/contrib-decentralisation.webp" alt="" loading="lazy">
-      <div>
-        <p class="kicker">Contribution 03</p>
-        <h3>« Plus que des compétences transférées, des responsabilités ! »</h3>
-        <p>Contribution présentée en séance plénière du 30 janvier 2026, dans le débat sur le nouvel acte de décentralisation.</p>
-        <a class="bouton" href="https://www.centristes-et-territoires.fr/_files/ugd/6c8337_8c5b06cccde6434096a966193bf0054b.pdf">Découvrir la contribution</a>
-      </div>
-    </div>
-  </article>
-  <article class="contrib" style="--i:3">
-    <div class="contrib-in">
+      <div><p class="kicker">Contribution 03</p><h3>« Plus que des compétences transférées, des responsabilités ! »</h3><p>Contribution présentée en séance plénière du 30 janvier 2026, dans le débat sur le nouvel acte de décentralisation.</p>
+        <a class="bouton" href="https://www.centristes-et-territoires.fr/_files/ugd/6c8337_8c5b06cccde6434096a966193bf0054b.pdf">Découvrir la contribution</a></div></div></article>
+  <article class="contrib" style="--i:3"><div class="contrib-in">
       <img src="img/contrib-ruralites.webp" alt="" loading="lazy">
-      <div>
-        <p class="kicker">Contribution 04</p>
-        <h3>Pacte des ruralités</h3>
-        <p>Notre contribution au Pacte adopté à Verdun le 5 avril 2024 : 7 amendements déposés, 5 adoptés par l&#x27;assemblée régionale.</p>
-        <a class="bouton" href="https://www.centristes-et-territoires.fr/_files/ugd/6c8337_cc88b8e271254c93b71f51e8df2bfbac.pdf">Découvrir la contribution</a>
-      </div>
-    </div>
-  </article>
-  <article class="contrib" style="--i:4">
-    <div class="contrib-in">
+      <div><p class="kicker">Contribution 04</p><h3>Pacte des ruralités</h3><p>Notre contribution au Pacte adopté à Verdun le 5 avril 2024 : 7 amendements déposés, 5 adoptés par l&#x27;assemblée régionale.</p>
+        <a class="bouton" href="https://www.centristes-et-territoires.fr/_files/ugd/6c8337_cc88b8e271254c93b71f51e8df2bfbac.pdf">Découvrir la contribution</a></div></div></article>
+  <article class="contrib" style="--i:4"><div class="contrib-in">
       <img src="img/contrib-schemas.webp" alt="" loading="lazy">
-      <div>
-        <p class="kicker">Contribution 05</p>
-        <h3>Révision des schémas régionaux</h3>
-        <p>Mettre en cohérence les 7 schémas stratégiques révisés en 2023 pour fixer un cap et préparer les défis à venir.</p>
-        <a class="bouton" href="https://www.centristes-et-territoires.fr/contributions">Découvrir la contribution</a>
-      </div>
-    </div>
-  </article>
+      <div><p class="kicker">Contribution 05</p><h3>Révision des schémas régionaux</h3><p>Mettre en cohérence les 7 schémas stratégiques révisés en 2023 pour fixer un cap et préparer les défis à venir.</p>
+        <a class="bouton" href="https://www.centristes-et-territoires.fr/contributions">Découvrir la contribution</a></div></div></article>
 </section>
 
-<!-- 10. AGENDA -->
-<section class="agenda wrap" aria-labelledby="t-agenda" data-wix="Trois colonnes. Ligne jaune : animation de scroll « Révéler » de gauche à droite.">
-  <div class="wix-note"><b>Wix Studio</b>3 colonnes de texte · ligne jaune avec animation de scroll « Révéler » (gauche → droite).</div>
-  <div class="tete-section"><div><p class="kicker" style="color:var(--jaune)">Agenda</p><h2 id="t-agenda">Prochains rendez-vous</h2></div></div>
+<!-- 11. PRESSE -->
+<section class="presse" id="presse" aria-labelledby="t-presse" data-wix="presse">
+  <div class="wix-note"><b>Wix Studio</b>Galerie « Bande » des communiqués (images déjà en ligne), chaque visuel légèrement pivoté · effet de scroll « Panoramique » · clic : plein écran.</div>
+  <div class="wrap tete">
+    <div><p class="kicker">Presse</p><h2 id="t-presse"><span class="masque"><span>Communiqués</span></span></h2></div>
+    <a class="lien" href="https://www.centristes-et-territoires.fr/presse">La page presse →</a>
+  </div>
+  <ul class="eventail"><li style="--r:2deg"><button data-photo="img/presse/14e612678b68.webp" aria-label="Lire le communiqué"><img src="img/presse/14e612678b68.webp" alt="Communiqué de presse du groupe" loading="lazy"></button></li><li style="--r:-3deg"><button data-photo="img/presse/2a15203a875c.webp" aria-label="Lire le communiqué"><img src="img/presse/2a15203a875c.webp" alt="Communiqué de presse du groupe" loading="lazy"></button></li><li style="--r:4deg"><button data-photo="img/presse/4b4307a1baab.webp" aria-label="Lire le communiqué"><img src="img/presse/4b4307a1baab.webp" alt="Communiqué de presse du groupe" loading="lazy"></button></li><li style="--r:-2deg"><button data-photo="img/presse/5166d00258ac.webp" aria-label="Lire le communiqué"><img src="img/presse/5166d00258ac.webp" alt="Communiqué de presse du groupe" loading="lazy"></button></li><li style="--r:3deg"><button data-photo="img/presse/873d478222f7.webp" aria-label="Lire le communiqué"><img src="img/presse/873d478222f7.webp" alt="Communiqué de presse du groupe" loading="lazy"></button></li><li style="--r:-4deg"><button data-photo="img/presse/4bb758248726.webp" aria-label="Lire le communiqué"><img src="img/presse/4bb758248726.webp" alt="Communiqué de presse du groupe" loading="lazy"></button></li><li style="--r:2deg"><button data-photo="img/presse/931bff79c27e.webp" aria-label="Lire le communiqué"><img src="img/presse/931bff79c27e.webp" alt="Communiqué de presse du groupe" loading="lazy"></button></li><li style="--r:-3deg"><button data-photo="img/presse/b3e348364102.webp" aria-label="Lire le communiqué"><img src="img/presse/b3e348364102.webp" alt="Communiqué de presse du groupe" loading="lazy"></button></li><li style="--r:4deg"><button data-photo="img/presse/6d0bee35d57f.webp" aria-label="Lire le communiqué"><img src="img/presse/6d0bee35d57f.webp" alt="Communiqué de presse du groupe" loading="lazy"></button></li><li style="--r:-2deg"><button data-photo="img/presse/6aed65e8bd8b.webp" aria-label="Lire le communiqué"><img src="img/presse/6aed65e8bd8b.webp" alt="Communiqué de presse du groupe" loading="lazy"></button></li><li style="--r:3deg"><button data-photo="img/presse/41f16f65b612.webp" aria-label="Lire le communiqué"><img src="img/presse/41f16f65b612.webp" alt="Communiqué de presse du groupe" loading="lazy"></button></li><li style="--r:-4deg"><button data-photo="img/presse/4eaa50003781.webp" aria-label="Lire le communiqué"><img src="img/presse/4eaa50003781.webp" alt="Communiqué de presse du groupe" loading="lazy"></button></li><li style="--r:2deg"><button data-photo="img/presse/db6a90517ad7.webp" aria-label="Lire le communiqué"><img src="img/presse/db6a90517ad7.webp" alt="Communiqué de presse du groupe" loading="lazy"></button></li><li style="--r:-3deg"><button data-photo="img/presse/d92b20690b74.webp" aria-label="Lire le communiqué"><img src="img/presse/d92b20690b74.webp" alt="Communiqué de presse du groupe" loading="lazy"></button></li></ul>
+  <p class="sous-titre">Motions et vœux déposés</p>
+  <ul class="docs" tabindex="0" aria-label="Motions et vœux, défilement horizontal"><li><button data-photo="img/docs/e0e36ee9fff3.webp" aria-label="Lire le document"><img src="img/docs/e0e36ee9fff3.webp" alt="Motion ou vœu déposé par le groupe" loading="lazy"></button></li><li><button data-photo="img/docs/4fe53dc69fd0.webp" aria-label="Lire le document"><img src="img/docs/4fe53dc69fd0.webp" alt="Motion ou vœu déposé par le groupe" loading="lazy"></button></li><li><button data-photo="img/docs/38dc29f5251f.webp" aria-label="Lire le document"><img src="img/docs/38dc29f5251f.webp" alt="Motion ou vœu déposé par le groupe" loading="lazy"></button></li><li><button data-photo="img/docs/8fc5e8aab308.webp" aria-label="Lire le document"><img src="img/docs/8fc5e8aab308.webp" alt="Motion ou vœu déposé par le groupe" loading="lazy"></button></li><li><button data-photo="img/docs/0d3291deed93.webp" aria-label="Lire le document"><img src="img/docs/0d3291deed93.webp" alt="Motion ou vœu déposé par le groupe" loading="lazy"></button></li><li><button data-photo="img/docs/522531e5296d.webp" aria-label="Lire le document"><img src="img/docs/522531e5296d.webp" alt="Motion ou vœu déposé par le groupe" loading="lazy"></button></li><li><button data-photo="img/docs/ab2751e7e1e3.webp" aria-label="Lire le document"><img src="img/docs/ab2751e7e1e3.webp" alt="Motion ou vœu déposé par le groupe" loading="lazy"></button></li><li><button data-photo="img/docs/16a9d4ecdeb0.webp" aria-label="Lire le document"><img src="img/docs/16a9d4ecdeb0.webp" alt="Motion ou vœu déposé par le groupe" loading="lazy"></button></li><li><button data-photo="img/docs/4d09c02207c3.webp" aria-label="Lire le document"><img src="img/docs/4d09c02207c3.webp" alt="Motion ou vœu déposé par le groupe" loading="lazy"></button></li><li><button data-photo="img/docs/0ec09bdcb371.webp" aria-label="Lire le document"><img src="img/docs/0ec09bdcb371.webp" alt="Motion ou vœu déposé par le groupe" loading="lazy"></button></li><li><button data-photo="img/docs/81e4c4d3d50d.webp" aria-label="Lire le document"><img src="img/docs/81e4c4d3d50d.webp" alt="Motion ou vœu déposé par le groupe" loading="lazy"></button></li><li><button data-photo="img/docs/d4d36d34740f.webp" aria-label="Lire le document"><img src="img/docs/d4d36d34740f.webp" alt="Motion ou vœu déposé par le groupe" loading="lazy"></button></li><li><button data-photo="img/docs/e339d5e23222.webp" aria-label="Lire le document"><img src="img/docs/e339d5e23222.webp" alt="Motion ou vœu déposé par le groupe" loading="lazy"></button></li><li><button data-photo="img/docs/c0729449913f.webp" aria-label="Lire le document"><img src="img/docs/c0729449913f.webp" alt="Motion ou vœu déposé par le groupe" loading="lazy"></button></li><li><button data-photo="img/docs/9118313af3c1.webp" aria-label="Lire le document"><img src="img/docs/9118313af3c1.webp" alt="Motion ou vœu déposé par le groupe" loading="lazy"></button></li><li><button data-photo="img/photos/8bfbc8e13c09.webp" aria-label="Lire le document"><img src="img/photos/8bfbc8e13c09.webp" alt="Motion ou vœu déposé par le groupe" loading="lazy"></button></li></ul>
+</section>
+
+<!-- 12. AGENDA -->
+<section class="agenda wrap sombre" aria-labelledby="t-agenda" data-wix="agenda">
+  <div class="wix-note"><b>Wix Studio</b>3 colonnes de texte · ligne jaune avec effet de scroll « Révéler » de gauche à droite.</div>
+  <div class="tete"><div><p class="kicker">Agenda</p><h2 id="t-agenda"><span class="masque"><span>Prochains rendez-vous</span></span></h2></div></div>
   <ol>
     <li><b>7 &amp; 8</b><span>Décembre</span><p>Commissions thématiques</p></li>
     <li><b>17 &amp; 18</b><span>Décembre</span><p>Séance plénière</p></li>
@@ -847,11 +567,11 @@ body.wix-on .wix-note b{display:block;font-size:12px;letter-spacing:.1em;text-tr
   </ol>
 </section>
 
-<!-- 11. LETTRE -->
-<section class="lettre wrap" aria-labelledby="t-lettre" data-wix="Conteneur 2 colonnes. Bouton relié au PDF de la lettre (Gestionnaire de médias).">
-  <div class="wix-note"><b>Wix Studio</b>Conteneur 2 colonnes · image · bouton vers le PDF de la lettre du mois.</div>
+<!-- 13. LETTRE -->
+<section class="lettre wrap" aria-labelledby="t-lettre" data-wix="lettre">
+  <div class="wix-note"><b>Wix Studio</b>Conteneur 2 colonnes · image avec effet de scroll « Zoom » · bouton vers le PDF de la lettre du mois.</div>
   <div class="lettre-carte rev">
-    <img src="img/lettre.webp" alt="Bandeau de la lettre d'information Centristes et Territoires" loading="lazy">
+    <div><img src="img/lettre.webp" alt="Bandeau de la lettre d'information Centristes et Territoires" loading="lazy"></div>
     <div>
       <p class="kicker">Lettre d'information</p>
       <h2 id="t-lettre">Décembre 2026</h2>
@@ -862,13 +582,14 @@ body.wix-on .wix-note b{display:block;font-size:12px;letter-spacing:.1em;text-tr
 </section>
 </main>
 
-<!-- 12. CONTACT -->
-<footer class="contact wrap" id="contact" aria-labelledby="t-contact" data-wix="Formulaire Wix Forms (Nom, E-mail, Message) déjà présent sur la page Contact. Pied de page global.">
-  <div class="wix-note"><b>Wix Studio</b>Formulaire « Wix Forms » existant · icônes réseaux sociaux · pied de page global (mentions légales).</div>
+<!-- 14. CONTACT -->
+<footer class="contact wrap sombre" id="contact" aria-labelledby="t-contact" data-wix="contact">
+  <div class="wix-note"><b>Wix Studio</b>Formulaire « Wix Forms » existant · grand « &amp; » décoratif avec effet de scroll « Rotation » · pied de page global.</div>
+  <span class="contact-amp" aria-hidden="true">&amp;</span>
   <div class="contact-grille">
     <div>
-      <p class="kicker" style="color:var(--jaune)">Contact</p>
-      <h2 id="t-contact">Une question ?<br>Écrivez-nous.</h2>
+      <p class="kicker">Contact</p>
+      <h2 id="t-contact"><span class="masque"><span>Une question ?</span></span><span class="masque"><span>Écrivez-nous.</span></span></h2>
       <p style="margin:18px 0 10px;color:#c9d6f5">Par e-mail :</p>
       <a class="mail" href="mailto:centristes.territoiresGE@gmail.com">centristes.territoiresGE@gmail.com</a>
       <div class="reseaux">
@@ -876,113 +597,50 @@ body.wix-on .wix-note b{display:block;font-size:12px;letter-spacing:.1em;text-tr
         <a href="https://twitter.com/Elus_ForceTerri">X (Twitter)</a>
       </div>
     </div>
-    <form onsubmit="event.preventDefault();this.querySelector('.bouton').textContent='Formulaire de démonstration'">
-      <label>Nom<input name="nom" autocomplete="name" required></label>
-      <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
-      <label>Message<textarea name="message" required></textarea></label>
+    <form id="formulaire">
+      <label>Nom<input id="c-nom" name="nom" autocomplete="name" required></label>
+      <label>E-mail<input id="c-email" name="email" type="email" autocomplete="email" required></label>
+      <label>Message<textarea id="c-message" name="message" required></textarea></label>
       <button class="bouton" type="submit">Envoyer</button>
+      <p id="c-retour" role="status"></p>
     </form>
   </div>
   <div class="pied">
-    <span>© 2026 Centristes &amp; Territoires · Groupe de la Région Grand Est</span>
+    <span>© 2026 Centristes &amp; Territoires · Groupe de la Région Grand Est · maquette de travail</span>
     <span><a href="https://www.centristes-et-territoires.fr/mentions-l%C3%A9gales">Mentions légales</a><a href="#accueil">Haut de page ↑</a></span>
   </div>
 </footer>
 
+<!-- Fenêtres -->
+<dialog class="fiche" id="fiche" aria-labelledby="fiche-nom">
+  <button class="fermer" aria-label="Fermer">×</button>
+  <div class="fiche-in">
+    <div class="fiche-photo"><img alt=""></div>
+    <div class="fiche-txt">
+      <p class="kicker fiche-role"></p>
+      <h3 id="fiche-nom"></h3>
+      <p class="terr"></p>
+      <p class="com"></p>
+      <div class="fiche-bio"></div>
+      <div class="fiche-actions"><button class="bouton fiche-vids"></button><a class="lien fiche-lien" href="#">Voir la page de l'élu</a></div>
+    </div>
+  </div>
+</dialog>
+<dialog id="lecteur" aria-labelledby="lec-titre">
+  <button class="fermer" aria-label="Fermer">×</button>
+  <div class="lecteur-media"></div>
+  <div class="lecteur-txt"><p class="kicker" id="lec-sur"></p><h3 id="lec-titre"></h3><p id="lec-txt"></p></div>
+</dialog>
+<dialog id="visionneuse" aria-label="Photo agrandie"><button class="fermer" aria-label="Fermer">×</button><img alt=""></dialog>
+
 <button class="wix-toggle" aria-pressed="false">Voir les équivalences Wix</button>
 
-<script>window.ELUS={"christophe-choserot": {"nom": "Christophe Choserot", "role": "Président du groupe", "territoire": "Maxéville · Meurthe-et-Moselle", "commissions": "Développement économique · Enseignement supérieur, Recherche et Innovation", "bio": ["Christophe Choserot est Maire de Maxéville, ville de 10 000 habitants en Meurthe-et-Moselle. Il a été réélu maire en 2026.", "Il est Vice-Président de la Métropole du Grand Nancy en charge de la Recherche, de l'Innovation, de l'industrialisation, du numérique et de l'intelligence artificielle et conseiller délégué du Sillon Lorrain en charge de l'Innovation et de la Recherche.", "Conseiller Régional depuis 2010, Christophe Choserot préside notre groupe régional « Centristes et Territoires ».", "Professeur agrégé à la faculté de médecine de Nancy, il s’est toujours investi dans les champs de l’économie, de l’innovation, de la recherche et de l’enseignement supérieur. Il est par ailleurs président de Grand Nancy Innovation (Agence d'Innovation du Sud Meurthe-et-Moselle) et d'Artem Nancy (consortium de Mines Nancy, ICN Business School et l'Ecole Nationale d'Art et de Design).", "On peut relever son engagement pour l'accélération de l'innovation dans les PME, la mise en place de politique de relance et de ré industrialisation du territoire ou sa participation active à la création de l'Université de Lorraine.", "En tant que Conseiller Régional Grand Est, il continue de s'investir sur ces thématiques en siégeant dans les commissions Développement économique et Enseignement supérieur, Recherche et Innovation et fait de sa connaissance du territoire une force pour travailler au service de la démocratie de proximité."], "photo": "img/elus/christophe-choserot.webp", "lien": "https://www.centristes-et-territoires.fr/christophe-choserot"}, "aina-kuric": {"nom": "Aina Kuric", "role": "Conseillère régionale", "territoire": "Reims · Marne", "commissions": "Tourisme", "bio": ["Passionnée de Champagne et de gastronomie, Aina Kuric s’installe à Reims et devient cheffe d’entreprise de l’œnotourisme. Elle œuvre alors au quotidien pour promouvoir le territoire marnais et faire découvrir le Champagne et la Champagne à une clientèle venue du monde entier", "En juin 2017, elle est élue Députée de la 2ème circonscription de la Marne, membre de la commission des affaires étrangères à l’Assemblée Nationale. Le rayonnement de notre territoire et de celles et ceux qui le composent est pour elle une action du quotidien.", "Aina Kuric est engagée pour que les politiques publiques, nationales et locales, s’inscrivent systématiquement dans une démarche de développement durable.", "Conseillère Régionale, elle prône la mise en œuvre de politiques au plus près des réalités et des besoins des territoires afin d’impulser leurs projets et mutualiser leurs énergies.", "Aina Kuric est engagée au sein de la commission Tourisme du Conseil Régional."], "photo": "img/elus/aina-kuric.webp", "lien": "https://www.centristes-et-territoires.fr/aina-kuric"}, "anne-laure-moyses": {"nom": "Anne-Laure Moyses", "role": "Conseillère régionale", "territoire": "Haut-Rhin", "commissions": "Agriculture · Santé, solidarité, citoyenneté", "bio": ["Ingénieure en agriculture de formation, elle œuvre au quotidien dans les domaines de la recherche, du développement et de l’innovation au service des agriculteurs et de la souveraineté alimentaire, après un passage dans l’enseignement professionnel agricole.", "Engagée depuis près de dix ans au sein du syndicat des Jeunes Agriculteurs du Haut-Rhin, elle s’investit pour la formation professionnelle agricole, la préservation du foncier, l’éveil des enfants à l’agriculture et l’alimentation ainsi que l’accès à l’emploi pour les personnes en situation de handicap.", "En tant qu’élue au conseil régional du Grand-Est, elle souhaite contribuer à des politiques publiques qui répondent au plus près aux besoins concrets des concitoyens.", "Anne-Laure Moyses siège dans les commissions Agriculture et Santé, solidarité, citoyenneté du Conseil régional."], "photo": "img/elus/anne-laure-moyses.webp", "lien": "https://www.centristes-et-territoires.fr/annelaure-moyses"}, "armand-marx": {"nom": "Armand Marx", "role": "Conseiller régional", "territoire": "Haguenau · Bas-Rhin", "commissions": "Territoires · Transports, déplacements et infrastructures", "bio": ["Armand Marx est conseiller municipal de Haguenau et conseiller communautaire de la Communauté d’agglomération de Haguenau.", "Avocat de profession, ancien Bâtonnier de l’ordre de Strasbourg et membre du Bureau de la Conférence des Bâtonniers de France, Armand Marx a également été membre de la Ligue d’Alsace de Football.", "Son expérience d’élu local et son engagement en faveur de l’environnement viennent enrichir notre groupe dont la proximité et le respect des territoires représentent le moteur et la méthode d’action.", "Armand Marx siège au sein des commissions Territoires et Transports, déplacements et infrastructures du Conseil Régional."], "photo": "img/elus/armand-marx.webp", "lien": "https://www.centristes-et-territoires.fr/armand-marx"}, "didier-pettermann": {"nom": "Didier Pettermann", "role": "Conseiller régional", "territoire": "Dambach-la-Ville · Bas-Rhin", "commissions": "Commission permanente · Transports, déplacements et infrastructures · Agriculture, viticulture et forêt", "bio": ["Vigneron de pères en fils, Didier Pettermann est le descendant d’une longue tradition viticole. Ayant repris l’entreprise familiale, il fait partager sa passion de la vigne et du terroir en élaborant des vins dans le respect de la vigne et de la terre.", "Il a présidé le syndicat viticole de Dambach-la-Ville, sa commune, avant de devenir Vice-Président de l’Association des Viticulteurs d’Alsace en 2012. Il s’investit la même année comme administrateur de la Confédération Nationale des producteurs de vins et eaux de vie de vin AOC (CNAOC), et dans la foulée à l’Assemblée Européenne des Régions Viticoles (AREV) et au conseil spécialisé vin de FranceAgriMer.", "En 2015, il intègre le Conseil Interprofessionnel des Vins d’Alsace (Civa), qui représente 3 800 entreprises viticoles alsaciennes, 15 000 emplois directs et 21 000 saisonniers, et qu’il préside à partir de 2016. En 2017, il devient Vice-Président du Comité Régional de l’INAO (Institut National de l’Origine et de la Qualité), assurant la reconnaissance et la protection des signes officiels d'identification de la qualité et de l'origine (SIQO) des produits agricoles, agroalimentaires et forestiers. En 2026, il est élu Président du Conseil Interprofessionnel des Vins d'Alsace (CIVA) fonction qu'il occupait de 2016 à 2021.", "Vice-Président de la Chambre d’agriculture de 2013 à 2019, Didier Pettermann a été co-rapporteur de la loi EGalim pour l’équilibre des relations commerciales dans le secteur agricole et une alimentation saine et durable , définitivement votée le 2 octobre 2018 à l'Assemblée nationale, et promulguée le 1er novembre 2018.", "Conseiller Régional siégeant à la commission permanente et dans les commissions Transports, déplacements et infrastructures et Agriculture, viticulture et forêt, Didier Pettermann veut faire de son engagement d’élu de proximité pour le centre Alsace une priorité."], "photo": "img/elus/didier-pettermann.webp", "lien": "https://www.centristes-et-territoires.fr/didier-pettermann"}, "georges-schuler": {"nom": "Georges Schuler", "role": "Conseiller régional", "territoire": "Reichstett · Bas-Rhin", "commissions": "Tourisme · Sport, Jeunesse", "bio": ["Réélu maire de Reichstett en 2026, Conseiller de l’Eurométropole de Strasbourg, Georges Schuler attache une importance forte à la notion d’engagement et à la proximité.", "Ce sens de l’engagement a accompagné sa vie professionnelle avant son « entrée » en politique. Il a servi la Nation, intégré à l’Education Nationale, le monde associatif, et c’est tout naturellement, qu’il a souhaité s’impliquer dans la vie de sa commune dont il est Maire depuis 2008.", "Elu de terrain, Georges Schuler est très attaché à la territorialisation des politiques publiques pour répondre aux attentes des citoyens et consolider la proximité.", "Conseiller Régional, Georges Schuler est investi dans les commissions Tourisme et Sport, Jeunesse.  Le sport notamment, est une école de la vie qu’il connait bien et qui doit selon lui être encouragée par un soutien aux sportifs, aux clubs et aux bénévoles."], "photo": "img/elus/georges-schuler.webp", "lien": "https://www.centristes-et-territoires.fr/georges-schuler"}, "isabelle-rauch": {"nom": "Isabelle Rauch", "role": "Conseillère régionale", "territoire": "Moselle", "commissions": "Formation professionnelle", "bio": ["Isabelle Rauch est députée de la Moselle depuis 2017. Elle a été Présidente de la commission des affaires culturelles et de l'éducation de l’Assemblée Nationale entre 2022 et 2024. De 2017 à 2022, elle a été rapporteure pour avis du budget consacré à l'égalité femmes-hommes et a siégé au sein de la délégation aux droits des femmes et à l'égalité des chances entre les hommes et les femmes pendant cinq ans.", "Adjointe au Maire de Thionville de 2008 à 2014 en charge de l’éducation, elle s’est particulièrement investie en matière de rénovation des écoles , de mise en place des temps périscolaires, d’accueil du handicap et de relations avec les associations et fédérations de parents d'élèves.", "Dans la même période, elle a présidé l’Office du Tourisme de Thionville où elle a notamment impulsé la création de la Boutique en Platt. Le professionnalisme de l’Office du Tourisme a été reconnu officiellement en devenant le premier établissement en Moselle à obtenir la qualification en catégorie I.", "Conseillère départementale du canton de Thionville-Est à partir de 2008, elle est réélue, en 2015, conseillère départementale du canton de Metzervisse. Elle a occupé, de 2015 à 2017, la fonction de vice-présidente du Conseil départemental déléguée au tourisme.", "Isabelle Rauch est engagée au sein de la commission Formation professionnelle du Conseil Régional."], "photo": "img/elus/isabelle-rauch.webp", "lien": "https://www.centristes-et-territoires.fr/isabelle-rauch"}, "jill-koppe-ritzenthaler": {"nom": "Jill Köppe-Ritzenthaler", "role": "Conseillère régionale", "territoire": "Kunheim · Haut-Rhin", "commissions": "Lycées-éducation · Culture et Mémoire", "bio": ["Jill Köppe-Ritzenthaler est née en Allemagne. Elle a grandi à Neukirchen-Vluyn, ville minière près de Düsseldorf, à proximité des Pays-Bas et de la Belgique. Elle se forme à la communication à Münster, y rencontre son mari, Alsacien, avec qui, dans les années 2000, elle s’installe à Colmar, puis à Kunheim", "Engagée, elle s’investit dans des associations locales, puis à l’école du village. De 2011 à 2014 elle préside l’Association Intercommunale des rencontres et de loisirs du Ried, organisatrice d’accueils de loisirs pour 4 communes regroupées. Elle rejoint l’équipe municipale en 2008 et devient adjointe au Maire en 2014.", "Elue Maire de la commune en 2020, elle est réélue en 2026.  Elle est également Vice-Présidente de la Communauté de communes Alsace Rhin Brisach déléguée à la Coopération transfrontalière, au Tourisme et aux Mobilités.", "Jill Köppe-Ritzenthaler travaille en Allemagne et a les valeurs européennes chevillées au corps.", "Centriste, elle est très attachée à l’écologie qui, pour elle, ne s’oppose pas à l’économie. Les mobilités actives, notamment à vélo, lui tiennent à cœur.", "Conseillère régionale, Jill Köppe-Ritzenthaler est investie dans les commissions Lycées-éducation et Culture et Mémoire."], "photo": "img/elus/jill-koppe-ritzenthaler.webp", "lien": "https://www.centristes-et-territoires.fr/jill-köppe-ritzenthaler"}, "justin-vogel": {"nom": "Justin Vogel", "role": "Conseiller régional", "territoire": "Truchtersheim · Bas-Rhin", "commissions": "Finances · Culture et Mémoire", "bio": ["Réélu Maire de Truchtersheim en 2026, Président de la Communauté de communes du Kochersberg et ancien Vice-Président du Conseil Régional d'Alsace, Justin Vogel est un élu connu et reconnu.", "Son expérience et son expertise viennent enrichir les compétences, l'implantation territoriale et la diversité de profils des élus de notre groupe.", "Il siège au sein des commissions Finances et Culture et Mémoire du Conseil Régional."], "photo": "img/elus/justin-vogel.webp", "lien": "https://www.centristes-et-territoires.fr/justin-vogel"}, "ludovic-haye": {"nom": "Ludovic Haye", "role": "Conseiller régional", "territoire": "Haut-Rhin", "commissions": "Développement économique · Enseignement supérieur, Recherche et Innovation", "bio": ["Ludovic Haye est sénateur du Haut-Rhin depuis 2020, réélu le 27 septembre 2026. Il est membre de la commission des lois constitutionnelles, de législation, du suffrage universel, du Règlement et d’administration générale et de la commission des Affaires Européennes.", "Ingénieur en cybersécurité de formation, il fait partie de l’OPECST (Office Parlementaire d’Evaluation des Choix Scientifiques et Technologiques), organe d’information commun à l’Assemblée nationale et au Sénat, ayant pour mission d’informer le Parlement des conséquences des choix de caractère scientifique et technologique afin d’éclairer ses décisions.", "Conseiller municipal de Rixheim à partir de 2008, adjoint en 2011, Ludovic Haye a été maire de la ville de 2017 à 2020.", "Colonel dans la Réserve Citoyenne de la Région de Gendarmerie d’Alsace, il intervient dans les entreprises, les collèges et les lycées dans le but de promouvoir les nouvelles technologies et d’alerter sur leur mauvaise utilisation, ou encore au Forum du Rhin Supérieur sur la Cybersécurité (FRC) organisé à l’ENA.", "Conseiller Régional, il est investi dans les commissions Développement économique et Enseignement supérieur, Recherche et Innovation et veut exercer son mandat en étant au plus proche des concitoyens."], "photo": "img/elus/ludovic-haye.webp", "lien": "https://www.centristes-et-territoires.fr/ludovic-haye"}, "marie-paule-gay": {"nom": "Marie-Paule Gay", "role": "Conseillère régionale", "territoire": "Aubure · Haut-Rhin", "commissions": "Montagne, Ruralité, Patrimoine · Formation professionnelle", "bio": ["Marie-Paule Gay est Maire d’Aubure, plus haute commune d’Alsace culminant à 800 mètres située au-dessus de Ribeauvillé, depuis 2014. Elle qui prend tant de plaisir dans sa fonction d’élue locale au plus près des habitants, est Vice-Présidente de l’association Femmes d’Alsace et invite les femmes à s’engager en politique.", "Elle est également Vice-Présidente du Parc naturel régional des Ballons des Vosges et de l’Office de tourisme du pays de Ribeauvillé et Riquewihr.", "Elle siège au comité directeur de l’ANEM (Association Nationale des Elu.es de Montagne) depuis 2015 ainsi qu’au bureau de l’association des communes forestières.", "En 2026, elle est élue présidente de l’Association des Communes Forestières d’Alsace et co-présidente de l’Association des maire ruraux du Haut-Rhin.", "Conseillère Régionale, elle est investie dans les commissions Montagne, Ruralité, Patrimoine et Formation professionnelle et se donne pour objectif de défendre son territoire et de servir de lien entre la Région, les élus de proximité et les habitants."], "photo": "img/elus/marie-paule-gay.webp", "lien": "https://www.centristes-et-territoires.fr/marie-paule-gay"}, "nawel-rafik-elmrini": {"nom": "Nawel Rafik-Elmrini", "role": "Conseillère régionale", "territoire": "Strasbourg · Bas-Rhin", "commissions": "Transfrontalier, Europe et Relations internationales · Culture et Mémoire", "bio": ["Avocate en droit des Affaires à Strasbourg depuis près de 20 ans.", "Nawel Rafik a porté la vocation européenne de Strasbourg en travaillant de façon étroite avec le Conseil de l’Europe et le Parlement européen au travers des coopérations décentralisées et des partenariats avec des villes internationales en sa qualité d’adjointe à la ville en charge des relations européennes et internationales, des jumelages, des coopérations décentralisées et sa qualité de conseillère de l’Eurométropole de Strasbourg de 2008 à 2020 sous la présidence de Roland RIES.", "Durant ces mandats, elle fut Présidente du Centre d’Information sur les Institutions Européennes, vice-présidente de Grand-Est Solidarités et Coopérations pour le Développement et représentante de la ville au sein du Congrès des Pouvoirs Locaux et Régionaux du Conseil de l’Europe et totalement investie sur les questions relatives à l’éducation, à la diversité culturelle, à la citoyenneté européenne et à l’intégration des réfugiés.", "Présidente de la SEM (Société d’économie Mixte) Strasbourg Evènements pendant 6 ans et vice-présidente de l’office de tourisme, Nawel Rafik a mis en œuvre tous les leviers qui concourent à l’attractivité, à la dynamique et au rayonnement économique de sa ville de cœur", "Conseillère Régionale, Nawel Rafik-Elmrini est membre des commissions Transfrontalier, Europe et Relations internationales et Culture et Mémoire.", "Depuis 2026, elle est Vice-présidente de l’Eurométropole de Strasbourg chargée du « Service public de l’énergie, et de la mise en œuvre du schéma directeur de l’énergie »."], "photo": "img/elus/nawel-rafik-elmrini.webp", "lien": "https://www.centristes-et-territoires.fr/nawel-rafik-elmrini"}, "sylvain-waserman": {"nom": "Sylvain Waserman", "role": "Conseiller régional", "territoire": "Bas-Rhin", "commissions": "Transfrontalier, Europe et Relations internationales", "bio": ["Depuis juillet 2023, Sylvain Waserman est président de l'ADEME (Agence de l'Environnement et de la Maitrîse des Energies).", "Il est Député de la 2ème circonscription du Bas-Rhin et Vice-Président de l’Assemblée nationale de 2017 à 2022.", "De 2007 à 2017, il est élu Maire de Quatzenheim, où l’on connaît le sens de l’engagement associatif et du bénévolat au service de sa commune et des autres.", "Issu d’une formation initiale ingénieur télécom et MBA, ainsi que de deux écoles de notre grande région : l’Institut d’Administration des Entreprises de Metz, et l’Ecole Nationale d’Administration (ENA – Strasbourg), il a exercé la fonction de Directeur Général de Réseau GDS – Gaz de Strasbourg après 10 ans dans le secteur en pleine libéralisation des télécommunications.", "Sa priorité était de construire un nouveau modèle territorial de l’énergie afin de contribuer activement à la transition énergétique.", "En tant que dirigeant d’une entreprise de 250 personnes, il a porté la politique de responsabilité sociétale et lancé une fondation.", "Il intervient dans de nombreuses conférences, notamment à l’Ecole de Management de Paris sur le thème : « Inventer les nouveaux engagements citoyens ».", "Sylvain Waserman a été bénévole pendant 7 ans au sein de l’association Unis-Cité (association pionnière du Service Civique), d’abord en Alsace puis au national, comme co-Président national durant 3 ans.", "Il a publié 5 ouvrages dont « Et si on ubérisait la politique », « Chroniques du Perchoir » et « Le Monde d’Après commence demain matin… ».", "Conseiller Régional depuis 2015, Sylvain Waserman est investi dans la commission Transfrontalier, Europe et Relations internationales."], "photo": "img/elus/sylvain-waserman.webp", "lien": "https://www.centristes-et-territoires.fr/sylvain-waserman"}, "severine-weider-niglis": {"nom": "Séverine Weider-Niglis", "role": "Conseillère régionale", "territoire": "Hégenheim · Haut-Rhin", "commissions": "Commission permanente · Santé, solidarité, citoyenneté · Lycée durable et Éducation", "bio": ["Séverine Weider-Niglis est conseillère municipale de Hégenheim, en proximité quasi-immédiate de Bâle et Saint-Louis dans le Pays des Trois frontières, depuis 2014. Elle était également conseillère communautaire à Saint-Louis Agglomération de 2014 à 2020.", "Elle est la suppléante du Députée de la 3ème circonscription du Haut-Rhin, Didier Lemaire, depuis 2022.", "Docteur en Pharmacie et Directrice de Recherche Clinique en oncologie, elle travaille à Bâle dans un laboratoire pharmaceutique.", "Très engagée dans la vie associative, Séverine Weider-Niglis est référente départementale d’une association contre les maltraitances faites aux enfants et vice-présidente du club de natation des Dauphins de Saint-Louis.", "Conseillère régionale, Séverine Weider-Niglis est investie dans les commissions Santé, Solidarité, Citoyenneté et Lycée Durable et Education et veut soutenir et encourager l’engagement associatif sur nos territoires et faire de la lutte contre la désertification médicale une priorité. Elle siège également dans la commission permanente du Conseil Régional."], "photo": "img/elus/severine-weider-niglis.webp", "lien": "https://www.centristes-et-territoires.fr/séverine-weider-niglis"}, "vincent-thiebaut": {"nom": "Vincent Thiébaut", "role": "Conseiller régional", "territoire": "Bas-Rhin", "commissions": "Transports · Agriculture, viticulture et forêt", "bio": ["Vincent Thiébaut est Député de la 9ème circonscription du Bas-Rhin depuis 2017. Dans le cadre de son mandat, il est membre de la commission du développement durable et de l’aménagement du territoire de l’Assemblée nationale.", "Il est membre du bureau de l’Assemblée Parlementaire Franco-Allemande (AFPA) et président du Centre Européen de la Consommation.", "En janvier 2020, une mission d’information est lancée à l’Assemblée nationale, dédiée à la fermeture de la centrale nucléaire de Fessenheim, dans laquelle il est élu rapporteur.", "En 2021, il est élu rapporteur de la proposition de loi sur l’empreinte environnementale du numérique.", "Vincent Thiébaut s’est fortement impliqué tout au long du processus ayant mené à la création de la Collectivité européenne d’Alsace.", "Professionnellement, il occupe à partir de 2001, différents postes d’ingénieurs commerciaux dans l’informatique. Cette expérience lui a permis d’étoffer son réseau de connaissances auprès de nombreuses TPE/PME et de grands comptes régionaux. A partir de 2011, il exerce la fonction de Cadre et Manager commercial au sein de la société Quadra informatique, ESN nationale, pour le développement des activités autour des nouvelles technologies.", "En octobre 2016, il fonde le comité du mouvement En Marche de Haguenau.", "Conseiller régional, Vincent Thiébaut est investi dans les commissions Transports et Agriculture, Viticulture et Forêt."], "photo": "img/elus/vincent-thiebaut.webp", "lien": "https://www.centristes-et-territoires.fr/vincent-thiebaut"}, "yves-muller": {"nom": "Yves Muller", "role": "Conseiller régional", "territoire": "Marange-Silvange · Moselle", "commissions": "Commission permanente · Environnement · Tourisme", "bio": ["Maire de Marange-Silvange (57) depuis 2014, Yves Muller est très attaché à sa ville, pour laquelle il est investi depuis 15 ans d’abord comme adjoint (1995-2008) puis comme 1er adjoint (2008-2014). Il est réélu en 2026.", "Sous son premier mandat, le nombre d’habitants de sa commune a considérablement augmenté, permettant l’ouverture de six classes ainsi qu’une Classe pour l’Inclusion Scolaire, et tout en maintenant une gestion saine des finances.", "2ème Vice-Président de la communauté de communes du pays Orne Moselle en charge des Actions de transition écologique et énergétique, l’alimentation, la santé, aux autres actions du développement durable et à la GEMAPI, il est engagé au sein de l’intercommunalité depuis sa création en 2001.", "Elu Président du MoDem de la Moselle en 2017, il a adhéré au parti à sa création en 2007.", "Conseiller Régional, Yves Muller est investi dans les commissions Environnement et Tourisme. Depuis juin 2026, il siège également à la Commission permanente du Conseil régional."], "photo": "img/elus/yves-muller.webp", "lien": "https://www.centristes-et-territoires.fr/yves-muller"}};</script>
+<script>window.ELUS={"christophe-choserot": {"nom": "Christophe Choserot", "role": "Président du groupe", "territoire": "Maxéville · Meurthe-et-Moselle", "commissions": "Développement économique · Enseignement supérieur, Recherche et Innovation", "bio": ["Christophe Choserot est Maire de Maxéville, ville de 10 000 habitants en Meurthe-et-Moselle. Il a été réélu maire en 2026.", "Il est Vice-Président de la Métropole du Grand Nancy en charge de la Recherche, de l'Innovation, de l'industrialisation, du numérique et de l'intelligence artificielle et conseiller délégué du Sillon Lorrain en charge de l'Innovation et de la Recherche.", "Conseiller Régional depuis 2010, Christophe Choserot préside notre groupe régional « Centristes et Territoires ».", "Professeur agrégé à la faculté de médecine de Nancy, il s’est toujours investi dans les champs de l’économie, de l’innovation, de la recherche et de l’enseignement supérieur. Il est par ailleurs président de Grand Nancy Innovation (Agence d'Innovation du Sud Meurthe-et-Moselle) et d'Artem Nancy (consortium de Mines Nancy, ICN Business School et l'Ecole Nationale d'Art et de Design).", "On peut relever son engagement pour l'accélération de l'innovation dans les PME, la mise en place de politique de relance et de ré industrialisation du territoire ou sa participation active à la création de l'Université de Lorraine.", "En tant que Conseiller Régional Grand Est, il continue de s'investir sur ces thématiques en siégeant dans les commissions Développement économique et Enseignement supérieur, Recherche et Innovation et fait de sa connaissance du territoire une force pour travailler au service de la démocratie de proximité."], "photo": "img/elus/christophe-choserot.webp", "lien": "https://www.centristes-et-territoires.fr/christophe-choserot", "nb": 188}, "aina-kuric": {"nom": "Aina Kuric", "role": "Conseillère régionale", "territoire": "Reims · Marne", "commissions": "Tourisme", "bio": ["Passionnée de Champagne et de gastronomie, Aina Kuric s’installe à Reims et devient cheffe d’entreprise de l’œnotourisme. Elle œuvre alors au quotidien pour promouvoir le territoire marnais et faire découvrir le Champagne et la Champagne à une clientèle venue du monde entier", "En juin 2017, elle est élue Députée de la 2ème circonscription de la Marne, membre de la commission des affaires étrangères à l’Assemblée Nationale. Le rayonnement de notre territoire et de celles et ceux qui le composent est pour elle une action du quotidien.", "Aina Kuric est engagée pour que les politiques publiques, nationales et locales, s’inscrivent systématiquement dans une démarche de développement durable.", "Conseillère Régionale, elle prône la mise en œuvre de politiques au plus près des réalités et des besoins des territoires afin d’impulser leurs projets et mutualiser leurs énergies.", "Aina Kuric est engagée au sein de la commission Tourisme du Conseil Régional."], "photo": "img/elus/aina-kuric.webp", "lien": "https://www.centristes-et-territoires.fr/aina-kuric", "nb": 51}, "anne-laure-moyses": {"nom": "Anne-Laure Moyses", "role": "Conseillère régionale", "territoire": "Haut-Rhin", "commissions": "Agriculture · Santé, solidarité, citoyenneté", "bio": ["Ingénieure en agriculture de formation, elle œuvre au quotidien dans les domaines de la recherche, du développement et de l’innovation au service des agriculteurs et de la souveraineté alimentaire, après un passage dans l’enseignement professionnel agricole.", "Engagée depuis près de dix ans au sein du syndicat des Jeunes Agriculteurs du Haut-Rhin, elle s’investit pour la formation professionnelle agricole, la préservation du foncier, l’éveil des enfants à l’agriculture et l’alimentation ainsi que l’accès à l’emploi pour les personnes en situation de handicap.", "En tant qu’élue au conseil régional du Grand-Est, elle souhaite contribuer à des politiques publiques qui répondent au plus près aux besoins concrets des concitoyens.", "Anne-Laure Moyses siège dans les commissions Agriculture et Santé, solidarité, citoyenneté du Conseil régional."], "photo": "img/elus/anne-laure-moyses.webp", "lien": "https://www.centristes-et-territoires.fr/annelaure-moyses", "nb": 6}, "armand-marx": {"nom": "Armand Marx", "role": "Conseiller régional", "territoire": "Haguenau · Bas-Rhin", "commissions": "Territoires · Transports, déplacements et infrastructures", "bio": ["Armand Marx est conseiller municipal de Haguenau et conseiller communautaire de la Communauté d’agglomération de Haguenau.", "Avocat de profession, ancien Bâtonnier de l’ordre de Strasbourg et membre du Bureau de la Conférence des Bâtonniers de France, Armand Marx a également été membre de la Ligue d’Alsace de Football.", "Son expérience d’élu local et son engagement en faveur de l’environnement viennent enrichir notre groupe dont la proximité et le respect des territoires représentent le moteur et la méthode d’action.", "Armand Marx siège au sein des commissions Territoires et Transports, déplacements et infrastructures du Conseil Régional."], "photo": "img/elus/armand-marx.webp", "lien": "https://www.centristes-et-territoires.fr/armand-marx", "nb": 13}, "didier-pettermann": {"nom": "Didier Pettermann", "role": "Conseiller régional", "territoire": "Dambach-la-Ville · Bas-Rhin", "commissions": "Commission permanente · Transports, déplacements et infrastructures · Agriculture, viticulture et forêt", "bio": ["Vigneron de pères en fils, Didier Pettermann est le descendant d’une longue tradition viticole. Ayant repris l’entreprise familiale, il fait partager sa passion de la vigne et du terroir en élaborant des vins dans le respect de la vigne et de la terre.", "Il a présidé le syndicat viticole de Dambach-la-Ville, sa commune, avant de devenir Vice-Président de l’Association des Viticulteurs d’Alsace en 2012. Il s’investit la même année comme administrateur de la Confédération Nationale des producteurs de vins et eaux de vie de vin AOC (CNAOC), et dans la foulée à l’Assemblée Européenne des Régions Viticoles (AREV) et au conseil spécialisé vin de FranceAgriMer.", "En 2015, il intègre le Conseil Interprofessionnel des Vins d’Alsace (Civa), qui représente 3 800 entreprises viticoles alsaciennes, 15 000 emplois directs et 21 000 saisonniers, et qu’il préside à partir de 2016. En 2017, il devient Vice-Président du Comité Régional de l’INAO (Institut National de l’Origine et de la Qualité), assurant la reconnaissance et la protection des signes officiels d'identification de la qualité et de l'origine (SIQO) des produits agricoles, agroalimentaires et forestiers. En 2026, il est élu Président du Conseil Interprofessionnel des Vins d'Alsace (CIVA) fonction qu'il occupait de 2016 à 2021.", "Vice-Président de la Chambre d’agriculture de 2013 à 2019, Didier Pettermann a été co-rapporteur de la loi EGalim pour l’équilibre des relations commerciales dans le secteur agricole et une alimentation saine et durable , définitivement votée le 2 octobre 2018 à l'Assemblée nationale, et promulguée le 1er novembre 2018.", "Conseiller Régional siégeant à la commission permanente et dans les commissions Transports, déplacements et infrastructures et Agriculture, viticulture et forêt, Didier Pettermann veut faire de son engagement d’élu de proximité pour le centre Alsace une priorité."], "photo": "img/elus/didier-pettermann.webp", "lien": "https://www.centristes-et-territoires.fr/didier-pettermann", "nb": 83}, "georges-schuler": {"nom": "Georges Schuler", "role": "Conseiller régional", "territoire": "Reichstett · Bas-Rhin", "commissions": "Tourisme · Sport, Jeunesse", "bio": ["Réélu maire de Reichstett en 2026, Conseiller de l’Eurométropole de Strasbourg, Georges Schuler attache une importance forte à la notion d’engagement et à la proximité.", "Ce sens de l’engagement a accompagné sa vie professionnelle avant son « entrée » en politique. Il a servi la Nation, intégré à l’Education Nationale, le monde associatif, et c’est tout naturellement, qu’il a souhaité s’impliquer dans la vie de sa commune dont il est Maire depuis 2008.", "Elu de terrain, Georges Schuler est très attaché à la territorialisation des politiques publiques pour répondre aux attentes des citoyens et consolider la proximité.", "Conseiller Régional, Georges Schuler est investi dans les commissions Tourisme et Sport, Jeunesse.  Le sport notamment, est une école de la vie qu’il connait bien et qui doit selon lui être encouragée par un soutien aux sportifs, aux clubs et aux bénévoles."], "photo": "img/elus/georges-schuler.webp", "lien": "https://www.centristes-et-territoires.fr/georges-schuler", "nb": 9}, "isabelle-rauch": {"nom": "Isabelle Rauch", "role": "Conseillère régionale", "territoire": "Moselle", "commissions": "Formation professionnelle", "bio": ["Isabelle Rauch est députée de la Moselle depuis 2017. Elle a été Présidente de la commission des affaires culturelles et de l'éducation de l’Assemblée Nationale entre 2022 et 2024. De 2017 à 2022, elle a été rapporteure pour avis du budget consacré à l'égalité femmes-hommes et a siégé au sein de la délégation aux droits des femmes et à l'égalité des chances entre les hommes et les femmes pendant cinq ans.", "Adjointe au Maire de Thionville de 2008 à 2014 en charge de l’éducation, elle s’est particulièrement investie en matière de rénovation des écoles , de mise en place des temps périscolaires, d’accueil du handicap et de relations avec les associations et fédérations de parents d'élèves.", "Dans la même période, elle a présidé l’Office du Tourisme de Thionville où elle a notamment impulsé la création de la Boutique en Platt. Le professionnalisme de l’Office du Tourisme a été reconnu officiellement en devenant le premier établissement en Moselle à obtenir la qualification en catégorie I.", "Conseillère départementale du canton de Thionville-Est à partir de 2008, elle est réélue, en 2015, conseillère départementale du canton de Metzervisse. Elle a occupé, de 2015 à 2017, la fonction de vice-présidente du Conseil départemental déléguée au tourisme.", "Isabelle Rauch est engagée au sein de la commission Formation professionnelle du Conseil Régional."], "photo": "img/elus/isabelle-rauch.webp", "lien": "https://www.centristes-et-territoires.fr/isabelle-rauch", "nb": 5}, "jill-koppe-ritzenthaler": {"nom": "Jill Köppe-Ritzenthaler", "role": "Conseillère régionale", "territoire": "Kunheim · Haut-Rhin", "commissions": "Lycées-éducation · Culture et Mémoire", "bio": ["Jill Köppe-Ritzenthaler est née en Allemagne. Elle a grandi à Neukirchen-Vluyn, ville minière près de Düsseldorf, à proximité des Pays-Bas et de la Belgique. Elle se forme à la communication à Münster, y rencontre son mari, Alsacien, avec qui, dans les années 2000, elle s’installe à Colmar, puis à Kunheim", "Engagée, elle s’investit dans des associations locales, puis à l’école du village. De 2011 à 2014 elle préside l’Association Intercommunale des rencontres et de loisirs du Ried, organisatrice d’accueils de loisirs pour 4 communes regroupées. Elle rejoint l’équipe municipale en 2008 et devient adjointe au Maire en 2014.", "Elue Maire de la commune en 2020, elle est réélue en 2026.  Elle est également Vice-Présidente de la Communauté de communes Alsace Rhin Brisach déléguée à la Coopération transfrontalière, au Tourisme et aux Mobilités.", "Jill Köppe-Ritzenthaler travaille en Allemagne et a les valeurs européennes chevillées au corps.", "Centriste, elle est très attachée à l’écologie qui, pour elle, ne s’oppose pas à l’économie. Les mobilités actives, notamment à vélo, lui tiennent à cœur.", "Conseillère régionale, Jill Köppe-Ritzenthaler est investie dans les commissions Lycées-éducation et Culture et Mémoire."], "photo": "img/elus/jill-koppe-ritzenthaler.webp", "lien": "https://www.centristes-et-territoires.fr/jill-köppe-ritzenthaler", "nb": 29}, "justin-vogel": {"nom": "Justin Vogel", "role": "Conseiller régional", "territoire": "Truchtersheim · Bas-Rhin", "commissions": "Finances · Culture et Mémoire", "bio": ["Réélu Maire de Truchtersheim en 2026, Président de la Communauté de communes du Kochersberg et ancien Vice-Président du Conseil Régional d'Alsace, Justin Vogel est un élu connu et reconnu.", "Son expérience et son expertise viennent enrichir les compétences, l'implantation territoriale et la diversité de profils des élus de notre groupe.", "Il siège au sein des commissions Finances et Culture et Mémoire du Conseil Régional."], "photo": "img/elus/justin-vogel.webp", "lien": "https://www.centristes-et-territoires.fr/justin-vogel", "nb": 11}, "ludovic-haye": {"nom": "Ludovic Haye", "role": "Conseiller régional", "territoire": "Haut-Rhin", "commissions": "Développement économique · Enseignement supérieur, Recherche et Innovation", "bio": ["Ludovic Haye est sénateur du Haut-Rhin depuis 2020, réélu le 27 septembre 2026. Il est membre de la commission des lois constitutionnelles, de législation, du suffrage universel, du Règlement et d’administration générale et de la commission des Affaires Européennes.", "Ingénieur en cybersécurité de formation, il fait partie de l’OPECST (Office Parlementaire d’Evaluation des Choix Scientifiques et Technologiques), organe d’information commun à l’Assemblée nationale et au Sénat, ayant pour mission d’informer le Parlement des conséquences des choix de caractère scientifique et technologique afin d’éclairer ses décisions.", "Conseiller municipal de Rixheim à partir de 2008, adjoint en 2011, Ludovic Haye a été maire de la ville de 2017 à 2020.", "Colonel dans la Réserve Citoyenne de la Région de Gendarmerie d’Alsace, il intervient dans les entreprises, les collèges et les lycées dans le but de promouvoir les nouvelles technologies et d’alerter sur leur mauvaise utilisation, ou encore au Forum du Rhin Supérieur sur la Cybersécurité (FRC) organisé à l’ENA.", "Conseiller Régional, il est investi dans les commissions Développement économique et Enseignement supérieur, Recherche et Innovation et veut exercer son mandat en étant au plus proche des concitoyens."], "photo": "img/elus/ludovic-haye.webp", "lien": "https://www.centristes-et-territoires.fr/ludovic-haye", "nb": 17}, "marie-paule-gay": {"nom": "Marie-Paule Gay", "role": "Conseillère régionale", "territoire": "Aubure · Haut-Rhin", "commissions": "Montagne, Ruralité, Patrimoine · Formation professionnelle", "bio": ["Marie-Paule Gay est Maire d’Aubure, plus haute commune d’Alsace culminant à 800 mètres située au-dessus de Ribeauvillé, depuis 2014. Elle qui prend tant de plaisir dans sa fonction d’élue locale au plus près des habitants, est Vice-Présidente de l’association Femmes d’Alsace et invite les femmes à s’engager en politique.", "Elle est également Vice-Présidente du Parc naturel régional des Ballons des Vosges et de l’Office de tourisme du pays de Ribeauvillé et Riquewihr.", "Elle siège au comité directeur de l’ANEM (Association Nationale des Elu.es de Montagne) depuis 2015 ainsi qu’au bureau de l’association des communes forestières.", "En 2026, elle est élue présidente de l’Association des Communes Forestières d’Alsace et co-présidente de l’Association des maire ruraux du Haut-Rhin.", "Conseillère Régionale, elle est investie dans les commissions Montagne, Ruralité, Patrimoine et Formation professionnelle et se donne pour objectif de défendre son territoire et de servir de lien entre la Région, les élus de proximité et les habitants."], "photo": "img/elus/marie-paule-gay.webp", "lien": "https://www.centristes-et-territoires.fr/marie-paule-gay", "nb": 25}, "nawel-rafik-elmrini": {"nom": "Nawel Rafik-Elmrini", "role": "Conseillère régionale", "territoire": "Strasbourg · Bas-Rhin", "commissions": "Transfrontalier, Europe et Relations internationales · Culture et Mémoire", "bio": ["Avocate en droit des Affaires à Strasbourg depuis près de 20 ans.", "Nawel Rafik a porté la vocation européenne de Strasbourg en travaillant de façon étroite avec le Conseil de l’Europe et le Parlement européen au travers des coopérations décentralisées et des partenariats avec des villes internationales en sa qualité d’adjointe à la ville en charge des relations européennes et internationales, des jumelages, des coopérations décentralisées et sa qualité de conseillère de l’Eurométropole de Strasbourg de 2008 à 2020 sous la présidence de Roland RIES.", "Durant ces mandats, elle fut Présidente du Centre d’Information sur les Institutions Européennes, vice-présidente de Grand-Est Solidarités et Coopérations pour le Développement et représentante de la ville au sein du Congrès des Pouvoirs Locaux et Régionaux du Conseil de l’Europe et totalement investie sur les questions relatives à l’éducation, à la diversité culturelle, à la citoyenneté européenne et à l’intégration des réfugiés.", "Présidente de la SEM (Société d’économie Mixte) Strasbourg Evènements pendant 6 ans et vice-présidente de l’office de tourisme, Nawel Rafik a mis en œuvre tous les leviers qui concourent à l’attractivité, à la dynamique et au rayonnement économique de sa ville de cœur", "Conseillère Régionale, Nawel Rafik-Elmrini est membre des commissions Transfrontalier, Europe et Relations internationales et Culture et Mémoire.", "Depuis 2026, elle est Vice-présidente de l’Eurométropole de Strasbourg chargée du « Service public de l’énergie, et de la mise en œuvre du schéma directeur de l’énergie »."], "photo": "img/elus/nawel-rafik-elmrini.webp", "lien": "https://www.centristes-et-territoires.fr/nawel-rafik-elmrini", "nb": 16}, "sylvain-waserman": {"nom": "Sylvain Waserman", "role": "Conseiller régional", "territoire": "Bas-Rhin", "commissions": "Transfrontalier, Europe et Relations internationales", "bio": ["Depuis juillet 2023, Sylvain Waserman est président de l'ADEME (Agence de l'Environnement et de la Maitrîse des Energies).", "Il est Député de la 2ème circonscription du Bas-Rhin et Vice-Président de l’Assemblée nationale de 2017 à 2022.", "De 2007 à 2017, il est élu Maire de Quatzenheim, où l’on connaît le sens de l’engagement associatif et du bénévolat au service de sa commune et des autres.", "Issu d’une formation initiale ingénieur télécom et MBA, ainsi que de deux écoles de notre grande région : l’Institut d’Administration des Entreprises de Metz, et l’Ecole Nationale d’Administration (ENA – Strasbourg), il a exercé la fonction de Directeur Général de Réseau GDS – Gaz de Strasbourg après 10 ans dans le secteur en pleine libéralisation des télécommunications.", "Sa priorité était de construire un nouveau modèle territorial de l’énergie afin de contribuer activement à la transition énergétique.", "En tant que dirigeant d’une entreprise de 250 personnes, il a porté la politique de responsabilité sociétale et lancé une fondation.", "Il intervient dans de nombreuses conférences, notamment à l’Ecole de Management de Paris sur le thème : « Inventer les nouveaux engagements citoyens ».", "Sylvain Waserman a été bénévole pendant 7 ans au sein de l’association Unis-Cité (association pionnière du Service Civique), d’abord en Alsace puis au national, comme co-Président national durant 3 ans.", "Il a publié 5 ouvrages dont « Et si on ubérisait la politique », « Chroniques du Perchoir » et « Le Monde d’Après commence demain matin… ».", "Conseiller Régional depuis 2015, Sylvain Waserman est investi dans la commission Transfrontalier, Europe et Relations internationales."], "photo": "img/elus/sylvain-waserman.webp", "lien": "https://www.centristes-et-territoires.fr/sylvain-waserman", "nb": 14}, "severine-weider-niglis": {"nom": "Séverine Weider-Niglis", "role": "Conseillère régionale", "territoire": "Hégenheim · Haut-Rhin", "commissions": "Commission permanente · Santé, solidarité, citoyenneté · Lycée durable et Éducation", "bio": ["Séverine Weider-Niglis est conseillère municipale de Hégenheim, en proximité quasi-immédiate de Bâle et Saint-Louis dans le Pays des Trois frontières, depuis 2014. Elle était également conseillère communautaire à Saint-Louis Agglomération de 2014 à 2020.", "Elle est la suppléante du Députée de la 3ème circonscription du Haut-Rhin, Didier Lemaire, depuis 2022.", "Docteur en Pharmacie et Directrice de Recherche Clinique en oncologie, elle travaille à Bâle dans un laboratoire pharmaceutique.", "Très engagée dans la vie associative, Séverine Weider-Niglis est référente départementale d’une association contre les maltraitances faites aux enfants et vice-présidente du club de natation des Dauphins de Saint-Louis.", "Conseillère régionale, Séverine Weider-Niglis est investie dans les commissions Santé, Solidarité, Citoyenneté et Lycée Durable et Education et veut soutenir et encourager l’engagement associatif sur nos territoires et faire de la lutte contre la désertification médicale une priorité. Elle siège également dans la commission permanente du Conseil Régional."], "photo": "img/elus/severine-weider-niglis.webp", "lien": "https://www.centristes-et-territoires.fr/séverine-weider-niglis", "nb": 65}, "vincent-thiebaut": {"nom": "Vincent Thiébaut", "role": "Conseiller régional", "territoire": "Bas-Rhin", "commissions": "Transports · Agriculture, viticulture et forêt", "bio": ["Vincent Thiébaut est Député de la 9ème circonscription du Bas-Rhin depuis 2017. Dans le cadre de son mandat, il est membre de la commission du développement durable et de l’aménagement du territoire de l’Assemblée nationale.", "Il est membre du bureau de l’Assemblée Parlementaire Franco-Allemande (AFPA) et président du Centre Européen de la Consommation.", "En janvier 2020, une mission d’information est lancée à l’Assemblée nationale, dédiée à la fermeture de la centrale nucléaire de Fessenheim, dans laquelle il est élu rapporteur.", "En 2021, il est élu rapporteur de la proposition de loi sur l’empreinte environnementale du numérique.", "Vincent Thiébaut s’est fortement impliqué tout au long du processus ayant mené à la création de la Collectivité européenne d’Alsace.", "Professionnellement, il occupe à partir de 2001, différents postes d’ingénieurs commerciaux dans l’informatique. Cette expérience lui a permis d’étoffer son réseau de connaissances auprès de nombreuses TPE/PME et de grands comptes régionaux. A partir de 2011, il exerce la fonction de Cadre et Manager commercial au sein de la société Quadra informatique, ESN nationale, pour le développement des activités autour des nouvelles technologies.", "En octobre 2016, il fonde le comité du mouvement En Marche de Haguenau.", "Conseiller régional, Vincent Thiébaut est investi dans les commissions Transports et Agriculture, Viticulture et Forêt."], "photo": "img/elus/vincent-thiebaut.webp", "lien": "https://www.centristes-et-territoires.fr/vincent-thiebaut", "nb": 14}, "yves-muller": {"nom": "Yves Muller", "role": "Conseiller régional", "territoire": "Marange-Silvange · Moselle", "commissions": "Commission permanente · Environnement · Tourisme", "bio": ["Maire de Marange-Silvange (57) depuis 2014, Yves Muller est très attaché à sa ville, pour laquelle il est investi depuis 15 ans d’abord comme adjoint (1995-2008) puis comme 1er adjoint (2008-2014). Il est réélu en 2026.", "Sous son premier mandat, le nombre d’habitants de sa commune a considérablement augmenté, permettant l’ouverture de six classes ainsi qu’une Classe pour l’Inclusion Scolaire, et tout en maintenant une gestion saine des finances.", "2ème Vice-Président de la communauté de communes du pays Orne Moselle en charge des Actions de transition écologique et énergétique, l’alimentation, la santé, aux autres actions du développement durable et à la GEMAPI, il est engagé au sein de l’intercommunalité depuis sa création en 2001.", "Elu Président du MoDem de la Moselle en 2017, il a adhéré au parti à sa création en 2007.", "Conseiller Régional, Yves Muller est investi dans les commissions Environnement et Tourisme. Depuis juin 2026, il siège également à la Commission permanente du Conseil régional."], "photo": "img/elus/yves-muller.webp", "lien": "https://www.centristes-et-territoires.fr/yves-muller", "nb": 42}};</script>
+<script src="data/videos.js"></script>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script>
-(function(){
-  var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return Array.from((c||document).querySelectorAll(s))};
-
-  /* ---- Fonctions sans animation (toujours actives) ---- */
-  // Nav pleine après le héros
-  var nav=$('.nav'); var majNav=function(){nav.classList.toggle('plein',scrollY>innerHeight*.8)}; addEventListener('scroll',majNav,{passive:true}); majNav();
-  $$('.nav-burger a').forEach(function(a){a.addEventListener('click',function(){$('.nav-burger').open=false})});
-
-  // Fiche élu
-  var dlg=$('#fiche');
-  $$('.elu-btn').forEach(function(b){b.addEventListener('click',function(){
-    var x=ELUS[b.dataset.elu];
-    $('.fiche-photo img',dlg).src=x.photo; $('.fiche-photo img',dlg).alt='Portrait de '+x.nom;
-    $('.fiche-role',dlg).textContent=x.role; $('#fiche-nom').textContent=x.nom; $('.terr',dlg).textContent=x.territoire;
-    $('.com',dlg).textContent='Commissions : '+x.commissions;
-    $('.fiche-bio',dlg).innerHTML=''; x.bio.forEach(function(p){var e=document.createElement('p');e.textContent=p;$('.fiche-bio',dlg).appendChild(e)});
-    $('.fiche-lien',dlg).href=x.lien; dlg.showModal(); if(window.__lenis) __lenis.stop();
-  })});
-  $('.fermer',dlg).addEventListener('click',function(){dlg.close()});
-  dlg.addEventListener('click',function(ev){if(ev.target===dlg) dlg.close()});
-  dlg.addEventListener('close',function(){if(window.__lenis) __lenis.start()});
-
-  // Onglets séances
-  var tabs=$$('[role=tab]');
-  tabs.forEach(function(t,i){
-    t.addEventListener('click',function(){choisir(i)});
-    t.addEventListener('keydown',function(ev){if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){var j=(i+(ev.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;choisir(j);tabs[j].focus()}});
-  });
-  function choisir(i){tabs.forEach(function(t,j){t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=i!==j}); if(window.ScrollTrigger) ScrollTrigger.refresh();}
-
-  // Vidéos Facebook : chargées au clic seulement
-  $$('.video-btn').forEach(function(b){b.addEventListener('click',function(){
-    var f=document.createElement('iframe'); f.src=b.dataset.src+'&autoplay=true'; f.allow='autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen=true; f.title=b.getAttribute('aria-label');
-    b.replaceWith(f);
-  })});
-
-  // Calque équivalences Wix
-  var tg=$('.wix-toggle'); tg.addEventListener('click',function(){var on=document.body.classList.toggle('wix-on');tg.setAttribute('aria-pressed',on);tg.textContent=on?'Masquer les équivalences Wix':'Voir les équivalences Wix'});
-
-  /* ---- Animations au scroll ---- */
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches || !window.gsap || !window.ScrollTrigger){window.__pret=true;return;}
-  gsap.registerPlugin(ScrollTrigger);
-  if(window.Lenis){var lenis=new Lenis({lerp:.1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);window.__lenis=lenis;
-    $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(ev){var c=$(a.getAttribute('href'));if(c){ev.preventDefault();lenis.scrollTo(c,{offset:-10})}})});}
-
-  gsap.to('.progress',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:true}});
-
-  // 1. Héros : la photo recule (zoom out), puis le titre monte et s'efface
-  gsap.to('.hero-img',{scale:1,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
-  gsap.to('.hero-txt',{yPercent:-40,opacity:0,ease:'none',scrollTrigger:{trigger:'.hero',start:'35% top',end:'bottom top',scrub:true}});
-
-  // 2. Manifeste : les 4 valeurs se révèlent l'une après l'autre
-  var tlv=gsap.timeline({scrollTrigger:{trigger:'.manif',start:'top top',end:'bottom bottom',scrub:.5}});
-  $$('.valeurs span').forEach(function(s,i){tlv.fromTo(s,{yPercent:105},{yPercent:0,ease:'power2.out',duration:1},i*.9)});
-  tlv.to('.manif-note',{opacity:1,duration:.8},'+=.2');
-
-  // Révélations simples (équivalent « Fondu + glisser » de Wix)
-  $$('.rev, .interv, .actu, .video, .tete-section').forEach(function(el){
-    gsap.from(el,{y:40,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
-  });
-
-  // 4. « & » en parallaxe
-  gsap.fromTo('.esperluette',{yPercent:20},{yPercent:-25,ease:'none',scrollTrigger:{trigger:'.pres',start:'top bottom',end:'bottom top',scrub:true}});
-
-  // 5. Élus : piste horizontale épinglée (desktop seulement)
-  var mm=gsap.matchMedia();
-  mm.add('(min-width: 901px)',function(){
-    var piste=$('.piste');
-    gsap.to(piste,{x:function(){return -(piste.scrollWidth-innerWidth)},ease:'none',
-      scrollTrigger:{trigger:'.elus-scene',start:'top top',end:function(){return '+='+(piste.scrollWidth-innerWidth)},pin:true,scrub:.6,invalidateOnRefresh:true}});
-  });
-
-  // 8. Images d'actualité en parallaxe dans leur cadre
-  $$('.actu-img img').forEach(function(im){gsap.fromTo(im,{yPercent:-8},{yPercent:0,ease:'none',scrollTrigger:{trigger:im.parentNode,start:'top bottom',end:'bottom top',scrub:true}})});
-
-  // 9. Contributions : la carte recouverte recule légèrement
-  var cs=$$('.contrib-in');
-  if(innerWidth>900) cs.forEach(function(c,i){ if(i===cs.length-1) return;
-    gsap.to(c,{scale:.94,opacity:.55,ease:'none',scrollTrigger:{trigger:cs[i+1],start:'top 85%',end:'top 20%',scrub:true}});
-  });
-
-  // 10. Agenda : la ligne jaune se trace
-  $$('.agenda li').forEach(function(li,i){gsap.to(li,{'--trait':'100%',ease:'none',scrollTrigger:{trigger:'.agenda',start:'top 75%',end:'top 25%',scrub:true}})});
-
-  addEventListener('load',function(){ScrollTrigger.refresh()});
-  window.__pret=true;
-})();
-</script>
+<script src="site.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
