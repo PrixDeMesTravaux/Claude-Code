@@ -1,0 +1,541 @@
+{
+ "elus": [
+  {
+   "slug": "christophe-choserot",
+   "nom": "Christophe Choserot",
+   "territoire": "Maxéville · Meurthe-et-Moselle",
+   "role": "Président du groupe",
+   "photo": "img/elus/christophe-choserot.webp",
+   "bio": [
+    "Christophe Choserot est Maire de Maxéville, ville de 10 000 habitants en Meurthe-et-Moselle. Il a été réélu maire en 2026.",
+    "Il est Vice-Président de la Métropole du Grand Nancy en charge de la Recherche, de l'Innovation, de l'industrialisation, du numérique et de l'intelligence artificielle et conseiller délégué du Sillon Lorrain en charge de l'Innovation et de la Recherche.",
+    "Conseiller Régional depuis 2010, Christophe Choserot préside notre groupe régional « Centristes et Territoires ».",
+    "Professeur agrégé à la faculté de médecine de Nancy, il s’est toujours investi dans les champs de l’économie, de l’innovation, de la recherche et de l’enseignement supérieur. Il est par ailleurs président de Grand Nancy Innovation (Agence d'Innovation du Sud Meurthe-et-Moselle) et d'Artem Nancy (consortium de Mines Nancy, ICN Business School et l'Ecole Nationale d'Art et de Design).",
+    "On peut relever son engagement pour l'accélération de l'innovation dans les PME, la mise en place de politique de relance et de ré industrialisation du territoire ou sa participation active à la création de l'Université de Lorraine.",
+    "En tant que Conseiller Régional Grand Est, il continue de s'investir sur ces thématiques en siégeant dans les commissions Développement économique et Enseignement supérieur, Recherche et Innovation et fait de sa connaissance du territoire une force pour travailler au service de la démocratie de proximité."
+   ],
+   "commissions": "Développement économique · Enseignement supérieur, Recherche et Innovation",
+   "lien": "https://www.centristes-et-territoires.fr/christophe-choserot"
+  },
+  {
+   "slug": "aina-kuric",
+   "nom": "Aina Kuric",
+   "territoire": "Reims · Marne",
+   "role": "Conseillère régionale",
+   "photo": "img/elus/aina-kuric.webp",
+   "bio": [
+    "Passionnée de Champagne et de gastronomie, Aina Kuric s’installe à Reims et devient cheffe d’entreprise de l’œnotourisme. Elle œuvre alors au quotidien pour promouvoir le territoire marnais et faire découvrir le Champagne et la Champagne à une clientèle venue du monde entier",
+    "En juin 2017, elle est élue Députée de la 2ème circonscription de la Marne, membre de la commission des affaires étrangères à l’Assemblée Nationale. Le rayonnement de notre territoire et de celles et ceux qui le composent est pour elle une action du quotidien.",
+    "Aina Kuric est engagée pour que les politiques publiques, nationales et locales, s’inscrivent systématiquement dans une démarche de développement durable.",
+    "Conseillère Régionale, elle prône la mise en œuvre de politiques au plus près des réalités et des besoins des territoires afin d’impulser leurs projets et mutualiser leurs énergies.",
+    "Aina Kuric est engagée au sein de la commission Tourisme du Conseil Régional."
+   ],
+   "commissions": "Tourisme",
+   "lien": "https://www.centristes-et-territoires.fr/aina-kuric"
+  },
+  {
+   "slug": "anne-laure-moyses",
+   "nom": "Anne-Laure Moyses",
+   "territoire": "Haut-Rhin",
+   "role": "Conseillère régionale",
+   "photo": "img/elus/anne-laure-moyses.webp",
+   "bio": [
+    "Ingénieure en agriculture de formation, elle œuvre au quotidien dans les domaines de la recherche, du développement et de l’innovation au service des agriculteurs et de la souveraineté alimentaire, après un passage dans l’enseignement professionnel agricole.",
+    "Engagée depuis près de dix ans au sein du syndicat des Jeunes Agriculteurs du Haut-Rhin, elle s’investit pour la formation professionnelle agricole, la préservation du foncier, l’éveil des enfants à l’agriculture et l’alimentation ainsi que l’accès à l’emploi pour les personnes en situation de handicap.",
+    "En tant qu’élue au conseil régional du Grand-Est, elle souhaite contribuer à des politiques publiques qui répondent au plus près aux besoins concrets des concitoyens.",
+    "Anne-Laure Moyses siège dans les commissions Agriculture et Santé, solidarité, citoyenneté du Conseil régional."
+   ],
+   "commissions": "Agriculture · Santé, solidarité, citoyenneté",
+   "lien": "https://www.centristes-et-territoires.fr/annelaure-moyses"
+  },
+  {
+   "slug": "armand-marx",
+   "nom": "Armand Marx",
+   "territoire": "Haguenau · Bas-Rhin",
+   "role": "Conseiller régional",
+   "photo": "img/elus/armand-marx.webp",
+   "bio": [
+    "Armand Marx est conseiller municipal de Haguenau et conseiller communautaire de la Communauté d’agglomération de Haguenau.",
+    "Avocat de profession, ancien Bâtonnier de l’ordre de Strasbourg et membre du Bureau de la Conférence des Bâtonniers de France, Armand Marx a également été membre de la Ligue d’Alsace de Football.",
+    "Son expérience d’élu local et son engagement en faveur de l’environnement viennent enrichir notre groupe dont la proximité et le respect des territoires représentent le moteur et la méthode d’action.",
+    "Armand Marx siège au sein des commissions Territoires et Transports, déplacements et infrastructures du Conseil Régional."
+   ],
+   "commissions": "Territoires · Transports, déplacements et infrastructures",
+   "lien": "https://www.centristes-et-territoires.fr/armand-marx"
+  },
+  {
+   "slug": "didier-pettermann",
+   "nom": "Didier Pettermann",
+   "territoire": "Dambach-la-Ville · Bas-Rhin",
+   "role": "Conseiller régional",
+   "photo": "img/elus/didier-pettermann.webp",
+   "bio": [
+    "Vigneron de pères en fils, Didier Pettermann est le descendant d’une longue tradition viticole. Ayant repris l’entreprise familiale, il fait partager sa passion de la vigne et du terroir en élaborant des vins dans le respect de la vigne et de la terre.",
+    "Il a présidé le syndicat viticole de Dambach-la-Ville, sa commune, avant de devenir Vice-Président de l’Association des Viticulteurs d’Alsace en 2012. Il s’investit la même année comme administrateur de la Confédération Nationale des producteurs de vins et eaux de vie de vin AOC (CNAOC), et dans la foulée à l’Assemblée Européenne des Régions Viticoles (AREV) et au conseil spécialisé vin de FranceAgriMer.",
+    "En 2015, il intègre le Conseil Interprofessionnel des Vins d’Alsace (Civa), qui représente 3 800 entreprises viticoles alsaciennes, 15 000 emplois directs et 21 000 saisonniers, et qu’il préside à partir de 2016. En 2017, il devient Vice-Président du Comité Régional de l’INAO (Institut National de l’Origine et de la Qualité), assurant la reconnaissance et la protection des signes officiels d'identification de la qualité et de l'origine (SIQO) des produits agricoles, agroalimentaires et forestiers. En 2026, il est élu Président du Conseil Interprofessionnel des Vins d'Alsace (CIVA) fonction qu'il occupait de 2016 à 2021.",
+    "Vice-Président de la Chambre d’agriculture de 2013 à 2019, Didier Pettermann a été co-rapporteur de la loi EGalim pour l’équilibre des relations commerciales dans le secteur agricole et une alimentation saine et durable , définitivement votée le 2 octobre 2018 à l'Assemblée nationale, et promulguée le 1er novembre 2018.",
+    "Conseiller Régional siégeant à la commission permanente et dans les commissions Transports, déplacements et infrastructures et Agriculture, viticulture et forêt, Didier Pettermann veut faire de son engagement d’élu de proximité pour le centre Alsace une priorité."
+   ],
+   "commissions": "Commission permanente · Transports, déplacements et infrastructures · Agriculture, viticulture et forêt",
+   "lien": "https://www.centristes-et-territoires.fr/didier-pettermann"
+  },
+  {
+   "slug": "georges-schuler",
+   "nom": "Georges Schuler",
+   "territoire": "Reichstett · Bas-Rhin",
+   "role": "Conseiller régional",
+   "photo": "img/elus/georges-schuler.webp",
+   "bio": [
+    "Réélu maire de Reichstett en 2026, Conseiller de l’Eurométropole de Strasbourg, Georges Schuler attache une importance forte à la notion d’engagement et à la proximité.",
+    "Ce sens de l’engagement a accompagné sa vie professionnelle avant son « entrée » en politique. Il a servi la Nation, intégré à l’Education Nationale, le monde associatif, et c’est tout naturellement, qu’il a souhaité s’impliquer dans la vie de sa commune dont il est Maire depuis 2008.",
+    "Elu de terrain, Georges Schuler est très attaché à la territorialisation des politiques publiques pour répondre aux attentes des citoyens et consolider la proximité.",
+    "Conseiller Régional, Georges Schuler est investi dans les commissions Tourisme et Sport, Jeunesse.  Le sport notamment, est une école de la vie qu’il connait bien et qui doit selon lui être encouragée par un soutien aux sportifs, aux clubs et aux bénévoles."
+   ],
+   "commissions": "Tourisme · Sport, Jeunesse",
+   "lien": "https://www.centristes-et-territoires.fr/georges-schuler"
+  },
+  {
+   "slug": "isabelle-rauch",
+   "nom": "Isabelle Rauch",
+   "territoire": "Moselle",
+   "role": "Conseillère régionale",
+   "photo": "img/elus/isabelle-rauch.webp",
+   "bio": [
+    "Isabelle Rauch est députée de la Moselle depuis 2017. Elle a été Présidente de la commission des affaires culturelles et de l'éducation de l’Assemblée Nationale entre 2022 et 2024. De 2017 à 2022, elle a été rapporteure pour avis du budget consacré à l'égalité femmes-hommes et a siégé au sein de la délégation aux droits des femmes et à l'égalité des chances entre les hommes et les femmes pendant cinq ans.",
+    "Adjointe au Maire de Thionville de 2008 à 2014 en charge de l’éducation, elle s’est particulièrement investie en matière de rénovation des écoles , de mise en place des temps périscolaires, d’accueil du handicap et de relations avec les associations et fédérations de parents d'élèves.",
+    "Dans la même période, elle a présidé l’Office du Tourisme de Thionville où elle a notamment impulsé la création de la Boutique en Platt. Le professionnalisme de l’Office du Tourisme a été reconnu officiellement en devenant le premier établissement en Moselle à obtenir la qualification en catégorie I.",
+    "Conseillère départementale du canton de Thionville-Est à partir de 2008, elle est réélue, en 2015, conseillère départementale du canton de Metzervisse. Elle a occupé, de 2015 à 2017, la fonction de vice-présidente du Conseil départemental déléguée au tourisme.",
+    "Isabelle Rauch est engagée au sein de la commission Formation professionnelle du Conseil Régional."
+   ],
+   "commissions": "Formation professionnelle",
+   "lien": "https://www.centristes-et-territoires.fr/isabelle-rauch"
+  },
+  {
+   "slug": "jill-koppe-ritzenthaler",
+   "nom": "Jill Köppe-Ritzenthaler",
+   "territoire": "Kunheim · Haut-Rhin",
+   "role": "Conseillère régionale",
+   "photo": "img/elus/jill-koppe-ritzenthaler.webp",
+   "bio": [
+    "Jill Köppe-Ritzenthaler est née en Allemagne. Elle a grandi à Neukirchen-Vluyn, ville minière près de Düsseldorf, à proximité des Pays-Bas et de la Belgique. Elle se forme à la communication à Münster, y rencontre son mari, Alsacien, avec qui, dans les années 2000, elle s’installe à Colmar, puis à Kunheim",
+    "Engagée, elle s’investit dans des associations locales, puis à l’école du village. De 2011 à 2014 elle préside l’Association Intercommunale des rencontres et de loisirs du Ried, organisatrice d’accueils de loisirs pour 4 communes regroupées. Elle rejoint l’équipe municipale en 2008 et devient adjointe au Maire en 2014.",
+    "Elue Maire de la commune en 2020, elle est réélue en 2026.  Elle est également Vice-Présidente de la Communauté de communes Alsace Rhin Brisach déléguée à la Coopération transfrontalière, au Tourisme et aux Mobilités.",
+    "Jill Köppe-Ritzenthaler travaille en Allemagne et a les valeurs européennes chevillées au corps.",
+    "Centriste, elle est très attachée à l’écologie qui, pour elle, ne s’oppose pas à l’économie. Les mobilités actives, notamment à vélo, lui tiennent à cœur.",
+    "Conseillère régionale, Jill Köppe-Ritzenthaler est investie dans les commissions Lycées-éducation et Culture et Mémoire."
+   ],
+   "commissions": "Lycées-éducation · Culture et Mémoire",
+   "lien": "https://www.centristes-et-territoires.fr/jill-köppe-ritzenthaler"
+  },
+  {
+   "slug": "justin-vogel",
+   "nom": "Justin Vogel",
+   "territoire": "Truchtersheim · Bas-Rhin",
+   "role": "Conseiller régional",
+   "photo": "img/elus/justin-vogel.webp",
+   "bio": [
+    "Réélu Maire de Truchtersheim en 2026, Président de la Communauté de communes du Kochersberg et ancien Vice-Président du Conseil Régional d'Alsace, Justin Vogel est un élu connu et reconnu.",
+    "Son expérience et son expertise viennent enrichir les compétences, l'implantation territoriale et la diversité de profils des élus de notre groupe.",
+    "Il siège au sein des commissions Finances et Culture et Mémoire du Conseil Régional."
+   ],
+   "commissions": "Finances · Culture et Mémoire",
+   "lien": "https://www.centristes-et-territoires.fr/justin-vogel"
+  },
+  {
+   "slug": "ludovic-haye",
+   "nom": "Ludovic Haye",
+   "territoire": "Haut-Rhin",
+   "role": "Conseiller régional",
+   "photo": "img/elus/ludovic-haye.webp",
+   "bio": [
+    "Ludovic Haye est sénateur du Haut-Rhin depuis 2020, réélu le 27 septembre 2026. Il est membre de la commission des lois constitutionnelles, de législation, du suffrage universel, du Règlement et d’administration générale et de la commission des Affaires Européennes.",
+    "Ingénieur en cybersécurité de formation, il fait partie de l’OPECST (Office Parlementaire d’Evaluation des Choix Scientifiques et Technologiques), organe d’information commun à l’Assemblée nationale et au Sénat, ayant pour mission d’informer le Parlement des conséquences des choix de caractère scientifique et technologique afin d’éclairer ses décisions.",
+    "Conseiller municipal de Rixheim à partir de 2008, adjoint en 2011, Ludovic Haye a été maire de la ville de 2017 à 2020.",
+    "Colonel dans la Réserve Citoyenne de la Région de Gendarmerie d’Alsace, il intervient dans les entreprises, les collèges et les lycées dans le but de promouvoir les nouvelles technologies et d’alerter sur leur mauvaise utilisation, ou encore au Forum du Rhin Supérieur sur la Cybersécurité (FRC) organisé à l’ENA.",
+    "Conseiller Régional, il est investi dans les commissions Développement économique et Enseignement supérieur, Recherche et Innovation et veut exercer son mandat en étant au plus proche des concitoyens."
+   ],
+   "commissions": "Développement économique · Enseignement supérieur, Recherche et Innovation",
+   "lien": "https://www.centristes-et-territoires.fr/ludovic-haye"
+  },
+  {
+   "slug": "marie-paule-gay",
+   "nom": "Marie-Paule Gay",
+   "territoire": "Aubure · Haut-Rhin",
+   "role": "Conseillère régionale",
+   "photo": "img/elus/marie-paule-gay.webp",
+   "bio": [
+    "Marie-Paule Gay est Maire d’Aubure, plus haute commune d’Alsace culminant à 800 mètres située au-dessus de Ribeauvillé, depuis 2014. Elle qui prend tant de plaisir dans sa fonction d’élue locale au plus près des habitants, est Vice-Présidente de l’association Femmes d’Alsace et invite les femmes à s’engager en politique.",
+    "Elle est également Vice-Présidente du Parc naturel régional des Ballons des Vosges et de l’Office de tourisme du pays de Ribeauvillé et Riquewihr.",
+    "Elle siège au comité directeur de l’ANEM (Association Nationale des Elu.es de Montagne) depuis 2015 ainsi qu’au bureau de l’association des communes forestières.",
+    "En 2026, elle est élue présidente de l’Association des Communes Forestières d’Alsace et co-présidente de l’Association des maire ruraux du Haut-Rhin.",
+    "Conseillère Régionale, elle est investie dans les commissions Montagne, Ruralité, Patrimoine et Formation professionnelle et se donne pour objectif de défendre son territoire et de servir de lien entre la Région, les élus de proximité et les habitants."
+   ],
+   "commissions": "Montagne, Ruralité, Patrimoine · Formation professionnelle",
+   "lien": "https://www.centristes-et-territoires.fr/marie-paule-gay"
+  },
+  {
+   "slug": "nawel-rafik-elmrini",
+   "nom": "Nawel Rafik-Elmrini",
+   "territoire": "Strasbourg · Bas-Rhin",
+   "role": "Conseillère régionale",
+   "photo": "img/elus/nawel-rafik-elmrini.webp",
+   "bio": [
+    "Avocate en droit des Affaires à Strasbourg depuis près de 20 ans.",
+    "Nawel Rafik a porté la vocation européenne de Strasbourg en travaillant de façon étroite avec le Conseil de l’Europe et le Parlement européen au travers des coopérations décentralisées et des partenariats avec des villes internationales en sa qualité d’adjointe à la ville en charge des relations européennes et internationales, des jumelages, des coopérations décentralisées et sa qualité de conseillère de l’Eurométropole de Strasbourg de 2008 à 2020 sous la présidence de Roland RIES.",
+    "Durant ces mandats, elle fut Présidente du Centre d’Information sur les Institutions Européennes, vice-présidente de Grand-Est Solidarités et Coopérations pour le Développement et représentante de la ville au sein du Congrès des Pouvoirs Locaux et Régionaux du Conseil de l’Europe et totalement investie sur les questions relatives à l’éducation, à la diversité culturelle, à la citoyenneté européenne et à l’intégration des réfugiés.",
+    "Présidente de la SEM (Société d’économie Mixte) Strasbourg Evènements pendant 6 ans et vice-présidente de l’office de tourisme, Nawel Rafik a mis en œuvre tous les leviers qui concourent à l’attractivité, à la dynamique et au rayonnement économique de sa ville de cœur",
+    "Conseillère Régionale, Nawel Rafik-Elmrini est membre des commissions Transfrontalier, Europe et Relations internationales et Culture et Mémoire.",
+    "Depuis 2026, elle est Vice-présidente de l’Eurométropole de Strasbourg chargée du « Service public de l’énergie, et de la mise en œuvre du schéma directeur de l’énergie »."
+   ],
+   "commissions": "Transfrontalier, Europe et Relations internationales · Culture et Mémoire",
+   "lien": "https://www.centristes-et-territoires.fr/nawel-rafik-elmrini"
+  },
+  {
+   "slug": "sylvain-waserman",
+   "nom": "Sylvain Waserman",
+   "territoire": "Bas-Rhin",
+   "role": "Conseiller régional",
+   "photo": "img/elus/sylvain-waserman.webp",
+   "bio": [
+    "Depuis juillet 2023, Sylvain Waserman est président de l'ADEME (Agence de l'Environnement et de la Maitrîse des Energies).",
+    "Il est Député de la 2ème circonscription du Bas-Rhin et Vice-Président de l’Assemblée nationale de 2017 à 2022.",
+    "De 2007 à 2017, il est élu Maire de Quatzenheim, où l’on connaît le sens de l’engagement associatif et du bénévolat au service de sa commune et des autres.",
+    "Issu d’une formation initiale ingénieur télécom et MBA, ainsi que de deux écoles de notre grande région : l’Institut d’Administration des Entreprises de Metz, et l’Ecole Nationale d’Administration (ENA – Strasbourg), il a exercé la fonction de Directeur Général de Réseau GDS – Gaz de Strasbourg après 10 ans dans le secteur en pleine libéralisation des télécommunications.",
+    "Sa priorité était de construire un nouveau modèle territorial de l’énergie afin de contribuer activement à la transition énergétique.",
+    "En tant que dirigeant d’une entreprise de 250 personnes, il a porté la politique de responsabilité sociétale et lancé une fondation.",
+    "Il intervient dans de nombreuses conférences, notamment à l’Ecole de Management de Paris sur le thème : « Inventer les nouveaux engagements citoyens ».",
+    "Sylvain Waserman a été bénévole pendant 7 ans au sein de l’association Unis-Cité (association pionnière du Service Civique), d’abord en Alsace puis au national, comme co-Président national durant 3 ans.",
+    "Il a publié 5 ouvrages dont « Et si on ubérisait la politique », « Chroniques du Perchoir » et « Le Monde d’Après commence demain matin… ».",
+    "Conseiller Régional depuis 2015, Sylvain Waserman est investi dans la commission Transfrontalier, Europe et Relations internationales."
+   ],
+   "commissions": "Transfrontalier, Europe et Relations internationales",
+   "lien": "https://www.centristes-et-territoires.fr/sylvain-waserman"
+  },
+  {
+   "slug": "severine-weider-niglis",
+   "nom": "Séverine Weider-Niglis",
+   "territoire": "Hégenheim · Haut-Rhin",
+   "role": "Conseillère régionale",
+   "photo": "img/elus/severine-weider-niglis.webp",
+   "bio": [
+    "Séverine Weider-Niglis est conseillère municipale de Hégenheim, en proximité quasi-immédiate de Bâle et Saint-Louis dans le Pays des Trois frontières, depuis 2014. Elle était également conseillère communautaire à Saint-Louis Agglomération de 2014 à 2020.",
+    "Elle est la suppléante du Députée de la 3ème circonscription du Haut-Rhin, Didier Lemaire, depuis 2022.",
+    "Docteur en Pharmacie et Directrice de Recherche Clinique en oncologie, elle travaille à Bâle dans un laboratoire pharmaceutique.",
+    "Très engagée dans la vie associative, Séverine Weider-Niglis est référente départementale d’une association contre les maltraitances faites aux enfants et vice-présidente du club de natation des Dauphins de Saint-Louis.",
+    "Conseillère régionale, Séverine Weider-Niglis est investie dans les commissions Santé, Solidarité, Citoyenneté et Lycée Durable et Education et veut soutenir et encourager l’engagement associatif sur nos territoires et faire de la lutte contre la désertification médicale une priorité. Elle siège également dans la commission permanente du Conseil Régional."
+   ],
+   "commissions": "Commission permanente · Santé, solidarité, citoyenneté · Lycée durable et Éducation",
+   "lien": "https://www.centristes-et-territoires.fr/séverine-weider-niglis"
+  },
+  {
+   "slug": "vincent-thiebaut",
+   "nom": "Vincent Thiébaut",
+   "territoire": "Bas-Rhin",
+   "role": "Conseiller régional",
+   "photo": "img/elus/vincent-thiebaut.webp",
+   "bio": [
+    "Vincent Thiébaut est Député de la 9ème circonscription du Bas-Rhin depuis 2017. Dans le cadre de son mandat, il est membre de la commission du développement durable et de l’aménagement du territoire de l’Assemblée nationale.",
+    "Il est membre du bureau de l’Assemblée Parlementaire Franco-Allemande (AFPA) et président du Centre Européen de la Consommation.",
+    "En janvier 2020, une mission d’information est lancée à l’Assemblée nationale, dédiée à la fermeture de la centrale nucléaire de Fessenheim, dans laquelle il est élu rapporteur.",
+    "En 2021, il est élu rapporteur de la proposition de loi sur l’empreinte environnementale du numérique.",
+    "Vincent Thiébaut s’est fortement impliqué tout au long du processus ayant mené à la création de la Collectivité européenne d’Alsace.",
+    "Professionnellement, il occupe à partir de 2001, différents postes d’ingénieurs commerciaux dans l’informatique. Cette expérience lui a permis d’étoffer son réseau de connaissances auprès de nombreuses TPE/PME et de grands comptes régionaux. A partir de 2011, il exerce la fonction de Cadre et Manager commercial au sein de la société Quadra informatique, ESN nationale, pour le développement des activités autour des nouvelles technologies.",
+    "En octobre 2016, il fonde le comité du mouvement En Marche de Haguenau.",
+    "Conseiller régional, Vincent Thiébaut est investi dans les commissions Transports et Agriculture, Viticulture et Forêt."
+   ],
+   "commissions": "Transports · Agriculture, viticulture et forêt",
+   "lien": "https://www.centristes-et-territoires.fr/vincent-thiebaut"
+  },
+  {
+   "slug": "yves-muller",
+   "nom": "Yves Muller",
+   "territoire": "Marange-Silvange · Moselle",
+   "role": "Conseiller régional",
+   "photo": "img/elus/yves-muller.webp",
+   "bio": [
+    "Maire de Marange-Silvange (57) depuis 2014, Yves Muller est très attaché à sa ville, pour laquelle il est investi depuis 15 ans d’abord comme adjoint (1995-2008) puis comme 1er adjoint (2008-2014). Il est réélu en 2026.",
+    "Sous son premier mandat, le nombre d’habitants de sa commune a considérablement augmenté, permettant l’ouverture de six classes ainsi qu’une Classe pour l’Inclusion Scolaire, et tout en maintenant une gestion saine des finances.",
+    "2ème Vice-Président de la communauté de communes du pays Orne Moselle en charge des Actions de transition écologique et énergétique, l’alimentation, la santé, aux autres actions du développement durable et à la GEMAPI, il est engagé au sein de l’intercommunalité depuis sa création en 2001.",
+    "Elu Président du MoDem de la Moselle en 2017, il a adhéré au parti à sa création en 2007.",
+    "Conseiller Régional, Yves Muller est investi dans les commissions Environnement et Tourisme. Depuis juin 2026, il siège également à la Commission permanente du Conseil régional."
+   ],
+   "commissions": "Commission permanente · Environnement · Tourisme",
+   "lien": "https://www.centristes-et-territoires.fr/yves-muller"
+  }
+ ],
+ "seances": [
+  {
+   "titre": "Séance plénière des 12 et 13 novembre 2026",
+   "date": "2026-11-12",
+   "type": "Séance plénière",
+   "image": "img/seance-pleniere.webp",
+   "items": [
+    {
+     "titre": "Intervention d'Aina Kuric sur la décision modificative n°2 du budget 2026",
+     "texte": [
+      "Aina Kuric a alerté sur le recul de l'État dans le financement de l'apprentissage, une voie essentielle pour les jeunes comme pour nos entreprises.",
+      "« Si nous regrettons le désengagement de l'Etat, nous considérons que ce dernier ne doit pas justifier le retrait par la Région des politiques d'apprentissage. »",
+      "Elle demande aussi que les aides d'urgence agricoles et viticoles soient réellement accessibles, et davantage de cohérence dans les choix budgétaires, notamment sur les transports."
+     ],
+     "elu": "aina-kuric"
+    },
+    {
+     "titre": "Intervention d'Armand Marx sur les tarifs Fluo 2027",
+     "texte": [
+      "+5 % sur les abonnements TER, +3 % sur les billets occasionnels.",
+      "Armand Marx a alerté sur le poids de ces hausses pour le pouvoir d'achat des usagers. Comment inciter les habitants à prendre le train tout en augmentant les tarifs ?",
+      "Pour notre groupe, les transports doivent rester accessibles, fiables et attractifs. Nous avons annoncé notre abstention sur ce rapport."
+     ],
+     "elu": "armand-marx"
+    },
+    {
+     "titre": "Intervention d'Yves Muller sur le rapport développement durable de la Région",
+     "texte": [
+      "« On n'améliore que ce que l'on mesure ! »",
+      "Les chiffres présentés : -27 % de consommation d'énergie sur le patrimoine régional depuis 2025, 57 % de réalisation de la stratégie régionale pour la biodiversité, et une part de bio encore trop faible dans les cantines des lycées.",
+      "Yves Muller demande un suivi plus régulier des résultats, avec un tableau de bord dynamique et des bilans trimestriels en commission, en particulier sur la gestion de l'eau."
+     ],
+     "elu": "yves-muller"
+    },
+    {
+     "titre": "Intervention de Didier Pettermann sur l'adaptation du réseau Fluo aux fortes chaleurs",
+     "texte": [
+      "Le réseau a plutôt bien tenu pendant l'été 2026, mais des progrès restent à faire : moderniser les équipements, mieux protéger voyageurs et agents pendant les fortes chaleurs, améliorer l'information en temps réel et garantir un service fiable dans tous les territoires.",
+      "Notre groupe soutient ce rapport et reste attentif à la qualité du service et à l'égalité entre territoires."
+     ],
+     "elu": "didier-pettermann"
+    },
+    {
+     "titre": "Intervention d'Anne-Laure Moyses sur l'adaptation de l'agriculture et de la viticulture",
+     "texte": [
+      "830 000 € d'aides régionales ont été mobilisés par le dispositif AXEO entre 2024 et 2026.",
+      "Anne-Laure Moyses a salué une avancée portée par notre groupe : l'ouverture des aides aux grandes cultures. Nous restons vigilants sur la ressource en eau, les financements et l'accompagnement de nos vignobles face au changement climatique.",
+      "Notre groupe soutient ce plan."
+     ],
+     "elu": "anne-laure-moyses"
+    },
+    {
+     "titre": "Intervention de Georges Schuler sur la Team Avenir",
+     "texte": [
+      "« Quand la Région soutient, elle se doit aussi de suivre ! »",
+      "La Team Avenir doit accompagner les jeunes sportifs de haut niveau du Grand Est. Georges Schuler attend un budget dédié, plus de transparence sur les aides aux clubs et un bilan du dispositif Perform'Est.",
+      "Notre groupe soutient ce rapport, avec une vigilance sur les moyens et les résultats."
+     ],
+     "elu": "georges-schuler"
+    },
+    {
+     "titre": "Propos liminaire de Christophe CHOSEROT, président de groupe",
+     "texte": [
+      "« À ceux qui cherchent à diviser, nous devons répondre par la fraternité. »",
+      "En ouverture de séance, Christophe Choserot a rendu hommage aux victimes de l'attentat de Trappes et de La Verrière. Il a appelé à faire front commun contre le racisme, l'antisémitisme et toutes les formes de discrimination.",
+      "Dans une période instable, les collectivités ont un rôle essentiel à jouer. Il demande à la Région de fixer un cap clair pour 2027 autour de trois priorités : le savoir, la jeunesse, l'économie et l'industrie."
+     ],
+     "elu": "christophe-choserot"
+    },
+    {
+     "titre": "Intervention de Justin Vogel sur les orientations budgétaires 2027",
+     "texte": [
+      "Une trajectoire responsable, mais un cap politique à préciser.",
+      "Face à la dégradation des finances publiques nationales, Justin Vogel a rappelé qu'il faut tenir les dépenses de fonctionnement tout en préservant l'investissement. Il salue les orientations proposées et un calendrier qui donne de la visibilité aux acteurs des territoires. Il demande en revanche de clarifier les priorités pour 2027 : quels investissements préserver, quelles politiques ajuster ?",
+      "« Nous resterons dans une démarche d'exigence, mais aussi de responsabilité et de confiance. »"
+     ],
+     "elu": "justin-vogel"
+    },
+    {
+     "titre": "Intervention de Sylvain Waserman sur les SERM Lorraine-Luxembourg et Mulhouse-Bâle",
+     "texte": [
+      "Lorraine-Luxembourg : 15 lignes de cars express et 645 km de réseau express vélo. Mulhouse-Bâle : des liaisons ferroviaires renforcées et plus de 550 km de réseau express vélo.",
+      "Sylvain Waserman insiste sur l'enjeu commun : mieux coordonner les transports, clarifier les financements et faciliter les trajets quotidiens des frontaliers.",
+      "Notre groupe soutient les deux projets, avec une vigilance sur leur financement et leur mise en œuvre."
+     ],
+     "elu": "sylvain-waserman"
+    },
+    {
+     "titre": "Intervention de Séverine Weider-Niglis sur l'égalité femmes-hommes",
+     "texte": [
+      "« L'égalité n'est pas une option, c'est une exigence démocratique. »",
+      "Emploi, salaires, accès aux responsabilités : les inégalités persistent. 56 signalements de violences, harcèlement, discriminations et agissements sexistes ont été recensés au sein de la Région.",
+      "Séverine Weider-Niglis demande de protéger les victimes et de soutenir les associations de terrain. Elle a aussi dénoncé les votes du Rassemblement national sur l'égalité professionnelle et l'IVG."
+     ],
+     "elu": "severine-weider-niglis"
+    },
+    {
+     "titre": "Intervention de Nawel Rafik-Elmrini sur la feuille de route régionale pour préserver et stocker l'eau",
+     "texte": [
+      "Plus de 600 000 habitants ont connu des réseaux d'eau sous tension pendant l'été 2026.",
+      "5 millions d'euros sur trois ans sont annoncés, mais les moyens et le calendrier restent flous. Nos priorités : économiser l'eau, mieux la retenir dans les sols et la gérer en commun, y compris avec nos voisins européens.",
+      "Notre groupe soutient ce rapport et demande des actions concrètes, des financements adaptés et des territoires prioritaires clairement identifiés."
+     ],
+     "elu": "nawel-rafik-elmrini"
+    },
+    {
+     "titre": "Intervention de Marie-Paule Gay sur les cours d'école végétalisées et « La forêt fait école »",
+     "texte": [
+      "Végétaliser les cours d'école pour protéger les enfants des fortes chaleurs. Développer « La forêt fait école » pour que les élèves apprennent au contact de la nature.",
+      "Notre groupe soutient ces deux projets. Marie-Paule Gay demande aussi un meilleur accompagnement des petites communes dans leurs démarches."
+     ],
+     "elu": "marie-paule-gay"
+    },
+    {
+     "titre": "Intervention de Jill Köppe-Ritzenthaler sur l'équipement informatique des lycéens",
+     "texte": [
+      "« Le numérique doit soutenir l'enseignement sans le remplacer. »",
+      "310 millions d'euros mobilisés depuis 2019, mais des questions restent ouvertes sur les usages pédagogiques. Jill Köppe-Ritzenthaler demande de trouver le bon équilibre entre écrans et enseignement, de mieux encadrer les applications accessibles aux élèves et d'évaluer l'effet réel du numérique sur les apprentissages."
+     ],
+     "elu": "jill-koppe-ritzenthaler"
+    }
+   ],
+   "lien": "https://www.centristes-et-territoires.fr/séance-plénière-12-13-11-26"
+  },
+  {
+   "titre": "Commission permanente du 13 novembre 2026",
+   "date": "2026-11-13",
+   "type": "Commission permanente",
+   "image": "img/commission-permanente.webp",
+   "items": [
+    {
+     "titre": "Intervention de Christophe Choserot sur la politique régionale des lycées",
+     "texte": [
+      "Face aux critiques du RN sur les lycées, Christophe Choserot a remis les choses au clair. Avant de donner des leçons, il faut assumer son propre bilan à la tête des lycées de l'ancienne Région Lorraine. Les commissions sont faites pour travailler sur le fond, pas pour remplacer le débat par des commentaires recueillis sur une plateforme.",
+      "Et un fait : le Grand Est figure parmi les régions qui investissent le plus par lycéen."
+     ],
+     "elu": "christophe-choserot"
+    },
+    {
+     "titre": "Intervention de Christophe Choserot sur l'aide à l'hôtel de ville de Limoges",
+     "texte": [
+      "Le 17 octobre, l'hôtel de ville de Limoges a brûlé. La Région Grand Est a voulu apporter sa solidarité aux habitants. Au-delà de la somme engagée, c'est le symbole qui compte.",
+      "Cette délibération aurait dû être adoptée à l'unanimité. Les groupes de gauche ont voté contre, et Christophe Choserot a tenté en vain de les faire changer d'avis."
+     ],
+     "elu": "christophe-choserot"
+    },
+    {
+     "titre": "Intervention de Christophe Choserot sur la refonte des agences de développement économique",
+     "texte": [
+      "La Région propose de refondre ses agences de développement économique.",
+      "Christophe Choserot livre son analyse sur la méthode retenue et sur l'organisation proposée."
+     ],
+     "elu": "christophe-choserot"
+    },
+    {
+     "titre": "Intervention d'Yves Muller sur l'aide à la rénovation de l'hôtel de ville de Limoges",
+     "texte": [
+      "La gauche s'opposait à une aide régionale de 50 000 € pour la mairie de Limoges, dégradée lors des manifestations du 17 octobre. Yves Muller a rappelé que la solidarité ne s'arrête pas aux frontières du Grand Est : 10 €, 100 € ou 50 000 €, chaque contribution compte.",
+      "La Fondation du patrimoine a déjà réuni près de 1,66 million d'euros, sur un objectif de 2 millions. Notre groupe a voté pour."
+     ],
+     "elu": "yves-muller"
+    },
+    {
+     "titre": "Intervention de Jill Köppe-Ritzenthaler sur les aides régionales au vélo",
+     "texte": [
+      "La Région a suspendu son dispositif de soutien au vélo du quotidien. Jill Köppe-Ritzenthaler a questionné ce choix.",
+      "Après avoir encouragé les collectivités à développer les mobilités durables, la Région retire les aides qui les accompagnent. Pourtant, avec la hausse du coût des transports, le vélo reste une alternative essentielle au quotidien.",
+      "Elle attend des explications : s'agit-il de contraintes budgétaires, et que deviennent les dossiers en cours ?"
+     ],
+     "elu": "jill-koppe-ritzenthaler"
+    },
+    {
+     "titre": "Intervention de Séverine Weider-Niglis sur le soutien régional aux associations",
+     "texte": [
+      "Les critères d'attribution des subventions régionales aux associations changent sans cesse : jusqu'à trois révisions en trois ans, avec des critères toujours plus restrictifs. Séverine Weider-Niglis appelle à davantage de stabilité.",
+      "Les dossiers sont de plus en plus complexes, les bénévoles se découragent et les associations peinent à anticiper leurs projets. Elles ont besoin de visibilité pour continuer à faire vivre nos territoires.",
+      "Sur ce rapport, notre groupe s'est abstenu."
+     ],
+     "elu": "severine-weider-niglis"
+    }
+   ],
+   "lien": "https://www.centristes-et-territoires.fr/commission-permanente-13-11-26"
+  }
+ ],
+ "videos": [
+  "https://www.facebook.com/CentristesetTerritoires/videos/1676076107635788",
+  "https://www.facebook.com/CentristesetTerritoires/videos/1851096002712716",
+  "https://www.facebook.com/christophe.choserot/videos/1520018133281388",
+  "https://www.facebook.com/CentristesetTerritoires/videos/1137709042524776",
+  "https://www.facebook.com/christophe.choserot/videos/2889527614738912",
+  "https://www.facebook.com/CentristesetTerritoires/videos/2188510685374738"
+ ],
+ "actus": [
+  {
+   "titre": "Grand Est : le soleil industriel se lève à l'Est",
+   "date": "24 nov. 2026",
+   "image": "img/actu-industrie.webp",
+   "extrait": "Choose France a mis en avant 22 projets dans le Grand Est, pour 524 millions d'euros. Le groupe s'en réjouit et rappelle que ces annonces engagent aussi la Région.",
+   "lien": "https://www.centristes-et-territoires.fr/post/soleil-industriel-grand-est"
+  },
+  {
+   "titre": "Séance plénière des 12 et 13 novembre 2026",
+   "date": "18 nov. 2026",
+   "image": "img/actu-pleniere-nov26.webp",
+   "extrait": "Orientations budgétaires 2027, apprentissage, tarifs Fluo, eau, agriculture, numérique dans les lycées : Christophe Choserot revient en vidéo sur la séance.",
+   "lien": "https://www.centristes-et-territoires.fr/post/séance-plénière-des-12-et-13-novembre-2026"
+  },
+  {
+   "titre": "Le mur antibruit de Maxéville enfin inauguré",
+   "date": "4 nov. 2026",
+   "image": "img/actu-maxeville.webp",
+   "extrait": "Attendu depuis 50 ans, le mur antibruit a été inauguré le 22 octobre, après 12 années de mobilisation.",
+   "lien": "https://www.centristes-et-territoires.fr/post/le-mur-antibruit-de-maxéville-enfin-inauguré"
+  },
+  {
+   "titre": "Vincent Thiébaut invité de « Dimanche en politique »",
+   "date": "",
+   "image": "img/actu-thiebaut.webp",
+   "extrait": "",
+   "lien": "https://www.centristes-et-territoires.fr/informations"
+  },
+  {
+   "titre": "Ludovic Haye élu vice-président de l'OPECST",
+   "date": "",
+   "image": "img/actu-haye.webp",
+   "extrait": "",
+   "lien": "https://www.centristes-et-territoires.fr/informations"
+  },
+  {
+   "titre": "Marie-Paule Gay élue vice-présidente des maires ruraux de France",
+   "date": "",
+   "image": "img/actu-gay.webp",
+   "extrait": "",
+   "lien": "https://www.centristes-et-territoires.fr/informations"
+  },
+  {
+   "titre": "Bienvenue à Anne-Laure Moyses dans notre groupe !",
+   "date": "",
+   "image": "img/actu-moyses.webp",
+   "extrait": "",
+   "lien": "https://www.centristes-et-territoires.fr/informations"
+  }
+ ],
+ "contributions": [
+  {
+   "titre": "Retour sur notre mandat pour la force de nos territoires",
+   "texte": "Les propositions portées, les réalités des territoires défendues et les projets accompagnés au Conseil régional : notre bilan de mandat.",
+   "image": "img/contrib-bilan.webp",
+   "pdf": "https://www.centristes-et-territoires.fr/_files/ugd/6c8337_62e4d1ca2b23452cb04484bdf0172593.pdf"
+  },
+  {
+   "titre": "Renouveau industriel du Grand Est : « Résister avant d'accélérer »",
+   "texte": "Contribution remise au Président de Région et présentée en séance plénière le 11 juin 2026, dans le débat sur le Pacte pour l'industrie.",
+   "image": "img/contrib-industrie.webp",
+   "pdf": "https://www.centristes-et-territoires.fr/_files/ugd/6c8337_85449b8a8f7b409991acf17200e0855d.pdf"
+  },
+  {
+   "titre": "« Plus que des compétences transférées, des responsabilités ! »",
+   "texte": "Contribution présentée en séance plénière du 30 janvier 2026, dans le débat sur le nouvel acte de décentralisation.",
+   "image": "img/contrib-decentralisation.webp",
+   "pdf": "https://www.centristes-et-territoires.fr/_files/ugd/6c8337_8c5b06cccde6434096a966193bf0054b.pdf"
+  },
+  {
+   "titre": "Pacte des ruralités",
+   "texte": "Notre contribution au Pacte adopté à Verdun le 5 avril 2024 : 7 amendements déposés, 5 adoptés par l'assemblée régionale.",
+   "image": "img/contrib-ruralites.webp",
+   "pdf": "https://www.centristes-et-territoires.fr/_files/ugd/6c8337_cc88b8e271254c93b71f51e8df2bfbac.pdf"
+  },
+  {
+   "titre": "Révision des schémas régionaux",
+   "texte": "Mettre en cohérence les 7 schémas stratégiques révisés en 2023 pour fixer un cap et préparer les défis à venir.",
+   "image": "img/contrib-schemas.webp",
+   "pdf": "https://www.centristes-et-territoires.fr/contributions"
+  }
+ ]
+}
