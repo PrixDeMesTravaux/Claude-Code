@@ -23,7 +23,7 @@ Les fichiers du dossier `wix-cms/` s'importent dans Wix : Tableau de bord > CMS 
 Après l'import :
 1. Collection Élus : changer le type du champ « Photo » en *Image* et téléverser les portraits du dossier `img/elus/` (détourés, fond transparent).
 2. Collections Interventions et Vidéos : changer le champ « Élu (slug) » en *Référence* vers la collection Élus. La photo et le nom de l'élu s'affichent alors tout seuls.
-3. Collection Vidéos : 372 vidéos sont des fichiers MP4 déjà présents dans le Gestionnaire de médias du site, 281 sont des liens Facebook. Le champ « Lien vidéo » contient l'adresse actuelle de chacune. Les vignettes sont dans `img/posters/` (nom du fichier dans la colonne « Vignette »).
+3. Collection Vidéos : 372 vidéos sont des fichiers MP4 déjà présents dans le Gestionnaire de médias du site, 281 sont des liens Facebook. Le champ « Lien vidéo » contient l'adresse actuelle de chacune. Les vignettes à l'unité sont dans `img/posters/` (la maquette les affiche par planches de 48, `img/planches/`) (nom du fichier dans la colonne « Vignette »).
 4. Pour ajouter une séance, il suffit de saisir les nouvelles lignes dans le CMS. La mise en page ne bouge pas.
 
 Les actualités restent dans l'application **Wix Blog** déjà en place. Les photos (`img/photos/`), communiqués (`img/presse/`) et motions (`img/docs/`) sont les images déjà en ligne sur le site : elles sont dans le Gestionnaire de médias, il n'y a rien à téléverser.

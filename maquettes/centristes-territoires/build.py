@@ -47,8 +47,7 @@ for i, v in enumerate(VI):
     })
 seances = [{"t": s["titre"], "d": s["date"], "k": "P" if s["type"].startswith("S") else "C", "n": s["n"], "l": s["lien"]} for s in SE]
 os.makedirs("data", exist_ok=True)
-open("data/videos.js", "w", encoding="utf-8").write(
-    "window.CT_SEANCES=" + json.dumps(seances, ensure_ascii=False) + ";\nwindow.CT_VIDEOS=[\n" + ",\n".join(json.dumps(v, ensure_ascii=False) for v in vids) + "\n];\n")
+
 with open("wix-cms/videos.csv", "w", newline="", encoding="utf-8-sig") as f:
     w = csv.writer(f)
     w.writerow(["Titre", "Séance", "Type", "Date", "Élu (slug)", "Résumé", "Lien vidéo", "Vignette (fichier)"])
@@ -56,6 +55,26 @@ with open("wix-cms/videos.csv", "w", newline="", encoding="utf-8-sig") as f:
         s = SE[v["s"]]
         w.writerow([v["t"], s["titre"], s["type"], s["date"], v["e"], VI[v["i"]]["x"], v["v"], os.path.basename(v["p"])])
 nb = {k: sum(1 for v in vids if v["e"] == k) for k in ELUS}
+
+# Planches de vignettes : 48 vignettes par image (8 x 6) pour limiter le nombre de fichiers de la page.
+# Les vignettes à l'unité restent dans img/posters/ pour l'import dans Wix.
+import subprocess
+rang_vig, n = {}, 0
+for v in vids:
+    if v["p"] and not v["l"] and v["p"] not in rang_vig:
+        rang_vig[v["p"]] = n
+        n += 1
+ordre_vig = sorted(rang_vig, key=rang_vig.get)
+os.makedirs("img/planches", exist_ok=True)
+for k in range(0, len(ordre_vig), 48):
+    cible = f"img/planches/p{k // 48}.webp"
+    if not os.path.exists(cible):
+        subprocess.run(["montage", *ordre_vig[k:k + 48], "-tile", "8x6", "-geometry", "320x180!+0+0", "-quality", "72", cible], check=True)
+for v in vids:
+    v["k"] = rang_vig.get(v["p"], -1)
+
+open("data/videos.js", "w", encoding="utf-8").write(
+    "window.CT_SEANCES=" + json.dumps(seances, ensure_ascii=False) + ";\nwindow.CT_VIDEOS=[\n" + ",\n".join(json.dumps({c: x for c, x in v.items() if c != "p"}, ensure_ascii=False) for v in vids) + "\n];\n")
 
 # ---------- Élus ----------
 cartes = "".join(f'''

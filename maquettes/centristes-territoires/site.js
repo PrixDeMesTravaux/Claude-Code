@@ -107,10 +107,10 @@
     var v = V[i];
     if (!v) return;
     var s = S[v.s], el = ELUS[v.e], fb = /facebook|fb\.watch/.test(v.v);
-    var affiche = v.l ? v.l.replace('.mp4', '.webp') : (v.p || (el ? el.photo : 'img/groupe.webp'));
+    var affiche = v.l ? v.l.replace('.mp4', '.webp') : (el ? el.photo : 'img/groupe.webp');
     media.innerHTML = '';
-    media.className = 'lecteur-media' + (!v.l && !v.p && el ? ' portrait' : '');
-    media.style.backgroundImage = 'url("' + affiche + '")';
+    media.className = 'lecteur-media' + (v.l ? '' : v.k >= 0 ? ' planche' : el ? ' portrait' : '');
+    media.style.cssText = v.k >= 0 && !v.l ? planche(v.k) : 'background-image:url("' + affiche + '")';
     $('#lec-sur').textContent = (el ? el.nom + ' · ' : '') + s.t;
     $('#lec-titre').textContent = v.t;
     $('#lec-txt').textContent = v.x || '';
@@ -118,7 +118,8 @@
     if (fb) repli(v, true);
     else {
       var vid = document.createElement('video');
-      vid.controls = true; vid.playsInline = true; vid.autoplay = true; vid.poster = affiche;
+      vid.controls = true; vid.playsInline = true; vid.autoplay = true;
+      if (v.l) vid.poster = affiche; else vid.style.background = 'none';
       vid.addEventListener('error', function () { if (!v.l) repli(v, false); });
       vid.src = v.l || v.v;
       media.appendChild(vid);
@@ -188,10 +189,15 @@
         (!etat.type || s.k === etat.type) && (!etat.elu || v.e === etat.elu);
     });
   }
+  /* Vignettes regroupées par planches de 8 x 6 */
+  function planche(k) {
+    var c = k % 48;
+    return 'background-image:url(img/planches/p' + Math.floor(k / 48) + '.webp);background-position:' + (c % 8) / 7 * 100 + '% ' + Math.floor(c / 8) / 5 * 100 + '%';
+  }
   function carte(v) {
     var s = S[v.s], el = ELUS[v.e];
     var img = v.l ? '<img src="' + v.l.replace('.mp4', '.webp') + '" alt="" loading="lazy">' :
-      v.p ? '<img src="' + v.p + '" alt="" loading="lazy">' :
+      v.k >= 0 ? '<span class="aff" style="' + planche(v.k) + '"></span>' :
       el ? '<img class="portrait" src="' + el.photo + '" alt="" loading="lazy">' : '';
     return '<li class="vig"><button data-video="' + v.i + '">' +
       '<span class="vig-img">' + img + '<span class="play" aria-hidden="true"></span><span class="vig-date">' + datefr(s.d) + '</span></span>' +
